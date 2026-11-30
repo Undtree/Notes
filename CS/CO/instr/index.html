@@ -1625,10 +1625,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#复杂指令系统计算机cisc" class="md-nav__link">
+  <a href="#cisc" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        复杂指令系统计算机（CISC）
+        CISC
       </span>
     </span>
   </a>
@@ -1636,10 +1636,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#精简指令系统计算机risc" class="md-nav__link">
+  <a href="#risc" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        精简指令系统计算机（RISC）
+        RISC
       </span>
     </span>
   </a>
@@ -3336,10 +3336,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#复杂指令系统计算机cisc" class="md-nav__link">
+  <a href="#cisc" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        复杂指令系统计算机（CISC）
+        CISC
       </span>
     </span>
   </a>
@@ -3347,10 +3347,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#精简指令系统计算机risc" class="md-nav__link">
+  <a href="#risc" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        精简指令系统计算机（RISC）
+        RISC
       </span>
     </span>
   </a>
@@ -3454,10 +3454,10 @@
 <p class="admonition-title">三种“字长”的区分</p>
 <p>指令字长描述一条指令的编码长度，机器字长描述处理器的基本数据处理宽度，数据字长描述一个操作数的位数。三者可能相同，也可能不同。例如， 32 位机器既可以处理 8 位数据，也可以采用变长指令。</p>
 </div>
-<p>下面按 <strong>显式地址码的个数</strong> 区分指令格式。约定 <span class="arithmatex">\(M[A]\)</span> 表示地址 <span class="arithmatex">\(A\)</span> 处的操作数，<span class="arithmatex">\(R[r]\)</span> 表示寄存器 <span class="arithmatex">\(r\)</span> 的内容，箭头表示将结果写入目标位置。</p>
+<p>下面，我们按 <strong>显式地址码的个数</strong> 区分指令格式，约定 <span class="arithmatex">\(M[A]\)</span> 表示地址 <span class="arithmatex">\(A\)</span> 处的操作数，<span class="arithmatex">\(R[r]\)</span> 表示寄存器 <span class="arithmatex">\(r\)</span> 的内容，箭头表示将结果写入目标位置。</p>
 <h4 id="零地址指令">零地址指令<a class="headerlink" href="#零地址指令" title="Permanent link">&para;</a></h4>
 <p>格式为 <code>OP</code>，没有显式地址码。它可以是无需操作数的空操作、停机等指令，也可以是操作数位置已经隐含约定的指令。</p>
-<p>例如，堆栈计算机的加法指令可以从栈顶和次栈顶取得两个操作数，再将和压回栈顶。操作数位置已由栈的规则隐含指定，具体过程见<a href="#堆栈寻址">堆栈寻址</a>。</p>
+<p>例如，堆栈计算机的加法指令可以从栈顶和次栈顶取得两个操作数，再将和压回栈顶。此时，操作数位置已由栈的规则隐含指定。这一例子的具体过程可见<a href="#堆栈寻址">堆栈寻址</a>。</p>
 <h4 id="一地址指令">一地址指令<a class="headerlink" href="#一地址指令" title="Permanent link">&para;</a></h4>
 <p>格式为 <code>OP A₁</code>，常见两种语义：</p>
 <table>
@@ -3481,7 +3481,7 @@
 </tr>
 </tbody>
 </table>
-<p>前一种适合加 1、取反、移位等操作；后一种把另一个操作数和结果位置隐含在 ACC 中。地址码相同，操作码不同，指令含义也可能不同。</p>
+<p>前一种的经典应用有加 1、取反、移位等操作；后一种是把另一个操作数和结果位置隐含在 ACC 中。地址码相同，操作码不同，指令含义也可能不同。</p>
 <h4 id="二地址指令">二地址指令<a class="headerlink" href="#二地址指令" title="Permanent link">&para;</a></h4>
 <p>格式为 <code>OP A₁ A₂</code>，一种典型约定是：</p>
 <div class="arithmatex">\[
@@ -3539,15 +3539,12 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 </table>
 <p>实际次数还要结合<a href="#常见的数据寻址方式">寻址方式</a>判断：操作数在寄存器中可以减少访存，间接寻址可能需要先读出地址，长指令或跨越存取边界的数据也可能需要多次访问。</p>
 <h3 id="定长操作码指令格式">定长操作码指令格式<a class="headerlink" href="#定长操作码指令格式" title="Permanent link">&para;</a></h3>
-<p><strong>定长操作码</strong> 为各种指令分配相同位数的操作码。若操作码占 <span class="arithmatex">\(k\)</span> 位，最多能编码 <span class="arithmatex">\(2^k\)</span> 种操作；若要区分 <span class="arithmatex">\(N\)</span> 种操作，至少需要：</p>
-<div class="arithmatex">\[
-k=\left\lceil\log_2N\right\rceil.
-\]</div>
+<p><strong>定长操作码</strong> 为各种指令分配相同位数的操作码。若操作码占 <span class="arithmatex">\(k\)</span> 位，最多能编码 <span class="arithmatex">\(2^k\)</span> 种操作；反过来，若要区分 <span class="arithmatex">\(N\)</span> 种操作，则至少需要：<span class="arithmatex">\(k=\left\lceil\log_2N\right\rceil\)</span> 位操作码。</p>
 <p>例如，区分 60 种操作至少需要 6 位操作码。使用其中 60 个编码后，还剩 4 个编码可供保留或扩展。</p>
 <p>操作码位置、长度固定，便于提取和译码。<strong>操作码长度与指令总长度分别规定</strong>：即使操作码等长，地址字段、立即数等仍可能使整条指令的长度变化。</p>
 <h3 id="扩展操作码指令格式">扩展操作码指令格式<a class="headerlink" href="#扩展操作码指令格式" title="Permanent link">&para;</a></h3>
 <p>在指令总长度有限时，可以把少地址指令省下的字段用于扩展操作码。这样，地址字段越少，操作码可以越长，从而容纳更多操作类型。这样，操作码不再位于固定位置，因而译码时需要逐层判断前缀。当然，采用扩展操作码的相应代价是译码和控制更复杂。</p>
-<p>设指令固定为 16 位，基本操作码和每个地址字段都占 4 位。若把所有基本操作码都分配给三地址指令，只能得到 16 种操作。下面保留 <code>1111</code>，表示还要继续读取后续字段来确定操作：</p>
+<p>我们用一个具体的例子来说明。现在设指令固定为 16 位，基本操作码和每个地址字段都占 4 位。若把所有基本操作码都分配给三地址指令，则只能得到 16 种操作。但如果我们这样分配操作码：</p>
 <table>
 <thead>
 <tr>
@@ -3589,18 +3586,15 @@ k=\left\lceil\log_2N\right\rceil.
 </tr>
 </tbody>
 </table>
-<p>总共得到 <span class="arithmatex">\(15+15+15+16=61\)</span> 种操作。所有指令仍然是 16 位，变化的是 <strong>操作码与地址码之间的位数分配</strong>。</p>
+<p>总共就可以得到 <span class="arithmatex">\(15+15+15+16=61\)</span> 种操作。所有指令仍然是 16 位，变化的是 <strong>操作码与地址码之间的位数分配</strong>。</p>
 <p>设计时需要保证：</p>
 <ol>
-<li><strong>已经分配给某条指令的短操作码，不能成为另一条长操作码的前缀</strong>，否则无法确定后续位属于操作码还是地址码。</li>
+<li>由于在译码时常需要继续读取后续字段来确定操作，<strong>已经分配给某条指令的短操作码，不能成为另一条长操作码的前缀</strong>（是 Huffman 编码），否则无法确定后续位属于操作码还是地址码。</li>
 <li>不同操作的完整操作码不能重复。</li>
 </ol>
-<details class="note">
-<summary>扩展时怎样计算剩余编码？</summary>
-<p>每保留一个前缀，再扩展 <span class="arithmatex">\(d\)</span> 位，就能产生 <span class="arithmatex">\(2^d\)</span> 个分支。下一层使用其中一部分作为完整操作码，剩下的继续扩展。</p>
-<p>例如，上表若保留 15 条三地址指令，但只分配 12 条二地址指令，那么二地址层还剩 <span class="arithmatex">\(16-12=4\)</span> 个前缀。继续扩展 4 位得到 <span class="arithmatex">\(4\times16=64\)</span> 个一地址操作码位置；取其中 63 个，留下 1 个再扩展，便得到 16 条零地址指令。总数为 <span class="arithmatex">\(15+12+63+16=106\)</span>。</p>
-</details>
-<p>通常把使用频率高的操作分配给短操作码，使常见操作较早被识别。对上述固定 16 位的结构而言，这并不减少每条指令的取指位数。</p>
+<p>实际上，我们可以发现，在高层每保留一个前缀，再扩展 <span class="arithmatex">\(d\)</span> 位，就能产生 <span class="arithmatex">\(2^d\)</span> 个分支。下一层使用其中一部分作为完整操作码，剩下的继续扩展。</p>
+<p>例如，还是按照上面的 16 位指令，若保留 15 条三地址指令（剩下 <span class="arithmatex">\(1\)</span> 个前缀），我们扩展 4 位得到 16 个分支。但现在我们只分配 12 条二地址指令，那么二地址层还剩 <span class="arithmatex">\(16-12=4\)</span> 个前缀。继续扩展 4 位得到 <span class="arithmatex">\(4\times16=64\)</span> 个一地址操作码位置；取其中 63 个，留下 1 个再扩展 4 位，便得到 16 条零地址指令。此时，可以得到的总数为 <span class="arithmatex">\(15+12+63+16=106\)</span>。</p>
+<p>通常，我们把使用频率高的操作分配给短操作码，使常见操作较早被识别。对上述固定 16 位的结构而言，这并不减少每条指令的取指位数。</p>
 <h3 id="指令的类型">指令的类型<a class="headerlink" href="#指令的类型" title="Permanent link">&para;</a></h3>
 <p>按指令完成的功能，可以分为以下几类。表中的助记符表示典型操作，具体名称与编码由各 ISA 规定。</p>
 <table>
@@ -3644,11 +3638,10 @@ k=\left\lceil\log_2N\right\rceil.
 </tr>
 </tbody>
 </table>
-<p>顺序控制中，无条件转移总是改变执行路径；条件转移根据指定条件决定是否转移。<strong>调用还需要保存返回地址</strong>，才能在被调用过程结束后继续执行，具体过程见<a href="#过程调用的机器级表示">过程调用的机器级表示</a>。</p>
 <p>CPU 控制中的特权操作涉及系统资源，应由操作系统在相应特权级执行。具体哪些指令受限、允许在哪个特权级执行，由 ISA 的规则决定。</p>
 <h2 id="寻址方式">寻址方式<a class="headerlink" href="#寻址方式" title="Permanent link">&para;</a></h2>
 <h3 id="指令寻址和数据寻址">指令寻址和数据寻址<a class="headerlink" href="#指令寻址和数据寻址" title="Permanent link">&para;</a></h3>
-<p><strong>寻址方式</strong> 是根据指令给出的信息确定指令或操作数位置的方法。先分清楚要找的是哪一种信息：</p>
+<p><strong>寻址方式</strong> 是根据指令给出的信息确定指令或操作数位置的方法。按照需要寻找的信息，寻址可以分为两个大类：</p>
 <ul>
 <li><strong>指令寻址</strong>：确定下一条要执行的指令位于哪里。</li>
 <li><strong>数据寻址</strong>：确定本条指令的操作数位于哪里，或直接取得操作数。</li>
@@ -3762,12 +3755,14 @@ k=\left\lceil\log_2N\right\rceil.
 <h4 id="基址寻址">基址寻址<a class="headerlink" href="#基址寻址" title="Permanent link">&para;</a></h4>
 <p>基址寄存器 BR 提供一段存储区域的起点，指令中的 <span class="arithmatex">\(A\)</span> 表示相对该起点的偏移。它便于 <strong>程序重定位</strong>：程序从一个区域移到另一个区域时，可以通过改变基址，使原有偏移对应到新的位置。</p>
 <p>例如，某操作数相对程序起点的偏移为 <code>20H</code>，基址由 <code>1000H</code> 改为 <code>3000H</code> 后，访问位置由 <code>1020H</code> 变为 <code>3020H</code>，指令中的偏移不用改变。</p>
-<p>在多道程序重定位模型中，系统设置基址，程序按偏移访问自己的区域。一般 ISA 中，基址也可以由普通通用寄存器承担，访问权限与寄存器用途分别由具体规则确定。</p>
+<p>在采用多道程序重定位的计算机中，系统设置基址，程序按偏移访问自己的区域。一般 ISA 中，基址也可以由普通通用寄存器承担，访问权限与寄存器用途分别由具体规则确定。</p>
 <h4 id="变址寻址">变址寻址<a class="headerlink" href="#变址寻址" title="Permanent link">&para;</a></h4>
 <p>指令中的 <span class="arithmatex">\(A\)</span> 通常给出数组等数据区域的起点，变址寄存器 IX 保存随程序变化的偏移，适合 <strong>数组访问和循环遍历</strong>。</p>
 <p>例如，数组首地址为 <code>1000H</code>、每个元素占 4 字节，访问从 0 编号的第 3 个元素时，字节偏移为 <span class="arithmatex">\(3\times4=12\)</span>，地址为 <code>100CH</code>。</p>
 <p>基址寻址和变址寻址的加法形式相似，区别主要在用途：前者常把寄存器内容作为区域起点，后者常把寄存器内容作为变化的偏移。带比例因子的具体编码见 <a href="#x86-的内存地址表达式">x86 的内存地址表达式</a>。</p>
-<p>相对寻址、基址寻址和变址寻址，都把一个寄存器内容与形式地址相加，合称 <strong>偏移寻址</strong>。三者只是基准和偏移的来源不同：</p>
+<div class="admonition note">
+<p class="admonition-title">偏移寻址</p>
+<p>相对寻址、基址寻址和变址寻址，都是在把一个寄存器内容与形式地址相加，所以它们也合称 <strong>偏移寻址</strong>。三者之间只是基准和偏移的来源不同：</p>
 <table>
 <thead>
 <tr>
@@ -3795,10 +3790,11 @@ k=\left\lceil\log_2N\right\rceil.
 </tbody>
 </table>
 <p>基址寻址的基址由系统安排，便于程序重定位。变址寻址的偏移由用户程序控制，适合数组和循环。</p>
+</div>
 <h4 id="堆栈寻址">堆栈寻址<a class="headerlink" href="#堆栈寻址" title="Permanent link">&para;</a></h4>
 <p><strong>堆栈</strong> 按后进先出（ LIFO ）的顺序访问， SP 指示栈顶位置。指令隐含使用栈顶操作数，不必显式给出地址。</p>
 <p>栈可以由寄存器组实现，称为 <strong>硬堆栈</strong>：容量小、速度快、成本高。也可以从主存中划出一段区域实现，称为 <strong>软堆栈</strong>：容量大、成本低。</p>
-<p>压栈和出栈需要配合调整 SP ，但栈向高地址还是低地址增长、SP 指向已占用单元还是下一空闲位置，都要看具体约定。后面的<a href="#压栈和出栈">压栈和出栈</a>采用 32 位 x86 的内存栈模型。</p>
+<p>压栈和出栈需要配合调整 SP ，但栈向高地址还是低地址增长、SP 指向已占用单元还是下一空闲位置，都要看具体约定。</p>
 <div id="常见寻址方式怎样选择"></div>
 
 <div class="admonition question">
@@ -3810,10 +3806,8 @@ k=\left\lceil\log_2N\right\rceil.
 <p>机器代码用二进制编码指令，汇编代码则用助记符、寄存器名和地址表达式等表示同样的操作。阅读反汇编时，通常可以看到指令地址、机器码字节和汇编指令三部分；指令地址之差可以帮助判断上一条指令的长度。</p>
 <p>本节采用 <strong>32 位 x86</strong>，示例默认使用 <strong>Intel 汇编格式</strong>。寄存器宽度、操作数宽度和栈操作都按这一约定分析。</p>
 <div class="admonition success">
-<p class="admonition-title">有关这一部分，还可以参考：</p>
-<ul>
-<li><a href="https://note.tonycrane.cc/cs/pl/asm/">@TonyCrane 的笔记本 - x86 汇编语言</a></li>
-</ul>
+<p class="admonition-title">有关这一部分，你还可以参考：</p>
+<p><a href="https://note.tonycrane.cc/cs/pl/asm/">@TonyCrane 的笔记本 - x86 汇编语言</a></p>
 </div>
 <h3 id="常用汇编指令介绍">常用汇编指令介绍<a class="headerlink" href="#常用汇编指令介绍" title="Permanent link">&para;</a></h3>
 <h4 id="相关寄存器">相关寄存器<a class="headerlink" href="#相关寄存器" title="Permanent link">&para;</a></h4>
@@ -3857,7 +3851,7 @@ k=\left\lceil\log_2N\right\rceil.
 </tbody>
 </table>
 <p>这些寄存器可以用于通用计算，部分指令还会隐含指定其中某些寄存器。函数调用时，双方遵守<a href="#寄存器保存约定">寄存器保存约定</a>。EIP 对应程序计数器，用于指示指令位置。</p>
-<p>为了兼容较窄的数据操作，同一寄存器的部分位可以用其他名字访问。例如：</p>
+<p>为了兼容较窄的数据操作，同一寄存器的部分位可以用其他名字访问，它们是 <strong>同一存储位置的不同部分</strong>。例如：</p>
 <div class="arithmatex">\[
 \begin{aligned}
 \mathrm{EAX}&amp;:\text{位 }31\sim0,\\
@@ -3866,7 +3860,7 @@ k=\left\lceil\log_2N\right\rceil.
 \mathrm{AL}&amp;:\text{EAX 的位 }7\sim0.
 \end{aligned}
 \]</div>
-<p>EBX、ECX、EDX 也分别具有 BX/BH/BL、CX/CH/CL、DX/DH/DL。它们是 <strong>同一存储位置的不同部分</strong>。例如，修改 AL 会同时改变 AX 和 EAX 的低 8 位。</p>
+<p>修改 AL 会同时改变 AX 和 EAX 的低 8 位。同样地， EBX、ECX、EDX 也分别具有 BX/BH/BL、CX/CH/CL、DX/DH/DL。</p>
 <h4 id="汇编格式与操作数宽度">汇编格式与操作数宽度<a class="headerlink" href="#汇编格式与操作数宽度" title="Permanent link">&para;</a></h4>
 <p>Intel 格式一般写作 <code>指令 目的操作数, 源操作数</code>。目的可以是寄存器或内存，源可以是寄存器、内存或立即数；<strong>具体允许的组合由指令决定</strong>。</p>
 <p>内存操作数用方括号表示，括号内是地址表达式。例如，<code>eax</code> 表示寄存器中的值，<code>[eax]</code> 表示以该值为地址访问内存，两者分别对应<a href="#寄存器寻址">寄存器寻址</a>和<a href="#寄存器间接寻址">寄存器间接寻址</a>。</p>
@@ -3895,7 +3889,9 @@ k=\left\lceil\log_2N\right\rceil.
 </table>
 <p><strong>x86 汇编中的 word 为 16 位， dword 为 32 位</strong>。汇编操作数的宽度按这些术语对应的位宽读取。</p>
 <p>如果另一操作数的寄存器已经表明宽度，如 <code>mov [ebx], eax</code>，汇编器通常能推断该内存操作为 32 位；若写成 <code>mov [ebx], 5</code>，则缺少明确的数据宽度，应写成 <code>mov dword ptr [ebx], 5</code> 等形式。</p>
-<p>另一种常见写法是 <strong>AT&amp;T 格式</strong>，阅读时注意以下差别：</p>
+<div class="admonition note">
+<p class="admonition-title">AT&amp;T 格式</p>
+<p>另一种汇编指令的常见写法是 <strong>AT&amp;T 格式</strong>。它和 Intel 方式的差别主要在：</p>
 <table>
 <thead>
 <tr>
@@ -3932,7 +3928,7 @@ k=\left\lceil\log_2N\right\rceil.
 </tr>
 </tbody>
 </table>
-<p>例如，下面几组写法表示相同操作：</p>
+<p>例如，下面的几组写法表示相同的操作：</p>
 <table>
 <thead>
 <tr>
@@ -3959,10 +3955,11 @@ k=\left\lceil\log_2N\right\rceil.
 </tr>
 </tbody>
 </table>
+</div>
 <div id="一个操作数占多个单元地址怎样给出"></div>
 
 <div class="admonition question">
-<p class="admonition-title">一个操作数占多个单元，地址怎样给出？</p>
+<p class="admonition-title">一个操作数占多个单元时，地址怎样给出？</p>
 <p>按字节编址时，指令通常给出操作数的 <strong>起始字节地址</strong>，再由指令和操作数类型确定访问宽度。若起始地址为 <span class="arithmatex">\(A\)</span>、操作数占 <span class="arithmatex">\(k\)</span> 字节，则覆盖的地址为：</p>
 <div class="arithmatex">\[
 A,A+1,\ldots,A+k-1.
@@ -3990,7 +3987,7 @@ A,A+1,\ldots,A+k-1.
 </span></code></pre></div>
 <p>因此， LEA 也可以用来实现某些加法或“乘常数后相加”的计算；即使这些寄存器中保存的是普通整数，也不需要真的访问内存。</p>
 <h4 id="压栈和出栈">压栈和出栈<a class="headerlink" href="#压栈和出栈" title="Permanent link">&para;</a></h4>
-<p>对本节的 32 位栈操作，栈向低地址增长， ESP 指向已经占用的栈顶单元：</p>
+<p>我们这里讨论 32 位栈操作，采用 32 位 x86 的内存栈模型。在 x86 中，栈向低地址增长， ESP 指向已经占用的栈顶单元：</p>
 <table>
 <thead>
 <tr>
@@ -4218,7 +4215,7 @@ A,A+1,\ldots,A+k-1.
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nf">sub</span><span class="w"> </span><span class="no">edx</span><span class="p">,</span><span class="w"> </span><span class="no">eax</span><span class="w">              </span><span class="c1"># 假分支：y = b - a</span>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="nl">.L_done:</span>
 </span></code></pre></div>
-<p>选择结构不要求跳转条件与 C 中的条件表达式写法一致。这里测试的是原条件的反面，让真分支顺序执行；真分支结束后需要跳过假分支，保证两个分支只执行一个。若没有 else ，可以直接把条件不成立时的目标设置为整个 if 之后的位置。</p>
+<p>由此我们也可以看出，选择结构不要求跳转条件与高级语言中的条件表达式写法一致。这里测试的是原条件的反面，让真分支顺序执行；真分支结束后需要跳过假分支，保证两个分支只执行一个。若没有 else ，可以直接把条件不成立时的目标设置为整个 if 之后的位置。</p>
 <h3 id="循环语句的机器级表示">循环语句的机器级表示<a class="headerlink" href="#循环语句的机器级表示" title="Permanent link">&para;</a></h3>
 <p>循环通过条件测试和转移，把 <strong>初始化、条件测试、循环体、更新、回跳与退出</strong> 连接起来。测试与更新的位置决定首次进入条件、每轮执行顺序以及结束时的状态。</p>
 <h4 id="三种循环的测试位置">三种循环的测试位置<a class="headerlink" href="#三种循环的测试位置" title="Permanent link">&para;</a></h4>
@@ -4357,12 +4354,9 @@ A,A+1,\ldots,A+k-1.
 </tbody>
 </table>
 <p>参数通常按从右到左的顺序压栈，使第一个参数更靠近返回地址。例如先压第二个参数，再压第一个参数， CALL 又压入返回地址，过程入口再保存旧 EBP ，便得到表中的偏移。</p>
-<details class="note">
-<summary>栈帧空间由哪些部分构成？</summary>
-<p>栈帧分配可能包括局部变量、保存的寄存器、传出参数和对齐填充；部分变量也可能始终保存在寄存器中。分析 <code>sub esp, N</code> 时，应结合后续访问确认各区域用途， EBP 是否保留、整体怎样对齐则按调用约定确定。</p>
-</details>
+<p>栈帧分配可能包括局部变量、保存的寄存器、传出参数和对齐填充；部分变量也可能始终保存在寄存器中。有关栈帧空间内的内容我们在这里不再过多介绍，读者朋友们可以结合其他课程或善用搜索。</p>
 <h4 id="完整调用示例">完整调用示例<a class="headerlink" href="#完整调用示例" title="Permanent link">&para;</a></h4>
-<p>下面使用一个整数加法过程：</p>
+<p>下面使用一个整数加法过程作为示例：</p>
 <div class="language-c highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">add2</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">}</span>
@@ -4403,7 +4397,7 @@ A,A+1,\ldots,A+k-1.
 </div>
 <h2 id="cisc-和-risc-的基本概念">CISC 和 RISC 的基本概念<a class="headerlink" href="#cisc-和-risc-的基本概念" title="Permanent link">&para;</a></h2>
 <p>指令系统的设计需要权衡功能、编码空间和实现成本。CISC 与 RISC 表示两种具有代表性的设计思路，传统对照有助于理解它们的取舍。</p>
-<h3 id="复杂指令系统计算机cisc">复杂指令系统计算机（ CISC ）<a class="headerlink" href="#复杂指令系统计算机cisc" title="Permanent link">&para;</a></h3>
+<h3 id="cisc">CISC<a class="headerlink" href="#cisc" title="Permanent link">&para;</a></h3>
 <p><strong>复杂指令系统计算机</strong>（ Complex Instruction Set Computer ， CISC ）倾向于把更多功能直接纳入指令系统，用较复杂的单条指令表达原本可能需要多条简单指令完成的工作。x86 是典型例子。</p>
 <p>传统 CISC 的主要特征可以从以下几个方面理解：</p>
 <table>
@@ -4416,7 +4410,7 @@ A,A+1,\ldots,A+k-1.
 <tbody>
 <tr>
 <td>指令规模</td>
-<td>指令种类较多，传统对照中常以超过 200 种作为经验描述</td>
+<td>指令种类较多</td>
 </tr>
 <tr>
 <td>编码与寻址</td>
@@ -4442,7 +4436,7 @@ A,A+1,\ldots,A+k-1.
 </table>
 <p>这种思路有助于支持丰富的软件需求，并在扩展新功能时保留原有指令。代价是需要处理更多操作组合与特殊情况，译码、控制和验证工作更复杂，设计周期也可能更长。</p>
 <p>在传统指令使用情况的分析中，各指令的执行频率差别很大：少数简单指令承担了大部分实际执行工作，而不少复杂指令很少被使用。这促使设计者重新考虑是否值得为每一种复杂功能增加专门的硬件支持。</p>
-<h3 id="精简指令系统计算机risc">精简指令系统计算机（ RISC ）<a class="headerlink" href="#精简指令系统计算机risc" title="Permanent link">&para;</a></h3>
+<h3 id="risc">RISC<a class="headerlink" href="#risc" title="Permanent link">&para;</a></h3>
 <p><strong>精简指令系统计算机</strong>（ Reduced Instruction Set Computer ， RISC ）优先支持常用的简单操作，把较复杂的功能交给这些操作的组合。ARM、MIPS、RISC-V 是常见例子。</p>
 <p>它强调 <strong>寄存器之间的运算</strong>，通常采用 <strong>LOAD/STORE 结构</strong>：访问内存中的数据由加载和存储指令承担，算术、逻辑操作主要在寄存器中完成。这里的“访问内存”指数据访问，取指仍然需要取得指令编码。具体指令序列见<a href="#loadstore-怎样完成对内存数据的计算">访存与运算分离的例子</a>。</p>
 <p>传统 RISC 的常见做法是：</p>
@@ -4464,7 +4458,7 @@ A,A+1,\ldots,A+k-1.
 
 <div class="admonition question">
 <p class="admonition-title">LOAD/STORE 怎样完成对内存数据的计算？</p>
-<p>沿用 <a href="#精简指令系统计算机risc">RISC 的访存组织</a>，考虑 <code>*p = *q + *r</code>，假定三个指针均指向有效的 32 位整数，计算结果也在相应表示范围内。在 RV32 的例子中，让 a0、a1、a2 分别保存 p、q、r ，可以写成：</p>
+<p>沿用 <a href="#risc">RISC 的访存组织</a>，考虑 <code>*p = *q + *r</code>，假定三个指针均指向有效的 32 位整数，计算结果也在相应表示范围内。在 RV32 的例子中，让 a0、a1、a2 分别保存 p、q、r ，可以写成：</p>
 <div class="language-asm highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nf">lw</span><span class="w"> </span><span class="no">t0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">(</span><span class="no">a1</span><span class="p">)</span><span class="w">              </span><span class="c1"># 从 q 取得第一个操作数</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nf">lw</span><span class="w"> </span><span class="no">t1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">(</span><span class="no">a2</span><span class="p">)</span><span class="w">              </span><span class="c1"># 从 r 取得第二个操作数</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nf">add</span><span class="w"> </span><span class="no">t0</span><span class="p">,</span><span class="w"> </span><span class="no">t0</span><span class="p">,</span><span class="w"> </span><span class="no">t1</span><span class="w">            </span><span class="c1"># 在寄存器之间相加</span>
@@ -4518,14 +4512,17 @@ A,A+1,\ldots,A+k-1.
 </tbody>
 </table>
 </center>
-<p>传统对照常用 CISC 超过 200 种、RISC 少于 100 种来描述指令规模。这些数量反映早期设计倾向；具体分类关注指令语义和组织方式，软件兼容性则由 ISA 的演进与支持范围决定。</p>
-<p>RISC 把较多芯片资源用于寄存器和运算部件，规整控制便于设计、调试与验证；相同复杂功能可能需要更多机器指令。CISC 用复杂指令压缩程序表达，同时承担更多译码、控制和特殊情况处理。</p>
+<p>在以前，常用 CISC 超过 200 种、RISC 少于 100 种的描述来描述指令规模。但这些数量反映的只是早期设计倾向，具体分类的依据仍然关注指令语义和组织方式。软件兼容性则由 ISA 的演进与支持范围决定。</p>
+<p>RISC 把较多芯片资源用于寄存器和运算部件，规整控制便于设计、调试与验证；相应地，相同复杂功能可能需要更多机器指令。CISC 用复杂指令压缩程序表达，也相应地同时承担更多译码、控制和特殊情况处理。</p>
 <p>比较程序性能时，需要同时考虑动态指令数 <span class="arithmatex">\(I\)</span>、平均每条指令所用周期数 <span class="arithmatex">\(\mathrm{CPI}\)</span> 和时钟周期 <span class="arithmatex">\(T_{\mathrm{clk}}\)</span>：</p>
 <div class="arithmatex">\[
 T_{\mathrm{CPU}}=I\times\mathrm{CPI}\times T_{\mathrm{clk}}.
 \]</div>
-<p>复杂指令可能减少 <span class="arithmatex">\(I\)</span>，简单指令可能降低 CPI 或缩短时钟周期，完成同一任务的时间由这三个因素共同决定。</p>
-<p>现代处理器并不严格按这两类划分。CISC 常把复杂指令译码为内部微操作，再交给类 RISC 的执行核心完成。RISC 也通过扩展加入新的功能和编码形式。两类名称描述的是设计倾向，并不是硬性界限。</p>
+<p>显然，复杂指令可能减少 I 但同时增加 CPI ，简单指令可能降低 CPI 或缩短时钟周期但增加 I。</p>
+<div class="admonition question">
+<p class="admonition-title">现代处理器是什么样的？</p>
+<p>现代处理器并不严格按这两类划分。CISC 常把复杂指令译码为内部微操作，再交给类 RISC 的执行核心完成。RISC 也会通过扩展来加入新的功能和编码形式。总的来说，在现代，两类名称描述的是设计倾向，并不是硬性界限。</p>
+</div>
 
 
 

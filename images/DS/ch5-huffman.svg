@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="860" viewBox="0 0 1160 860">
+  <!-- 白色背景 -->
+  <rect x="0" y="0" width="1160" height="860" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="580" y="42" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="22" font-weight="bold" fill="#1a237e">字符 a–f 的哈夫曼编码树</text>
+  <text x="580" y="72" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="15" fill="#4051b5">频率依次为 45、13、12、16、9、5；左分支为 0，右分支为 1</text>
+
+  <!-- 边 -->
+  <line x1="580" y1="140" x2="220" y2="290" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="580" y1="140" x2="840" y2="290" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="840" y1="290" x2="700" y2="430" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="840" y1="290" x2="980" y2="430" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="700" y1="430" x2="580" y2="570" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="700" y1="430" x2="780" y2="570" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="980" y1="430" x2="900" y2="570" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="980" y1="430" x2="1080" y2="570" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="900" y1="570" x2="820" y2="710" stroke="#1f1f1f" stroke-width="2"/>
+  <line x1="900" y1="570" x2="980" y2="710" stroke="#1f1f1f" stroke-width="2"/>
+
+  <!-- 分支标记 -->
+  <text x="390" y="205" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">0</text>
+  <text x="720" y="205" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">1</text>
+  <text x="758" y="350" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">0</text>
+  <text x="922" y="350" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">1</text>
+  <text x="628" y="490" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">0</text>
+  <text x="752" y="490" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">1</text>
+  <text x="928" y="490" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">0</text>
+  <text x="1042" y="490" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">1</text>
+  <text x="846" y="640" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">0</text>
+  <text x="954" y="640" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="16" font-weight="bold" fill="#4051b5">1</text>
+
+  <!-- 内部结点：权值为子树频率之和 -->
+  <circle cx="580" cy="140" r="28" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="580" y="141" text-anchor="middle" dominant-baseline="central" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#1a237e">100</text>
+  <circle cx="840" cy="290" r="28" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="840" y="291" text-anchor="middle" dominant-baseline="central" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#1a237e">55</text>
+  <circle cx="700" cy="430" r="28" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="700" y="431" text-anchor="middle" dominant-baseline="central" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#1a237e">25</text>
+  <circle cx="980" cy="430" r="28" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="980" y="431" text-anchor="middle" dominant-baseline="central" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#1a237e">30</text>
+  <circle cx="900" cy="570" r="28" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="900" y="571" text-anchor="middle" dominant-baseline="central" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="18" font-weight="bold" fill="#1a237e">14</text>
+
+  <!-- 叶结点：字符与频率 -->
+  <rect x="170" y="259" width="100" height="62" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="220" y="284" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#1a237e">a</text>
+  <text x="220" y="310" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="14" fill="#4051b5">45</text>
+
+  <rect x="530" y="539" width="100" height="62" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="580" y="564" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#1a237e">c</text>
+  <text x="580" y="590" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="14" fill="#4051b5">12</text>
+
+  <rect x="730" y="539" width="100" height="62" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="780" y="564" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#1a237e">b</text>
+  <text x="780" y="590" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="14" fill="#4051b5">13</text>
+
+  <rect x="1030" y="539" width="100" height="62" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="1080" y="564" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#1a237e">d</text>
+  <text x="1080" y="590" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="14" fill="#4051b5">16</text>
+
+  <rect x="770" y="679" width="100" height="62" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="820" y="704" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#1a237e">f</text>
+  <text x="820" y="730" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="14" fill="#4051b5">5</text>
+
+  <rect x="930" y="679" width="100" height="62" rx="10" fill="#ffffff" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="980" y="704" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#1a237e">e</text>
+  <text x="980" y="730" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="14" fill="#4051b5">9</text>
+
+  <!-- 各字符的编码 -->
+  <text x="220" y="353" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="14" fill="#4051b5">a = 0</text>
+  <text x="580" y="633" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="14" fill="#4051b5">c = 100</text>
+  <text x="780" y="633" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="14" fill="#4051b5">b = 101</text>
+  <text x="1080" y="633" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="14" fill="#4051b5">d = 111</text>
+  <text x="820" y="773" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="14" fill="#4051b5">f = 1100</text>
+  <text x="980" y="773" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="14" fill="#4051b5">e = 1101</text>
+
+  <!-- 底部说明 -->
+  <text x="580" y="828" text-anchor="middle" font-family="Source Han Sans SC, Noto Sans SC, Source Han Sans CN, Microsoft YaHei, sans-serif" font-size="17" fill="#1a237e">WPL = 45×1 + 13×3 + 12×3 + 16×3 + 9×4 + 5×4 = 224</text>
+</svg>

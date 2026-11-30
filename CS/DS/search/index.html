@@ -2850,15 +2850,15 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w">       </span><span class="c1">// 查找成功返回元素下标；查找失败返回 0</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">}</span>
 </span></code></pre></div>
-对于一般的含 n 个元素的表，查找成功的 ASL 是 <span class="arithmatex">\(\text{ASL}_{成功} = \sum\limits_{i=1}^n P_i (n - i + 1)\)</span>，查找不成功时的 ASL 是 <span class="arithmatex">\(\text{ASL}_{不成功} = n+1\)</span>；显然在等概率条件下，<span class="arithmatex">\(\text{ASL}_{成功} = \displaystyle\frac{n + 1}{2}\)</span>。实际情况中，表中元素的查找概率往往并不相等；若能事先获知各记录的查找概率，则可以让记录按照查找概率降序排列，高频元素靠近查找起点从而降低 ASL。</p>
-<p>进一步地，如果这个表是关键字有序的，查找不成功的 ASL 在等概率条件下可以降低至 <span class="arithmatex">\(\text{ASL}_{不成功} = \displaystyle\frac{1+2+\dots+n+n}{n+1} = \displaystyle\frac{n}{2} + \displaystyle\frac{n}{n+1}\)</span>。这是因为，对于一列离散的数据，目标值要么等于这列数据中的一个，要么居于两个之间。查找失败的情况一定是落在由 n 个数据点分割而成的 n+1 个区间内的。落在第一个区间时，比较了一次；落在第二个区间时，比较了两次；以此类推。落在第 n 个区间和第 n+1 个区间时都比较了 n 次。</p>
+对于一般的含 n 个元素的表，查找成功的 ASL 是 <span class="arithmatex">\(\text{ASL}_{成功} = \sum\limits_{i=1}^n P_i (n - i + 1)\)</span>，查找不成功时的 ASL 是 <span class="arithmatex">\(\text{ASL}_{不成功} = n+1\)</span>；显然在等概率条件下，<span class="arithmatex">\(\text{ASL}_{成功} = \dfrac{n + 1}{2}\)</span>。实际情况中，表中元素的查找概率往往并不相等；若能事先获知各记录的查找概率，则可以让记录按照查找概率降序排列，高频元素靠近查找起点从而降低 ASL。</p>
+<p>进一步地，如果这个表是关键字有序的，查找不成功的 ASL 在等概率条件下可以降低至 <span class="arithmatex">\(\text{ASL}_{不成功} = \dfrac{1+2+\dots+n+n}{n+1} = \dfrac{n}{2} + \dfrac{n}{n+1}\)</span>。这是因为，对于一列离散的数据，目标值要么等于这列数据中的一个，要么居于两个之间。查找失败的情况一定是落在由 n 个数据点分割而成的 n+1 个区间内的。落在第一个区间时，比较了一次；落在第二个区间时，比较了两次；以此类推。落在第 n 个区间和第 n+1 个区间时都比较了 n 次。</p>
 <h3 id="二分查找">二分查找<a class="headerlink" href="#二分查找" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>《王道》中使用<em>折半查找</em>这个称呼。</p>
 </blockquote>
 <p>首先确保表是有序的，例如表中的元素按照升序排列。将给定的 key 与表中中间位置的元素比较，若相等则查找成功并返回，否则待查元素只能位于中间元素以外的前半或后半部分（例如表中的元素按照升序排列， key 大于中间元素则待查元素只能在后半部分）。在缩小到一半的范围内重复上述过程，直至查找到目标元素或确定表中不存在该元素。</p>
 <p>需要注意的是，选取中间结点时，既可以用向下取整，也可以用向上取整，但在整个查找过程中的每次查找，每次取整方式必须相同。</p>
-<p>二分查找的比较次数最多不超过判定树的树高 <span class="arithmatex">\(\lceil \log_2(n+1) \rceil\)</span>。读者可以发现二分查找的判定树是一棵平衡二叉树。在等概率的条件下，<span class="arithmatex">\(\text{ASL} = \displaystyle\frac{1}{n} \sum\limits_{i=1}^h i \times &lt;第 i 层实际节点数&gt;\)</span>。在满二叉树的条件下，<span class="arithmatex">\(\text{ASL} = \displaystyle\frac{1}{n}\dot[(h-1)2^h + 1] = \displaystyle\frac{n+1}{n}log_2(n+1) - 1\)</span>（注意 <span class="arithmatex">\(2^h = n+1\)</span>）。</p>
+<p>二分查找的比较次数最多不超过判定树的树高 <span class="arithmatex">\(\lceil \log_2(n+1) \rceil\)</span>。读者可以发现二分查找的判定树是一棵平衡二叉树。在等概率的条件下，<span class="arithmatex">\(\text{ASL} = \dfrac{1}{n} \sum\limits_{i=1}^h i \times &lt;第 i 层实际节点数&gt;\)</span>。在满二叉树的条件下，<span class="arithmatex">\(\text{ASL} = \dfrac{1}{n}\dot[(h-1)2^h + 1] = \dfrac{n+1}{n}log_2(n+1) - 1\)</span>（注意 <span class="arithmatex">\(2^h = n+1\)</span>）。</p>
 <div class="admonition note">
 <p class="admonition-title">顺序查找 vs 二分查找适用的物理存储结构</p>
 <p>顺序查找适用于顺序存储和链式存储；而二分查找由于要求能随机访问任意位置的元素以定位中间元素、缩小区间，故而仅适用于顺序存储，且要求表中元素有序。</p>
@@ -2867,7 +2867,7 @@
 <p>其基本思想是把整个查找表分成若干个 <strong>有序的子块</strong>（但块内的元素可以无序）。建立一个索引表，索引表中的每个元素包含对应块的起始位置和对应子块中的最大关键字，元素按照"最大关键字"有序排列。</p>
 <p>随后，查找就可以简单分为两步： 1) 在索引表中确定待查元素所在的块（二分或顺序）； 2) 在该块内进行顺序查找。</p>
 <p>分块查找的 <span class="arithmatex">\(\text{ASL} = L_I + L_S\)</span>，其中 <span class="arithmatex">\(L_I\)</span> 表示索引查找的 ASL ，<span class="arithmatex">\(L_S\)</span> 表示块内查找的 ASL。</p>
-<p>如果将长度为 n 的查找表均匀地分为每块包含 s 个元素的 b 块表（ n = bs ），假设索引和块内的查找均采用顺序查找，在等概率条件下的 ASL 是 <span class="arithmatex">\(\text{ASL} = \displaystyle\frac{b+1}{2} + \displaystyle\frac{s+1}{2} = \displaystyle\frac{s^2+2s+n}{2s}\)</span>。在块大小取最优值 <span class="arithmatex">\(s = \sqrt{n}\)</span> 时， ASL 取到最小值 <span class="arithmatex">\(\sqrt{n}+1\)</span>。</p>
+<p>如果将长度为 n 的查找表均匀地分为每块包含 s 个元素的 b 块表（ n = bs ），假设索引和块内的查找均采用顺序查找，在等概率条件下的 ASL 是 <span class="arithmatex">\(\text{ASL} = \dfrac{b+1}{2} + \dfrac{s+1}{2} = \dfrac{s^2+2s+n}{2s}\)</span>。在块大小取最优值 <span class="arithmatex">\(s = \sqrt{n}\)</span> 时， ASL 取到最小值 <span class="arithmatex">\(\sqrt{n}+1\)</span>。</p>
 <h2 id="树形查找">树形查找<a class="headerlink" href="#树形查找" title="Permanent link">&para;</a></h2>
 <h3 id="二叉排序树-bst">二叉排序树 (BST)<a class="headerlink" href="#二叉排序树-bst" title="Permanent link">&para;</a></h3>
 <p>在实际情况中，我们经常需要动态查找、插入和删除数据，并且希望尽可能快。这个时候我们就需要一个有序的结构。二叉排序树可以胜任这个工作。一棵二叉排序树：</p>
@@ -2986,7 +2986,7 @@
 </li>
 <li>
 <p>有 n 个内部结点的红黑树高度 <span class="arithmatex">\(h \leq 2\log_2(n+1)\)</span>。</p>
-<p>根据前面的结论，从根到叶结点（不含叶结点）的任意一条简单路径上至少有一半是黑色结点，因此根的黑高至少是 <span class="arithmatex">\(h/2\)</span>。由此，<span class="arithmatex">\(n \geq 2^{\displaystyle\frac{h}{2}} - 1\)</span>（每一个黑高最多对应一红一黑 2 个结点），因而得出结论。</p>
+<p>根据前面的结论，从根到叶结点（不含叶结点）的任意一条简单路径上至少有一半是黑色结点，因此根的黑高至少是 <span class="arithmatex">\(h/2\)</span>。由此，<span class="arithmatex">\(n \geq 2^{\dfrac{h}{2}} - 1\)</span>（每一个黑高最多对应一红一黑 2 个结点），因而得出结论。</p>
 </li>
 </ol>
 </div>
@@ -3071,7 +3071,7 @@
 <h3 id="b-树和-b-树">B 树和 B+ 树<a class="headerlink" href="#b-树和-b-树" title="Permanent link">&para;</a></h3>
 <p>m 阶 B 树是一种自平衡的 m 路查找树，它或为空树，或是满足以下特性的 m 叉树：</p>
 <ol>
-<li>非叶的根结点至少有 2 个孩子，其余的所有非叶结点至少有 <span class="arithmatex">\(\lceil \displaystyle\frac{m}{2} \rceil\)</span> 个孩子；</li>
+<li>非叶的根结点至少有 2 个孩子，其余的所有非叶结点至少有 <span class="arithmatex">\(\lceil \dfrac{m}{2} \rceil\)</span> 个孩子；</li>
 <li>每个结点至多有 m 个孩子；</li>
 <li>若一个结点有 k 个孩子，则它本身恰包含 k-1 个关键字；</li>
 <li>
@@ -3099,15 +3099,15 @@ T_{k-1} 中所有关键字 &gt; K_{k-1}
 <p>而磁盘的存取次数和树的高度成正比，我们下面来讨论 B 树的高度范围。设 <span class="arithmatex">\(n \geq 1\)</span>，对于任意一棵包含 n 个 <strong>关键字</strong>、高度为 h、阶数为 m 的 B 树：</p>
 <ul>
 <li>最小高度：每个结点拥有最多的关键字。在这种情况下， B 树最多可以容纳 <span class="arithmatex">\((m-1)(1+m+m^2+\dots+m^{h-1}) = m^h-1\)</span> 个关键字，于是 <span class="arithmatex">\(n \leq m^h-1\)</span>，<span class="arithmatex">\(h \geq \log_m(n+1)\)</span>；</li>
-<li>最大高度：每个结点拥有最少的关键字。在这种情况下，第 1 层有 1 个结点，第 2 层至少有 2 个结点；除根结点外，每个非叶结点至少有 <span class="arithmatex">\(\lceil \displaystyle\frac{m}{2} \rceil\)</span> 个孩子，以此类推，第 h+1 层至少有 <span class="arithmatex">\(2(\lceil \displaystyle\frac{m}{2} \rceil)^{h-1}\)</span>。所以所以对包含 n 个关键字的 B 树，其外部结点恒有 n+1 个，于是 <span class="arithmatex">\(n+1 \geq 2(\lceil \displaystyle\frac{m}{2} \rceil)^{h-1}\)</span>，<span class="arithmatex">\(h \leq \log_{\lceil \frac{m}{2} \rceil}(\displaystyle\frac{n+1}{2}) + 1\)</span>。</li>
+<li>最大高度：每个结点拥有最少的关键字。在这种情况下，第 1 层有 1 个结点，第 2 层至少有 2 个结点；除根结点外，每个非叶结点至少有 <span class="arithmatex">\(\lceil \dfrac{m}{2} \rceil\)</span> 个孩子，以此类推，第 h+1 层至少有 <span class="arithmatex">\(2(\lceil \frac{m}{2} \rceil)^{h-1}\)</span>。所以所以对包含 n 个关键字的 B 树，其外部结点恒有 n+1 个，于是 <span class="arithmatex">\(n+1 \geq 2(\lceil \dfrac{m}{2} \rceil)^{h-1}\)</span>，<span class="arithmatex">\(h \leq \log_{\lceil \frac{m}{2} \rceil}(\dfrac{n+1}{2}) + 1\)</span>。</li>
 </ul>
-<p>也即树的高度的范围在 <span class="arithmatex">\(\log_m(n+1) \leq h \leq \log_{\lceil \frac{m}{2} \rceil}(\displaystyle\frac{n+1}{2}) + 1\)</span>.</p>
+<p>也即树的高度的范围在 <span class="arithmatex">\(\log_m(n+1) \leq h \leq \log_{\lceil \frac{m}{2} \rceil}(\dfrac{n+1}{2}) + 1\)</span>.</p>
 <h4 id="b-树的插入">B 树的插入<a class="headerlink" href="#b-树的插入" title="Permanent link">&para;</a></h4>
 <p>将关键字 key 插入 B 树的过程可以大致分为：</p>
 <ol>
 <li>定位。这里我们只考虑 key 不在 B 树中的情况，因为 key 如果在树中，树只是做了一轮查找并没有发生结构变化。在这个条件下，插入必然发生在最底层的终端结点。</li>
-<li>插入、分裂。注意到每个非根结点的关键字个数必须维持在区间 <span class="arithmatex">\([\lceil \displaystyle\frac{m}{2} \rceil -1, m-1]\)</span> 内。若该结点在插入 key 后关键字个数没有超过上限，则可直接插入无需后续考量；若关键字总数超过上限，则必须对该结点进行分裂。<ul>
-<li>分裂：创建一个新结点，将插入 key 后的原结点从中间位置（一般取第 <span class="arithmatex">\(\lceil \displaystyle\frac{m}{2} \rceil\)</span> 个）将结点一分为二，左半部分保留在原结点，有伴部分移动至新结点中，中间位置的关键字本身被提升并插入原结点的父结点。若父结点因接收该关键字导致需要分裂，则对父结点递归进行分裂。这一过程可能一直向上传播直至根结点。若根结点也需要被分裂，则树高 +1.</li>
+<li>插入、分裂。注意到每个非根结点的关键字个数必须维持在区间 <span class="arithmatex">\([\lceil \dfrac{m}{2} \rceil -1, m-1]\)</span> 内。若该结点在插入 key 后关键字个数没有超过上限，则可直接插入无需后续考量；若关键字总数超过上限，则必须对该结点进行分裂。<ul>
+<li>分裂：创建一个新结点，将插入 key 后的原结点从中间位置（一般取第 <span class="arithmatex">\(\lceil \dfrac{m}{2} \rceil\)</span> 个）将结点一分为二，左半部分保留在原结点，有伴部分移动至新结点中，中间位置的关键字本身被提升并插入原结点的父结点。若父结点因接收该关键字导致需要分裂，则对父结点递归进行分裂。这一过程可能一直向上传播直至根结点。若根结点也需要被分裂，则树高 +1.</li>
 </ul>
 </li>
 </ol>
@@ -3115,15 +3115,15 @@ T_{k-1} 中所有关键字 &gt; K_{k-1}
 <p>将关键字 key 从 B 树中删除同样需要先定位。回忆我们前面提到 B 树非根结点的关键字个数数量限制，在删除时我们同样需要关注关键字的数量。</p>
 <p>以下我们只展开 key 在终端结点的情况。如果 key 在非终端结点，那么可以用 key 的前驱（左侧最近子树的最右下元素）或后继（右侧最近子树最左下元素）来替代 key ，随后直接删除前驱/后继即可。注意到这里的前驱/后继一定在终端结点，因此这种情况是可以归结的。</p>
 <ul>
-<li>若 key 被删除前所在结点拥有 <span class="arithmatex">\(\geq \lceil \displaystyle\frac{m}{2} \rceil\)</span> 个关键字，则可以 <strong>直接删除</strong>；</li>
-<li>若 key 被删除前所在结点拥有 <span class="arithmatex">\(\lceil \displaystyle\frac{m}{2} \rceil - 1\)</span> 个关键字：<ul>
+<li>若 key 被删除前所在结点拥有 <span class="arithmatex">\(\geq \lceil \dfrac{m}{2} \rceil\)</span> 个关键字，则可以 <strong>直接删除</strong>；</li>
+<li>若 key 被删除前所在结点拥有 <span class="arithmatex">\(\lceil \dfrac{m}{2} \rceil - 1\)</span> 个关键字：<ul>
 <li>
-<p>若所在结点的相邻兄弟结点拥有 <span class="arithmatex">\(\geq \lceil \displaystyle\frac{m}{2} \rceil\)</span> 个关键字，则可以从兄弟结点 <strong>借位</strong>。可以使用<em>父子借位法</em>，请看图示。</p>
+<p>若所在结点的相邻兄弟结点拥有 <span class="arithmatex">\(\geq \lceil \dfrac{m}{2} \rceil\)</span> 个关键字，则可以从兄弟结点 <strong>借位</strong>。可以使用<em>父子借位法</em>，请看图示。</p>
 <p><img alt="B 树删除的借位" src="../../../images/DS/ch7-bt-borrow.svg" /></p>
-<p>例如上图的 4 阶 B 树（<span class="arithmatex">\(m = 4\)</span>，非根结点至少含 <span class="arithmatex">\(\lceil \displaystyle\frac{m}{2} \rceil - 1 = 1\)</span> 个关键字）中删除终端结点中的 15 ：删除后左结点为空，而其兄弟结点 <span class="arithmatex">\([40, 45]\)</span> 拥有 2 个关键字（<span class="arithmatex">\(\geq \lceil \displaystyle\frac{4}{2} \rceil\)</span>），于是借位——父结点中分割它们的关键字 30 下移至左结点，兄弟结点中的最小关键字 40 上移至父结点，得到新的树。
-    -   若所在结点的相邻兄弟结点也只拥有 <span class="arithmatex">\(\lceil \displaystyle\frac{m}{2} \rceil - 1\)</span> 个关键字，则删除 key 后，需要将原所在结点、其中一个相邻兄弟节点和父结点中分割它们的关键字 <strong>合并</strong> 为一个新结点。</p>
+<p>例如上图的 4 阶 B 树（<span class="arithmatex">\(m = 4\)</span>，非根结点至少含 <span class="arithmatex">\(\lceil \dfrac{m}{2} \rceil - 1 = 1\)</span> 个关键字）中删除终端结点中的 15 ：删除后左结点为空，而其兄弟结点 <span class="arithmatex">\([40, 45]\)</span> 拥有 2 个关键字（<span class="arithmatex">\(\geq \lceil \dfrac{4}{2} \rceil\)</span>），于是借位——父结点中分割它们的关键字 30 下移至左结点，兄弟结点中的最小关键字 40 上移至父结点，得到新的树。
+    -   若所在结点的相邻兄弟结点也只拥有 <span class="arithmatex">\(\lceil \dfrac{m}{2} \rceil - 1\)</span> 个关键字，则删除 key 后，需要将原所在结点、其中一个相邻兄弟节点和父结点中分割它们的关键字 <strong>合并</strong> 为一个新结点。</p>
 <p><img alt="B 树删除的合并" src="../../../images/DS/ch7-bt-merge.svg" /></p>
-<p>例如上图的 4 阶 B 树中删除终端结点中的 15 ：删除后左结点为空，而其兄弟结点 <span class="arithmatex">\([40]\)</span> 也只拥有 <span class="arithmatex">\(\lceil \displaystyle\frac{4}{2} \rceil - 1 = 1\)</span> 个关键字，无法借位，于是将空结点、兄弟结点 <span class="arithmatex">\([40]\)</span> 与父结点中分割它们的关键字 30 合并为新结点 <span class="arithmatex">\([30, 40]\)</span>，得到新的树。</p>
+<p>例如上图的 4 阶 B 树中删除终端结点中的 15 ：删除后左结点为空，而其兄弟结点 <span class="arithmatex">\([40]\)</span> 也只拥有 <span class="arithmatex">\(\lceil \dfrac{4}{2} \rceil - 1 = 1\)</span> 个关键字，无法借位，于是将空结点、兄弟结点 <span class="arithmatex">\([40]\)</span> 与父结点中分割它们的关键字 30 合并为新结点 <span class="arithmatex">\([30, 40]\)</span>，得到新的树。</p>
 </li>
 </ul>
 </li>
@@ -3132,7 +3132,7 @@ T_{k-1} 中所有关键字 &gt; K_{k-1}
 <p>B+ 树是为了满足数据库系统高效检索的需求而设计的 <strong>B 树变体</strong>。一棵 B+ 树或者是空树，或者是满足下列条件的 m 叉树：</p>
 <ol>
 <li>每个分支结点最多有 m 个孩子；</li>
-<li>非叶的根结点至少有 2 个孩子，其余每个分支节点至少有 <span class="arithmatex">\(\lceil \displaystyle\frac{m}{2} \rceil\)</span> 个孩子；</li>
+<li>非叶的根结点至少有 2 个孩子，其余每个分支节点至少有 <span class="arithmatex">\(\lceil \dfrac{m}{2} \rceil\)</span> 个孩子；</li>
 <li>每个分支结点的关键字个数等于其孩子个数；</li>
 <li>所有关键字及其对应的记录指针均存储在叶结点中；叶结点内的关键字按升序排列，且相邻叶结点通过指针按关键字顺序链接，从而支持高效的顺序查找；</li>
 <li>所有分支结点（"索引的索引"）仅包含用于引导查找的关键字以及指向各子结点的指针。一般引导查找的关键字都是对应子结点中关键字的最大值。</li>
@@ -3156,15 +3156,15 @@ T_{k-1} 中所有关键字 &gt; K_{k-1}
 <p><strong>哈希表</strong> 就是这样一种数据结构，它通过把关键字值映射到表中一个位置来访问记录，以加快查找的速度。它同样支持查询、插入、删除等操作。<strong>哈希函数</strong>（ Hash 函数，或称散列函数）是一种将关键字映射到对应存储地址的函数。这里的地址可以是数组下标、索引或内存地址等，即对于关键字（或称标识符， identifier ）<span class="arithmatex">\(x\)</span>，哈希函数 <span class="arithmatex">\(f(x)\)</span> 表示 <span class="arithmatex">\(x\)</span> 在表中的位置。也因此，在理想情况下对哈希表进行查找的时间复杂度为 <span class="arithmatex">\(O(1)\)</span>，与表中元素的数量无关。</p>
 <p>我们设一个哈希表有 b 个桶 (bucket ，也即哈希函数的取值范围)，每个桶有 s 个槽 (slot ，也即一个哈希值可以对应多少记录)。我们记 T 表示 <span class="arithmatex">\(x\)</span> 可能的取值的个数， n 表示表中已经有的标识符数量，那么</p>
 <ul>
-<li>标识符密度定义为 <span class="arithmatex">\(\displaystyle\frac{n}{T}\)</span></li>
-<li>装载密度 <span class="arithmatex">\(\lambda = \displaystyle\frac{n}{bs}\)</span>（《王道》中称为装载因子 <span class="arithmatex">\(\alpha = \displaystyle\frac{n}{散列表长度}\)</span>）。</li>
+<li>标识符密度定义为 <span class="arithmatex">\(\dfrac{n}{T}\)</span></li>
+<li>装载密度 <span class="arithmatex">\(\lambda = \dfrac{n}{bs}\)</span>（《王道》中称为装载因子 <span class="arithmatex">\(\alpha = \dfrac{n}{散列表长度}\)</span>）。</li>
 </ul>
 <p>当存在 <span class="arithmatex">\(x_1 \neq x_2\)</span> 但是 <span class="arithmatex">\(f(x_1) = f(x_2)\)</span> 的情况，我们称之为发生了 <strong>碰撞</strong> 或 <strong>冲突</strong> (collision)。当哈希表的一个桶已经装满但仍然有新的标识符插入时，我们称发生了 <strong>溢出</strong> (overflow)。</p>
 <h3 id="哈希函数">哈希函数<a class="headerlink" href="#哈希函数" title="Permanent link">&para;</a></h3>
 <p>构造哈希函数时需要注意以下几点：</p>
 <ol>
 <li>哈希函数的定义域必须包含全部关键字，而值域由哈希表的大小决定；</li>
-<li>哈希函数应该让取到每个值的概率相等 (unbiased)，即 <span class="arithmatex">\(P(f(x) = i) = \displaystyle\frac{1}{b}\)</span>，这样的哈希函数被称为均匀哈希函数；</li>
+<li>哈希函数应该让取到每个值的概率相等 (unbiased)，即 <span class="arithmatex">\(P(f(x) = i) = \dfrac{1}{b}\)</span>，这样的哈希函数被称为均匀哈希函数；</li>
 <li>哈希函数应该尽量简单、易于计算；</li>
 <li>哈希函数计算出的地址应该尽可能均匀地分布在整个地址空间，以有效减少冲突。</li>
 </ol>
@@ -3250,8 +3250,8 @@ H_i(x) = (H(x) + d_i) \% m
 <li><strong>线性探测</strong>。<span class="arithmatex">\(d_i = i\)</span>。<ul>
 <li>冲突发生时，依次查看表中下一个单元。如此循环，只要表未满，必能找到一个空闲单元。</li>
 <li>会导致聚集 (clustering) 现象：原本映射到地址 i 的同义词被映射到 i+1 ，而本应该存入 i+1 的元素则被迫占用 i+2 ，以此类推。这会导致大量元素在相邻地址上聚集，搜索次数会变得非常大。<ul>
-<li>使用线性探测的探测次数对于插入和不成功查找来说，约为 <span class="arithmatex">\(\displaystyle\frac{1}{2}(1 + \displaystyle\frac{1}{(1-\lambda)^2})\)</span></li>
-<li>而对于成功查找来说，需要约 <span class="arithmatex">\(\displaystyle\frac{1}{2}(1 + \displaystyle\frac{1}{1-\lambda})\)</span></li>
+<li>使用线性探测的探测次数对于插入和不成功查找来说，约为 <span class="arithmatex">\(\dfrac{1}{2}(1 + \dfrac{1}{(1-\lambda)^2})\)</span></li>
+<li>而对于成功查找来说，需要约 <span class="arithmatex">\(\dfrac{1}{2}(1 + \dfrac{1}{1-\lambda})\)</span></li>
 </ul>
 </li>
 </ul>

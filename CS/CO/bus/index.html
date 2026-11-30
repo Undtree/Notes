@@ -1105,7 +1105,7 @@
   <a href="#常见的总线标准" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        常见的总线标准*
+        常见的总线标准
       </span>
     </span>
   </a>
@@ -1329,17 +1329,6 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         分离式定时
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#几种定时方式的比较" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        几种定时方式的比较
       </span>
     </span>
   </a>
@@ -2402,7 +2391,7 @@
   <a href="#常见的总线标准" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        常见的总线标准*
+        常见的总线标准
       </span>
     </span>
   </a>
@@ -2632,17 +2621,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#几种定时方式的比较" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        几种定时方式的比较
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2752,16 +2730,17 @@
 </table>
 </center>
 <p>这里的“数据”是在线路上传送的编码信息，并不限于程序的操作数。例如， I/O 接口的控制命令字通过数据线写入控制寄存器，而“本次是写操作”由控制线表明，具体见<a href="../co_IO/#io接口的基本结构">I/O 接口的基本结构</a>。</p>
-<p>CPU 和 <a href="../co_IO/#dma方式">DMA 控制器</a>都可以成为总线主设备。在一次事务中，当前主设备给出地址，从设备按地址响应，这就是地址信号的主从方向。</p>
-<h3 id="常见的总线标准">常见的总线标准*<a class="headerlink" href="#常见的总线标准" title="Permanent link">&para;</a></h3>
+<p>CPU 和 <a href="../co_IO/#dma-方式">DMA 控制器</a>都可以成为总线主设备。在一次事务中，当前主设备给出地址，从设备按地址响应，这就是地址信号的主从方向。</p>
+<h3 id="常见的总线标准">常见的总线标准<a class="headerlink" href="#常见的总线标准" title="Permanent link">&para;</a></h3>
 <p><strong>总线标准</strong> 规定互连的电气、机械和传输协议等要求，便于不同部件采用相容的接口。</p>
-<p>下表整理典型总线与接口。串行、并行说明传送方式，系统、局部和设备接口说明连接位置。</p>
+<p>下表列出了一些典型的总线与接口。</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
 <th>名称</th>
 <th>英文名称或含义</th>
+<th>串行／并行</th>
 <th>典型特点</th>
 </tr>
 </thead>
@@ -2769,62 +2748,74 @@
 <tr>
 <td>ISA</td>
 <td>Industry Standard Architecture</td>
-<td>早期并行系统总线，传输能力较低， CPU 占用与中断资源开销较大</td>
+<td>并行</td>
+<td>早期系统总线，传输能力较低， CPU 占用与中断资源开销较大</td>
 </tr>
 <tr>
 <td>EISA</td>
 <td>Extended Industry Standard Architecture</td>
+<td>并行</td>
 <td>扩展 ISA ，支持多主控器和突发传送，并兼容 ISA</td>
 </tr>
 <tr>
 <td>VESA 局部总线</td>
 <td>Video Electronics Standards Association</td>
-<td>面向高速图形等需求的 32 位并行局部总线</td>
+<td>并行</td>
+<td>面向高速图形等需求的 32 位局部总线</td>
 </tr>
 <tr>
 <td>PCI</td>
 <td>Peripheral Component Interconnect</td>
-<td>与处理器时钟相对独立的 32 位或 64 位并行外围总线，支持即插即用</td>
+<td>并行</td>
+<td>与处理器时钟相对独立的 32 位或 64 位外围总线，支持即插即用</td>
 </tr>
 <tr>
 <td>AGP</td>
 <td>Accelerated Graphics Port</td>
-<td>面向图形卡的专用并行接口，支持高效访问系统主存</td>
+<td>并行</td>
+<td>面向图形卡的专用接口，支持高效访问系统主存</td>
 </tr>
 <tr>
 <td>PCI Express ／ PCIe</td>
 <td>PCI Express</td>
-<td>高速串行点对点互连，可组合多条通道，支持全双工</td>
+<td>串行</td>
+<td>高速点对点互连，可组合多条通道，支持全双工</td>
 </tr>
 <tr>
 <td>RS-232C</td>
-<td>串行通信接口标准</td>
-<td>用于数据终端与通信设备等的串行连接</td>
+<td>推荐标准 232-C</td>
+<td>串行</td>
+<td>用于数据终端与通信设备等的连接</td>
 </tr>
 <tr>
 <td>USB</td>
 <td>Universal Serial Bus</td>
-<td>外设串行连接，支持即插即用、热插拔及多设备连接</td>
+<td>串行</td>
+<td>外设连接，支持即插即用、热插拔及多设备连接</td>
 </tr>
 <tr>
 <td>PCMCIA</td>
 <td>Personal Computer Memory Card International Association</td>
-<td>传统笔记本并行扩展卡接口，支持即插即用</td>
+<td>并行</td>
+<td>传统笔记本扩展卡接口，支持即插即用</td>
 </tr>
 <tr>
 <td>IDE ／ ATA</td>
 <td>Integrated Drive Electronics ／ ATA</td>
-<td>硬盘、光驱等的传统并行设备接口</td>
+<td>并行</td>
+<td>硬盘、光驱等的传统设备接口</td>
 </tr>
 <tr>
 <td>传统 SCSI</td>
 <td>Small Computer System Interface</td>
-<td>常用于存储设备的并行接口</td>
+<td>并行</td>
+<td>常用于存储设备的接口</td>
 </tr>
 <tr>
 <td>SATA</td>
 <td>Serial Advanced Technology Attachment</td>
-<td>ATA 系列的串行设备接口</td>
+<td>串行</td>
+<td>ATA 系列的设备接口</td>
 </tr>
 </tbody>
 </table>
@@ -2983,7 +2974,7 @@ B_{\mathrm{effective}}=
 <li><strong>分布式</strong>：不设集中仲裁器，各主设备按共享协议竞争。可靠性较好，但时序控制更复杂。</li>
 </ul>
 <p>常见思路包括链式传递允许信号、集中并行判优和分布式自选择。设计时既要考虑优先级，也要考虑公平性，避免某个申请者长期无法取得通路。</p>
-<p>仲裁决定 <strong>谁先使用总线</strong>，<a href="#总线定时">总线定时</a>决定 <strong>取得通路后怎样协调传送</strong>。它与<a href="../co_IO/#中断请求与响应判优">I/O 中断判优</a>的对象不同：后者选择 CPU 接下来响应哪个中断请求。</p>
+<p>仲裁会决定 <strong>谁先使用总线</strong>，<a href="#总线定时">总线定时</a>则决定 <strong>取得通路后怎样协调传送</strong>。它与<a href="../co_IO/#中断请求与响应判优">I/O 中断判优</a>的对象不同：后者选择 CPU 接下来响应哪个中断请求。</p>
 <h2 id="总线事务和定时">总线事务和定时<a class="headerlink" href="#总线事务和定时" title="Permanent link">&para;</a></h2>
 <h3 id="总线事务">总线事务<a class="headerlink" href="#总线事务" title="Permanent link">&para;</a></h3>
 <p><strong>总线事务</strong> 是主设备与从设备的一次完整信息交换。主设备发起并控制事务，如 CPU、DMA 控制器。从设备响应请求，如主存、I/O 接口。读事务由从设备向主设备返回数据，写事务由主设备向从设备送数据。</p>
@@ -3106,9 +3097,10 @@ T_{\mathrm{burst}}=t_a+t_r+nt_d.
 <li>从设备准备好后，重新取得总线，以应答阶段主设备的身份返回结果。</li>
 </ol>
 <p>它提高了总线利用率，但需要管理未完成事务及其对应的应答，并增加仲裁与协议控制。多个事务可以同时处于“已请求、尚未完成”的状态，每一时刻的共享传送通路仍需按规则分配。</p>
-<h4 id="几种定时方式的比较">几种定时方式的比较<a class="headerlink" href="#几种定时方式的比较" title="Permanent link">&para;</a></h4>
+<div class="admonition note">
+<p class="admonition-title">几种定时方式的比较</p>
 <p>四种方式的差别主要有两点。一是事务何时开始、何时结束由谁决定；二是等待期间，总线能否转作他用。</p>
-<center class="centered-table">
+<center class="centered-table" markdown="1">
 <table>
 <thead>
 <tr>
@@ -3151,7 +3143,11 @@ T_{\mathrm{burst}}=t_a+t_r+nt_d.
 </tbody>
 </table>
 </center>
-<p>同步与半同步依赖统一时钟，异步依赖握手。分离式则把一次事务拆成两个可独立调度的阶段。</p>
+<ul>
+<li>同步与半同步的方式依赖统一时钟，异步方式依赖握手信号；</li>
+<li>分离式则是实际上把一次事务拆成两个可独立调度的阶段。</li>
+</ul>
+</div>
 
 
 

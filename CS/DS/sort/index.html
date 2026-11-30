@@ -2836,30 +2836,7 @@
 </ol>
 <p>满足条件 1) 的堆称为大根堆，满足条件 2) 的堆称为小根堆。</p>
 <div class="admonition note">
-<p class="admonition-title">堆（二叉堆）的基本操作</p>
-<p>以小根堆为例。</p>
-<ul>
-<li>
-<ul>
-<li>为了保持完全二叉树的形状，首先在树的末尾（数组最后一个有效位置的后一个位置）创建一个“空穴”；</li>
-<li>然后将待插入的新元素与空穴的父节点比较，如果新元素更小，就将父节点的值下移填入空穴，空穴随之上移。不断重复这个比较和上移的过程（即上滤），直到找到合适的位置，填入待插入的元素。</li>
-<li>单次操作时间复杂度为 <span class="arithmatex">\(O(\log_2 n)\)</span>。</li>
-</ul>
-<p>插入 (Insertion) 与上滤 (Percolate Up)：</p>
-<div class="admonition tip">
-<p class="admonition-title">“哨兵”</p>
-<p>利用数组索引 <code>0</code> 放置一个比所有可能输入都小的“哨兵”值，可以省去循环中判断越界的开销。</p>
-</div>
-</li>
-<li>
-<p>删除 (Deletion) 与下滤 (Percolate Down)：</p>
-<ul>
-<li>最小元素就是根节点，直接将其删除，此时根部留下一个“空穴”；</li>
-<li>随后取出堆中最后一个元素。比较空穴的两个子节点，选出较小的一个，将该子节点上移填入空穴，空穴随之下移。重复这个过程（即下滤），直到堆中的最后一个元素能够合法放入空穴。</li>
-<li>单次操作时间复杂度同样为 <span class="arithmatex">\(O(\log_2 n)\)</span>。</li>
-</ul>
-</li>
-</ul>
+<p class="admonition-title"><a href=".././trees/#二叉堆的基本操作">堆（二叉堆）的基本操作</a></p>
 </div>
 <p>堆排序的基本思路是，首先将待排序序列构建成初始堆。随后，每次取出堆顶元素（小根堆就是取最小，大根堆就是取最大），剩下的元素重新调整为堆（删除堆顶、下滤空穴）。</p>
 <div class="admonition note">

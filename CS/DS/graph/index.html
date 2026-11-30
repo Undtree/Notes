@@ -838,10 +838,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#广度优先-breadth-first-搜索bfs" class="md-nav__link">
+  <a href="#bfs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        广度优先 (Breadth-First) 搜索，BFS
+        BFS
       </span>
     </span>
   </a>
@@ -849,10 +849,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#深度优先-depth-first-搜索dfs" class="md-nav__link">
+  <a href="#dfs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        深度优先 (Depth-First) 搜索，DFS
+        DFS
       </span>
     </span>
   </a>
@@ -2310,10 +2310,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#广度优先-breadth-first-搜索bfs" class="md-nav__link">
+  <a href="#bfs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        广度优先 (Breadth-First) 搜索，BFS
+        BFS
       </span>
     </span>
   </a>
@@ -2321,10 +2321,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#深度优先-depth-first-搜索dfs" class="md-nav__link">
+  <a href="#dfs" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        深度优先 (Depth-First) 搜索，DFS
+        DFS
       </span>
     </span>
   </a>
@@ -2451,7 +2451,6 @@
 <li>"极大"的意思是包含了依附于连通分量中顶点的<strong>所有边</strong>。</li>
 <li><span class="arithmatex">\(G\)</span> 的每个顶点恰好属于<strong>唯一一个</strong>极大连通子图；所有极大连通子图互不相交，且并集覆盖 <span class="arithmatex">\(G\)</span> 的全部顶点（构成顶点集的一个划分）。</li>
 <li><span class="arithmatex">\(G\)</span> 本身连通 <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\(G\)</span> 只有一个极大连通子图（即 <span class="arithmatex">\(G\)</span> 自身）。</li>
-<li><em>注意：这里的"极大"针对的是顶点集合——在保持连通的前提下，顶点数量已无法再增加。对于有向图，对应概念为强连通分量</em>。</li>
 </ul>
 </div>
 <details class="example">
@@ -2472,7 +2471,6 @@
 <li>若 <span class="arithmatex">\(G'\)</span> 含有 <span class="arithmatex">\(G\)</span> 的全部 <span class="arithmatex">\(n\)</span> 个顶点，则 <span class="arithmatex">\(G'\)</span> 恰好有 <span class="arithmatex">\(n-1\)</span> 条边，即 <span class="arithmatex">\(G'\)</span> 是一棵<strong>生成树 (Spanning Tree)</strong>。</li>
 <li>边数已是在"保持连通（并涵盖全部顶点）"前提下的<strong>最小值</strong>：少一条边即不连通，多一条边则产生回路。</li>
 <li>极小连通子图<strong>一般不唯一</strong>：同一个连通图通常存在多棵不同的生成树。</li>
-<li>辨析："极大连通子图"在<strong>顶点维度</strong>上求"包含关系最大"；"极小连通子图"在<strong>边维度</strong>上求"删除关系最小"。二者优化的维度不同，不可混淆。</li>
 </ul>
 </div>
 <details class="example">
@@ -2484,9 +2482,16 @@
 <li>类比：拉一个 40 人的群，并不需要两两都是好友，只要有一条主干线把所有人群串起来即可；再多加一条边（多余的关系）就属于浪费。</li>
 </ul>
 </details>
+<div class="admonition warning">
+<p class="admonition-title">辨析</p>
+<ul>
+<li>"极大连通子图"在<strong>顶点的维度</strong>上求"包含关系最大"：在保持连通的前提下，顶点数量已无法再增加。对于有向图，对应概念为强连通分量。</li>
+<li>"极小连通子图"在<strong>边的维度</strong>上求"删除关系最小"：在保持连通的前提下，不能有任何边再删去。</li>
+</ul>
+</div>
 <h2 id="图的遍历">图的遍历<a class="headerlink" href="#图的遍历" title="Permanent link">&para;</a></h2>
-<h3 id="广度优先-breadth-first-搜索bfs">广度优先 (Breadth-First) 搜索， BFS<a class="headerlink" href="#广度优先-breadth-first-搜索bfs" title="Permanent link">&para;</a></h3>
-<p>其基本思想是，</p>
+<h3 id="bfs">BFS<a class="headerlink" href="#bfs" title="Permanent link">&para;</a></h3>
+<p><strong>广度优先 (Breadth-First) 搜索</strong> 的其基本思想是，</p>
 <ol>
 <li>首先访问起始节点 <span class="arithmatex">\(v\)</span>，然后从 <span class="arithmatex">\(v\)</span> 出发，依次访问 <span class="arithmatex">\(v\)</span> 的所有未被访问的邻接节点 <span class="arithmatex">\(w_1, w_2, \dots, w_i\)</span>；</li>
 <li>随后再依次访问 <span class="arithmatex">\(w_1, w_2, \dots, w_i\)</span> 的所有未被访问的邻接节点；</li>
@@ -2497,8 +2502,8 @@
 <p>在执行 BFS 的过程中，我们需要一个辅助队列，暂存当前层顶点的下一层顶点。每个顶点最多入队一次，在最坏情况下， BFS 的空间复杂度是 <span class="arithmatex">\(O(|V|)\)</span>。</p>
 <p>采用 BFS 的遍历实质上是对每个顶点查找其邻接点的过程。采用 <strong>邻接表</strong> 存储时，每个顶点需要搜索（入队）一次，时间复杂度 <span class="arithmatex">\(O(|V|)\)</span>；搜索每个顶点的邻接点时，遍历每个顶点的边表，最终每条边均需访问一次，时间复杂度 <span class="arithmatex">\(O(|E|)\)</span>，因此总的时间复杂度为 <span class="arithmatex">\(O(|V|+|E|)\)</span>。采用 <strong>邻接矩阵</strong> 存储时，查找每个顶点的临界点的时间复杂度是 <span class="arithmatex">\(O(|V|)\)</span>，因此总的时间复杂度为 <span class="arithmatex">\(O(|V|^2)\)</span>。</p>
 <p>不难发现， BFS 总是按照距离由近到远的顺序遍历图中的顶点，从而保证了每个顶点首次被访问时，所经过的路径一定是最短路径。最短路径一定是 <strong>简单路径</strong>，也即没有重复顶点的路径。所以， BFS 可以求解 <strong>无权图的单源最短路径问题</strong>。</p>
-<h3 id="深度优先-depth-first-搜索dfs">深度优先 (Depth-First) 搜索， DFS<a class="headerlink" href="#深度优先-depth-first-搜索dfs" title="Permanent link">&para;</a></h3>
-<p>类似树的先序遍历。其基本思想是，</p>
+<h3 id="dfs">DFS<a class="headerlink" href="#dfs" title="Permanent link">&para;</a></h3>
+<p>类似树的先序遍历。<strong>深度优先 (Depth-First) 搜索</strong> 的基本思想是，</p>
 <ol>
 <li>首先访问起始节点 <span class="arithmatex">\(v\)</span>，然后从 <span class="arithmatex">\(v\)</span> 出发，访问 <span class="arithmatex">\(v\)</span> 的一个未被访问的邻接节点 <span class="arithmatex">\(w_1\)</span>；</li>
 <li>随后访问 <span class="arithmatex">\(w_1\)</span> 的一个未被访问的邻接节点 <span class="arithmatex">\(x_1\)</span>，以此类推；</li>
@@ -2508,7 +2513,7 @@
 <p>我们通常采用递归的方式实现 DFS。因此，在最坏情况下，递归深度可达 <span class="arithmatex">\(|V|\)</span>，因而空间复杂度为 <span class="arithmatex">\(O(|V|)\)</span>。</p>
 <p>采用 DFS 的遍历本质上是通过边依次访问邻接点的过程。和 BFS 一样，其时间复杂度进取决于图的存储结构。采用 <strong>邻接表</strong> 存储时，总的时间复杂度为 <span class="arithmatex">\(O(|V|+|E|)\)</span>。采用 <strong>邻接矩阵</strong> 存储时，总的时间复杂度为 <span class="arithmatex">\(O(|V|^2)\)</span>。</p>
 <div class="admonition note">
-<p class="admonition-title">生成树</p>
+<p class="admonition-title">遍历得到的生成树</p>
 <p>BFS 和 DFS 的生成树存在的前提是图是连通图（否则是生成森林）。不论是 BFS 还是 DFS ，基于 <strong>邻接表</strong> 得到的生成树是不唯一的；基于 <strong>邻接矩阵和同一源点</strong> 得到的生成树是唯一的。</p>
 </div>
 <h3 id="遍历与连通性">遍历与连通性<a class="headerlink" href="#遍历与连通性" title="Permanent link">&para;</a></h3>
@@ -2520,18 +2525,27 @@
 <p>如上图所示，该有向图是 <strong>弱连通</strong> 的（忽略方向后所有顶点连通），但顶点 <span class="arithmatex">\(1\)</span>、<span class="arithmatex">\(3\)</span> 都只指向顶点 <span class="arithmatex">\(2\)</span>，没有任何边离开顶点 <span class="arithmatex">\(2\)</span>：从顶点 <span class="arithmatex">\(2\)</span> 出发的单次 DFS/BFS 只能访问到 <span class="arithmatex">\(2\)</span> 自身，无法到达 <span class="arithmatex">\(1\)</span> 和 <span class="arithmatex">\(3\)</span>，故该图 <strong>不是强连通</strong> 的。</p>
 <h2 id="图的应用">图的应用<a class="headerlink" href="#图的应用" title="Permanent link">&para;</a></h2>
 <h3 id="最小生成树">最小生成树<a class="headerlink" href="#最小生成树" title="Permanent link">&para;</a></h3>
-<p>我们在极小连通子图中一并介绍了生成树的概念。最小生成树则是在带权无向图的语境下提出的。具有最小总权重的生成树成为图 <span class="arithmatex">\(G\)</span> 的最小生成树。</p>
-<p>显然，如果图中没有权值相同的边，那么最小生成树唯一。那么如何构造最小生成树？</p>
+<p>我们在极小连通子图中一并介绍了生成树的概念。最小生成树则是在带权无向图的语境下提出的。具有最小总权重的生成树即称为图 <span class="arithmatex">\(G\)</span> 的最小生成树。</p>
+<p>显然，如果图中没有权值相同的边，那么最小生成树唯一。</p>
 <div class="admonition warning">
 <p class="admonition-title">注意</p>
-<p>"如果图中没有权值相同的边，那么最小生成树唯一"的 <strong>否命题不成立</strong>。</p>
+<p>"如果图中没有权值相同的边，那么最小生成树唯一"的 <strong>否命题（同时对条件和结论取反）不成立</strong>。</p>
 </div>
 <div class="admonition success">
 <p class="admonition-title">原理</p>
-<p>首先想象一个现成的最小生成树，其对应带权连通无向图 <span class="arithmatex">\(G=(V, E)\)</span>。</p>
-<p>对于 <span class="arithmatex">\(V\)</span> 的任一非空子集 <span class="arithmatex">\(U\)</span>，若 <span class="arithmatex">\((u,v)\)</span> 是一条权值最小的边，其中 <span class="arithmatex">\(u \in U, v \in V-U\)</span>，那么 <span class="arithmatex">\(G\)</span> 的最小生成树一定包含这条边 <span class="arithmatex">\((u, v)\)</span>。</p>
+<p>首先想象一个现成的最小生成树，其对应带权连通无向图 <span class="arithmatex">\(G=(V, E)\)</span>。我们现在讨论没有权值相同的边的情况。</p>
+<p>对于 <span class="arithmatex">\(V\)</span> 的任一非空子集 <span class="arithmatex">\(U\)</span>，若 <span class="arithmatex">\((u,v)\)</span> 是一条权值最小的边，其中 <span class="arithmatex">\(u \in U, v \in V-U\)</span>，那么 <span class="arithmatex">\(G\)</span> 的最小生成树一定包含这条边 <span class="arithmatex">\((u, v)\)</span>，因为如果不包含这条边，那无非两种情况：</p>
+<ul>
+<li>根本不存在这样的 <span class="arithmatex">\((u,v)\)</span>，<span class="arithmatex">\(U\)</span> 和 <span class="arithmatex">\(V\)</span> 不连通。这显然是矛盾的。</li>
+<li>存在一条其他的 <span class="arithmatex">\((u,v)\)</span>，最小生成树包含了这一条边。如果是这样，那生成树就不是最小的了，因为其他连接这两个顶点的边只可能更大。这也是矛盾的。</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">辨析</p>
+<p>从上面的原理也可以看出，最小生成树的 <strong>代价一定是唯一的</strong>。</p>
+<p>如果原来的无向图 <span class="arithmatex">\(G\)</span> 中包含多条同样是权值最小的边，那么 MST 的形状就可能不唯一了。此外，我们也不能说所有最小权值边都被包含在 MST 中，可以考虑一个环。</p>
 </div>
-<p>依据这个原理我们主要介绍两种算法。设要表示的连通图 <span class="arithmatex">\(G = (V, E)\)</span>，生成树为 <span class="arithmatex">\(T = (U, E_T)\)</span>。</p>
+</div>
+<p>那么如何构造最小生成树呢？依据上面介绍的原理我们主要介绍两种算法。设要表示的连通图 <span class="arithmatex">\(G = (V, E)\)</span>，生成树为 <span class="arithmatex">\(T = (U, E_T)\)</span>。</p>
 <div class="admonition note">
 <p class="admonition-title">Prim 算法</p>
 <ol>
