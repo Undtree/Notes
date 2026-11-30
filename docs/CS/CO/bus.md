@@ -49,28 +49,28 @@ CPU、主存和外部设备需要交换信息。若为每一对部件都设置�
 
 CPU 和 [DMA 控制器](co_IO.md#dma方式)都可以成为总线主设备。在一次事务中，当前主设备给出地址，从设备按地址响应，这就是地址信号的主从方向。
 
-### 常见的总线标准\*
+### 常见的总线标准
 
 **总线标准** 规定互连的电气、机械和传输协议等要求，便于不同部件采用相容的接口。
 
-下表整理典型总线与接口。串行、并行说明传送方式，系统、局部和设备接口说明连接位置。
+下表列出了一些典型的总线与接口。
 
 <center class="centered-table" markdown="1">
 
-| 名称 | 英文名称或含义 | 典型特点 |
-| --- | --- | --- |
-| ISA | Industry Standard Architecture | 早期并行系统总线，传输能力较低，CPU 占用与中断资源开销较大 |
-| EISA | Extended Industry Standard Architecture | 扩展 ISA，支持多主控器和突发传送，并兼容 ISA |
-| VESA 局部总线 | Video Electronics Standards Association | 面向高速图形等需求的 32 位并行局部总线 |
-| PCI | Peripheral Component Interconnect | 与处理器时钟相对独立的 32 位或 64 位并行外围总线，支持即插即用 |
-| AGP | Accelerated Graphics Port | 面向图形卡的专用并行接口，支持高效访问系统主存 |
-| PCI Express／PCIe | PCI Express | 高速串行点对点互连，可组合多条通道，支持全双工 |
-| RS-232C | 串行通信接口标准 | 用于数据终端与通信设备等的串行连接 |
-| USB | Universal Serial Bus | 外设串行连接，支持即插即用、热插拔及多设备连接 |
-| PCMCIA | Personal Computer Memory Card International Association | 传统笔记本并行扩展卡接口，支持即插即用 |
-| IDE／ATA | Integrated Drive Electronics／ATA | 硬盘、光驱等的传统并行设备接口 |
-| 传统 SCSI | Small Computer System Interface | 常用于存储设备的并行接口 |
-| SATA | Serial Advanced Technology Attachment | ATA 系列的串行设备接口 |
+| 名称 | 英文名称或含义 | 串行／并行 | 典型特点 |
+| --- | --- | --- | --- |
+| ISA | Industry Standard Architecture | 并行 | 早期系统总线，传输能力较低，CPU 占用与中断资源开销较大 |
+| EISA | Extended Industry Standard Architecture | 并行 | 扩展 ISA，支持多主控器和突发传送，并兼容 ISA |
+| VESA 局部总线 | Video Electronics Standards Association | 并行 | 面向高速图形等需求的 32 位局部总线 |
+| PCI | Peripheral Component Interconnect | 并行 | 与处理器时钟相对独立的 32 位或 64 位外围总线，支持即插即用 |
+| AGP | Accelerated Graphics Port | 并行 | 面向图形卡的专用接口，支持高效访问系统主存 |
+| PCI Express／PCIe | PCI Express | 串行 | 高速点对点互连，可组合多条通道，支持全双工 |
+| RS-232C | 推荐标准 232-C | 串行 | 用于数据终端与通信设备等的连接 |
+| USB | Universal Serial Bus | 串行 | 外设连接，支持即插即用、热插拔及多设备连接 |
+| PCMCIA | Personal Computer Memory Card International Association | 并行 | 传统笔记本扩展卡接口，支持即插即用 |
+| IDE／ATA | Integrated Drive Electronics／ATA | 并行 | 硬盘、光驱等的传统设备接口 |
+| 传统 SCSI | Small Computer System Interface | 并行 | 常用于存储设备的接口 |
+| SATA | Serial Advanced Technology Attachment | 串行 | ATA 系列的设备接口 |
 
 </center>
 
@@ -204,7 +204,7 @@ $$
 
 常见思路包括链式传递允许信号、集中并行判优和分布式自选择。设计时既要考虑优先级，也要考虑公平性，避免某个申请者长期无法取得通路。
 
-仲裁决定 **谁先使用总线**，[总线定时](#总线定时)决定 **取得通路后怎样协调传送**。它与[I/O 中断判优](co_IO.md#中断请求与响应判优)的对象不同：后者选择 CPU 接下来响应哪个中断请求。
+仲裁会决定 **谁先使用总线**，[总线定时](#总线定时)则决定 **取得通路后怎样协调传送**。它与[I/O 中断判优](co_IO.md#中断请求与响应判优)的对象不同：后者选择 CPU 接下来响应哪个中断请求。
 
 ## 总线事务和定时
 
@@ -316,19 +316,19 @@ $$
 
 它提高了总线利用率，但需要管理未完成事务及其对应的应答，并增加仲裁与协议控制。多个事务可以同时处于“已请求、尚未完成”的状态，每一时刻的共享传送通路仍需按规则分配。
 
-#### 几种定时方式的比较
+!!! note "几种定时方式的比较"
+    四种方式的差别主要有两点。一是事务何时开始、何时结束由谁决定；二是等待期间，总线能否转作他用。
 
-四种方式的差别主要有两点。一是事务何时开始、何时结束由谁决定；二是等待期间，总线能否转作他用。
+    <center class="centered-table" markdown="1">
 
-<center class="centered-table" markdown="1">
+    | 方式 | 时序依据 | 事务的时间组织 | 速度与适应性 | 主要代价 |
+    | --- | --- | --- | --- | --- |
+    | 同步 | 统一总线时钟 | 固定节拍，按预定时限完成 | 速度较快；适合距离短、速度接近的部件 | 固定时序按最坏响应安排，缺乏应答 |
+    | 异步 | 请求／回答握手 | 随设备响应伸缩 | 能适应速度差异较大的设备 | 握手往返增加时间，控制较复杂 |
+    | 半同步 | 统一时钟＋等待信号 | 固定节拍上可插入等待 | 兼顾时钟约束与慢速设备 | 时钟频率受最慢设备限制 |
+    | 分离式 | 请求与应答分阶段，期间释放总线 | 请求与应答分开，等待期间可插入其他事务 | 提高总线利用率，单次事务延迟可能增加 | 需管理未完成事务，仲裁与协议开销较大 |
 
-| 方式 | 时序依据 | 事务的时间组织 | 速度与适应性 | 主要代价 |
-| --- | --- | --- | --- | --- |
-| 同步 | 统一总线时钟 | 固定节拍，按预定时限完成 | 速度较快；适合距离短、速度接近的部件 | 固定时序按最坏响应安排，缺乏应答 |
-| 异步 | 请求／回答握手 | 随设备响应伸缩 | 能适应速度差异较大的设备 | 握手往返增加时间，控制较复杂 |
-| 半同步 | 统一时钟＋等待信号 | 固定节拍上可插入等待 | 兼顾时钟约束与慢速设备 | 时钟频率受最慢设备限制 |
-| 分离式 | 请求与应答分阶段，期间释放总线 | 请求与应答分开，等待期间可插入其他事务 | 提高总线利用率，单次事务延迟可能增加 | 需管理未完成事务，仲裁与协议开销较大 |
+    </center>
 
-</center>
-
-同步与半同步依赖统一时钟，异步依赖握手。分离式则把一次事务拆成两个可独立调度的阶段。
+    -   同步与半同步的方式依赖统一时钟，异步方式依赖握手信号；
+    -   分离式则是实际上把一次事务拆成两个可独立调度的阶段。
