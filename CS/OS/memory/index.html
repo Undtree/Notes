@@ -4200,11 +4200,11 @@ T_{\mathrm{EAT}}
 <p>它实现简单，但是并不够好页面进入得早并不代表当前不需要，早些被载入的页面也可能会被频繁的使用。<strong>命中页面时不更新其入队顺序</strong>，这是 FIFO 与 LRU 的关键区别。</p>
 <details class="danger">
 <summary>Belady 异常</summary>
-<p>FIFO 可能出现 <strong>Belady 异常</strong>（ Belady's Anomaly ）：指的是帧数量增加，缺页次数反而增加。例如，对序列</p>
+<p>FIFO 可能出现 <strong>Belady 异常</strong>（ Belady's Anomaly ）：指的是分配的帧数量增加，缺页次数反而增加。例如，对序列</p>
 <div class="arithmatex">\[
 3,2,1,0,3,2,4,3,2,1,0,4
 \]</div>
-<p>从空内存开始， FIFO 在 3 个帧时缺页 9 次，在 4 个帧时缺页 10 次。增加帧通常有益，但不能据此认定任意算法的缺页次数都单调下降。</p>
+<p>从空内存开始， FIFO 在 3 个帧时缺页 9 次，在 4 个帧时缺页 10 次。</p>
 </details>
 <h4 id="最近最久未使用lru算法">最近最久未使用（ LRU ）算法<a class="headerlink" href="#最近最久未使用lru算法" title="Permanent link">&para;</a></h4>
 <p><strong>LRU （ Least Recently Used ）</strong> 淘汰距离上次访问时间最久的页面，以过去的访问历史估计近期的使用需求，利用了时间局部性，即“很久没被用过的页可能在短期内不太会被再次使用，刚刚用过的页可能在短期被频繁地用”。</p>

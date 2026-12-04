@@ -4181,7 +4181,7 @@ N=(-1)^s\times(1.f)_2\times2^{e-B},\qquad E=e-B.
 <h4 id="数据的宽度与单位">数据的宽度与单位<a class="headerlink" href="#数据的宽度与单位" title="Permanent link">&para;</a></h4>
 <p><strong>位</strong>（ bit ，记作 b ）表示一个二进制位，是最小的信息单位；通常所说的<strong>字节</strong>（ byte ，记作 B ）包含 8 位，是常见的基本存储与寻址单位。容量单位中的大写 B 与小写 b 不能混用。</p>
 <p>采用二进制容量约定时，<span class="arithmatex">\(1\text{ KiB}=2^{10}\text{ B}\)</span>、<span class="arithmatex">\(1\text{ MiB}=2^{20}\text{ B}\)</span>、<span class="arithmatex">\(1\text{ GiB}=2^{30}\text{ B}\)</span>；十进制的 <span class="arithmatex">\(1\text{ kB}=10^3\text{ B}\)</span>、<span class="arithmatex">\(1\text{ MB}=10^6\text{ B}\)</span>、<span class="arithmatex">\(1\text{ GB}=10^9\text{ B}\)</span> 用于按十进制标称的容量，以及频率、传输速率和 FLOPS 等。具体约定见<a href="../co_intro/">计算机系统概述</a>。</p>
-<p><strong>字</strong>（ word ）是体系结构约定的数据组织单位，长度依架构而定；<strong>字长</strong>通常指 CPU 整数数据通路的宽度，与通用寄存器宽度通常相同。例如， x86 把 16 位称为字、32 位称为双字，而“32 位机器”描述的是机器字长。指令、地址、整数类型和浮点数的宽度分别由相应规则规定。</p>
+<p><strong>字</strong>（ word ）是体系结构约定的数据组织单位，长度依架构而定；<strong>字长</strong> 通常指 CPU 整数数据通路的宽度，与通用寄存器宽度通常相同。例如， x86 把 16 位称为字、32 位称为双字，而“32 位机器”描述的是机器字长。指令、地址、整数类型和浮点数的宽度分别由相应规则规定。</p>
 <h4 id="大端方式与小端方式">大端方式与小端方式<a class="headerlink" href="#大端方式与小端方式" title="Permanent link">&para;</a></h4>
 <p>在<strong>按字节编址</strong>的内存中，每个地址对应一个字节，多字节数据占据一组连续地址。大小端讨论的是：一个数据内部的各个字节，按什么顺序放进这些地址。</p>
 <p>以四字节数 <code>12345678H</code> 为例，<code>12H</code> 是<strong>最高有效字节</strong>（ MSB ），<code>78H</code> 是<strong>最低有效字节</strong>（ LSB ）。这两个名称由字节对数值的贡献决定，与图上画在左边还是右边无关。</p>

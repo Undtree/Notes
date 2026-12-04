@@ -3399,7 +3399,7 @@
 <h2 id="指令系统_1">指令系统<a class="headerlink" href="#指令系统_1" title="Permanent link">&para;</a></h2>
 <h3 id="指令集体系结构">指令集体系结构<a class="headerlink" href="#指令集体系结构" title="Permanent link">&para;</a></h3>
 <p><strong>机器指令</strong> 是指示计算机完成某种基本操作的命令。一台计算机能够执行的全部机器指令构成它的 <strong>指令系统</strong>，也称指令集。</p>
-<p><strong>指令集体系结构</strong>（ Instruction Set Architecture ， ISA ）定义了软件与硬件之间的接口，指令系统是其中的核心部分。ISA 还需要规定机器级程序能够观察和使用的其他内容：</p>
+<p><strong>指令集体系结构</strong>（ Instruction Set Architecture ， ISA ）定义了<u>软件与硬件之间的接口</u>，指令系统是其中的核心部分。ISA 还需要规定机器级程序能够观察和使用的其他内容：</p>
 <table>
 <thead>
 <tr>
@@ -3596,7 +3596,7 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 <p>例如，还是按照上面的 16 位指令，若保留 15 条三地址指令（剩下 <span class="arithmatex">\(1\)</span> 个前缀），我们扩展 4 位得到 16 个分支。但现在我们只分配 12 条二地址指令，那么二地址层还剩 <span class="arithmatex">\(16-12=4\)</span> 个前缀。继续扩展 4 位得到 <span class="arithmatex">\(4\times16=64\)</span> 个一地址操作码位置；取其中 63 个，留下 1 个再扩展 4 位，便得到 16 条零地址指令。此时，可以得到的总数为 <span class="arithmatex">\(15+12+63+16=106\)</span>。</p>
 <p>通常，我们把使用频率高的操作分配给短操作码，使常见操作较早被识别。对上述固定 16 位的结构而言，这并不减少每条指令的取指位数。</p>
 <h3 id="指令的类型">指令的类型<a class="headerlink" href="#指令的类型" title="Permanent link">&para;</a></h3>
-<p>按指令完成的功能，可以分为以下几类。表中的助记符表示典型操作，具体名称与编码由各 ISA 规定。</p>
+<p>按指令完成的功能，可以分为以下几类。</p>
 <table>
 <thead>
 <tr>
@@ -3638,7 +3638,7 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 </tr>
 </tbody>
 </table>
-<p>CPU 控制中的特权操作涉及系统资源，应由操作系统在相应特权级执行。具体哪些指令受限、允许在哪个特权级执行，由 ISA 的规则决定。</p>
+<p>其中， CPU 控制一类中的特权操作涉及系统资源，应由操作系统在相应特权级执行。具体来讲，哪些指令受限、允许在哪个特权级执行，由 ISA 的规则决定。</p>
 <h2 id="寻址方式">寻址方式<a class="headerlink" href="#寻址方式" title="Permanent link">&para;</a></h2>
 <h3 id="指令寻址和数据寻址">指令寻址和数据寻址<a class="headerlink" href="#指令寻址和数据寻址" title="Permanent link">&para;</a></h3>
 <p><strong>寻址方式</strong> 是根据指令给出的信息确定指令或操作数位置的方法。按照需要寻找的信息，寻址可以分为两个大类：</p>
@@ -3655,72 +3655,9 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 <p>按字节编址时， 16 位指令使 PC 增加 2 ， 32 位指令使 PC 增加 4 ；按字编址且一条指令恰好占一个字时， PC 增加 1。变长指令必须先确定本条指令的长度。</p>
 <p><strong>跳跃寻址</strong> 根据转移指令给出的信息改变 PC。目标可以由指令直接给出，也可以通过寄存器、内存或<a href="#相对寻址">相对位移</a>计算得到。</p>
 <h4 id="数据寻址">数据寻址<a class="headerlink" href="#数据寻址" title="Permanent link">&para;</a></h4>
-<p>指令中的地址字段记为 <strong>形式地址</strong> <span class="arithmatex">\(A\)</span>；按照指定寻址方式计算出的操作数地址称为 <strong>有效地址</strong>（ Effective Address ， EA ）。地址字段旁的寻址特征位用于指出采用哪种寻址方式；若用 <span class="arithmatex">\(q\)</span> 位独立编码，最多可区分 <span class="arithmatex">\(2^q\)</span> 种方式。</p>
+<p>指令中的地址字段记为 <strong>形式地址</strong> <span class="arithmatex">\(A\)</span>；按照指定寻址方式计算出的操作数地址称为 <strong>有效地址</strong>（ Effective Address ， EA ）。地址字段旁的 <strong>寻址特征位</strong> 用于指出采用哪种寻址方式，若用 <span class="arithmatex">\(q\)</span> 位独立编码，最多可区分 <span class="arithmatex">\(2^q\)</span> 种方式。</p>
 <p>直接寻址时，形式地址就是有效地址；其他访存寻址方式还需要按规则计算或间接读取地址。立即寻址直接取指令中的数值，寄存器寻址直接读寄存器。使用虚拟存储器时，访存有效地址还需要<a href="../storage/#地址转换">转换为物理地址</a>。</p>
 <h3 id="常见的数据寻址方式">常见的数据寻址方式<a class="headerlink" href="#常见的数据寻址方式" title="Permanent link">&para;</a></h3>
-<p>沿用 <span class="arithmatex">\(M[A]\)</span>、<span class="arithmatex">\(R[r]\)</span> 的记法。下面的访存次数 <strong>只统计为了取得一个操作数而进行的主存读操作</strong>，不包含取指、写结果，也假定一个地址或操作数能一次读出。</p>
-<table>
-<thead>
-<tr>
-<th>寻址方式</th>
-<th>如何取得操作数</th>
-<th style="text-align: center;">取数访存次数</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#隐含寻址">隐含寻址</a></td>
-<td>从指令约定的位置取得，如 ACC</td>
-<td style="text-align: center;">取决于隐含位置；在寄存器中为 0</td>
-</tr>
-<tr>
-<td><a href="#立即寻址">立即寻址</a></td>
-<td>地址字段 <span class="arithmatex">\(A\)</span> 本身就是操作数</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr>
-<td><a href="#直接寻址">直接寻址</a></td>
-<td><span class="arithmatex">\(\mathrm{EA}=A\)</span>，操作数为 <span class="arithmatex">\(M[A]\)</span></td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr>
-<td><a href="#间接寻址">一次间接寻址</a></td>
-<td><span class="arithmatex">\(\mathrm{EA}=M[A]\)</span>，操作数为 <span class="arithmatex">\(M[M[A]]\)</span></td>
-<td style="text-align: center;">2</td>
-</tr>
-<tr>
-<td><a href="#寄存器寻址">寄存器寻址</a></td>
-<td>字段指定 <span class="arithmatex">\(r\)</span>，操作数为 <span class="arithmatex">\(R[r]\)</span></td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr>
-<td><a href="#寄存器间接寻址">寄存器间接寻址</a></td>
-<td><span class="arithmatex">\(\mathrm{EA}=R[r]\)</span>，操作数为 <span class="arithmatex">\(M[R[r]]\)</span></td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr>
-<td><a href="#相对寻址">相对寻址</a></td>
-<td><span class="arithmatex">\(\mathrm{EA}=\mathrm{PC}_{\mathrm{ref}}+\text{位移}\)</span></td>
-<td style="text-align: center;">1 ，若该地址用于取数据</td>
-</tr>
-<tr>
-<td><a href="#基址寻址">基址寻址</a></td>
-<td><span class="arithmatex">\(\mathrm{EA}=R[\mathrm{BR}]+A\)</span></td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr>
-<td><a href="#变址寻址">变址寻址</a></td>
-<td><span class="arithmatex">\(\mathrm{EA}=A+R[\mathrm{IX}]\)</span></td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr>
-<td><a href="#堆栈寻址">堆栈寻址</a></td>
-<td>按 SP 所指示的栈顶位置取得</td>
-<td style="text-align: center;">寄存器栈为 0 ；内存栈读取一个元素通常为 1</td>
-</tr>
-</tbody>
-</table>
-<p>相对寻址常用来形成 <strong>转移目标</strong>。这时计算的结果用于更新 PC ，后续操作是从目标位置取指；表中“读取一个数据操作数”的次数用于数据访问场景。</p>
 <h4 id="隐含寻址">隐含寻址<a class="headerlink" href="#隐含寻址" title="Permanent link">&para;</a></h4>
 <p>操作数位置由指令约定，无需在指令中显式给出。例如<a href="#一地址指令">累加器型一地址指令</a>把 ACC 作为隐含操作数位置。</p>
 <p>这样可以缩短地址字段，但程序要遵守固定的位置约定，使用起来不如显式指定灵活。</p>
@@ -3729,23 +3666,29 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 <p>若立即数字段为 <span class="arithmatex">\(n\)</span> 位，不作额外扩展时，无符号数范围为 <span class="arithmatex">\(0\sim2^n-1\)</span>，补码整数范围为 <span class="arithmatex">\(-2^{n-1}\sim2^{n-1}-1\)</span>。字段长度限制的是常量的表示范围。</p>
 <h4 id="直接寻址">直接寻址<a class="headerlink" href="#直接寻址" title="Permanent link">&para;</a></h4>
 <p>指令直接给出操作数地址，实现简单，适合访问固定位置。若地址字段为 <span class="arithmatex">\(n\)</span> 位且直接覆盖完整地址，最多能区分 <span class="arithmatex">\(2^n\)</span> 个编址单位。</p>
-<p>直接地址已编码在指令中，适合固定位置的数据；改变访问位置需要改变地址信息，或采用更灵活的寻址方式。</p>
+<div class="admonition warning">
+<p class="admonition-title">主存地址是非负值</p>
+<p>主存地址是非负的。因此，指示主存地址的值也一定不可能是负值。</p>
+</div>
+<p>直接地址已编码在指令中，因而适合固定位置的数据。改变访问位置需要改变地址信息，或采用更灵活的寻址方式。</p>
 <h4 id="间接寻址">间接寻址<a class="headerlink" href="#间接寻址" title="Permanent link">&para;</a></h4>
-<p>指令先指向一个 <strong>保存操作数地址的单元</strong>。例如 <span class="arithmatex">\(A=1000\mathrm{H}\)</span>、<span class="arithmatex">\(M[1000\mathrm{H}]=2400\mathrm{H}\)</span> 时，最终取得的是 <span class="arithmatex">\(M[2400\mathrm{H}]\)</span>。</p>
-<p>它适合通过指针访问数据。若保存地址的主存字比指令地址字段更宽，还可以扩大操作数的寻址范围；多次间接寻址则沿地址链继续查找，但会增加访问开销。</p>
+<p>指令的地址先指向一个 <strong>保存操作数地址的（主存）单元</strong>，该单元中存放操作数的有效地址。</p>
+<p>例如 <span class="arithmatex">\(A=1000\mathrm{H}\)</span>、<span class="arithmatex">\(M[1000\mathrm{H}]=2400\mathrm{H}\)</span> 时，最终取得的是 <span class="arithmatex">\(M[2400\mathrm{H}]\)</span>。</p>
+<p>它适合通过指针访问数据。若保存地址的主存字比指令地址字段更宽，还可以扩大操作数的寻址范围。多次间接寻址就是沿地址链继续查找，但会增加访问开销。</p>
 <h4 id="寄存器寻址">寄存器寻址<a class="headerlink" href="#寄存器寻址" title="Permanent link">&para;</a></h4>
 <p>地址字段只需指定寄存器编号，<strong>操作数已在寄存器中</strong>。编码较短、取数快，适合频繁参与运算的数据。</p>
-<p>若寄存器编号占 <span class="arithmatex">\(n\)</span> 位，最多区分 <span class="arithmatex">\(2^n\)</span> 个寄存器。它限制的是 <strong>寄存器数量</strong>，与主存寻址范围没有直接关系。</p>
+<p>若寄存器编号占 <span class="arithmatex">\(n\)</span> 位，最多区分 <span class="arithmatex">\(2^n\)</span> 个寄存器。它与主存寻址范围没有直接关系，但 CPU 中寄存器数量是有限的</p>
 <h4 id="寄存器间接寻址">寄存器间接寻址<a class="headerlink" href="#寄存器间接寻址" title="Permanent link">&para;</a></h4>
 <p>寄存器保存 <strong>操作数的主存地址</strong>，适合让程序在运行时改变访问位置。</p>
-<p>寻址范围主要由保存地址的寄存器位数及 ISA 的地址规则决定，不由指令中寄存器编号字段的位数决定。</p>
+<p>此时，寻址范围主要由保存地址的寄存器位数及 ISA 的地址规则决定，不由指令中寄存器编号字段的位数决定。</p>
 <h4 id="相对寻址">相对寻址<a class="headerlink" href="#相对寻址" title="Permanent link">&para;</a></h4>
-<p>以 PC 为基准，将指令中的有符号位移（形式地址，以补码表示）加到基准地址上。若位移为 <span class="arithmatex">\(n\)</span> 位补码、单位为一个编址单位，可覆盖的目标范围为：</p>
+<p>以 PC 为基准，将指令中的有符号位移（形式地址，以补码表示）加到基准地址上。若位移为 <span class="arithmatex">\(n\)</span> 位补码、单位为一个编址单位，则显然可覆盖的目标范围为：</p>
 <div class="arithmatex">\[
 \mathrm{PC}_{\mathrm{ref}}-2^{n-1}
 \;\sim\;
 \mathrm{PC}_{\mathrm{ref}}+2^{n-1}-1.
 \]</div>
+<p>相对寻址常用来形成 <strong>转移目标</strong>，主要用于转移类指令。这时，计算的结果就可以用于更新 PC ，后续操作就是从新 PC 值指示的目标位置取指。</p>
 <div class="admonition tip">
 <p class="admonition-title">假设取指后 PC 已指向下一条指令，那么基准就是下一条指令地址。</p>
 <p>基准地址由具体 ISA 决定。例如， x86 的相对转移以下一条指令地址为基准； RISC-V 中的分支指令则以本条指令地址为基准。</p>
@@ -3789,18 +3732,76 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 </tr>
 </tbody>
 </table>
-<p>基址寻址的基址由系统安排，便于程序重定位。变址寻址的偏移由用户程序控制，适合数组和循环。</p>
+<p>基址寻址的基址由系统安排，便于 <strong>程序重定位</strong>。变址寻址的偏移由用户程序控制，适合 <strong>数组和循环</strong>。</p>
 </div>
 <h4 id="堆栈寻址">堆栈寻址<a class="headerlink" href="#堆栈寻址" title="Permanent link">&para;</a></h4>
 <p><strong>堆栈</strong> 按后进先出（ LIFO ）的顺序访问， SP 指示栈顶位置。指令隐含使用栈顶操作数，不必显式给出地址。</p>
 <p>栈可以由寄存器组实现，称为 <strong>硬堆栈</strong>：容量小、速度快、成本高。也可以从主存中划出一段区域实现，称为 <strong>软堆栈</strong>：容量大、成本低。</p>
 <p>压栈和出栈需要配合调整 SP ，但栈向高地址还是低地址增长、SP 指向已占用单元还是下一空闲位置，都要看具体约定。</p>
-<div id="常见寻址方式怎样选择"></div>
-
-<div class="admonition question">
-<p class="admonition-title">常见寻址方式怎样选择？</p>
-<p><a href="#常见的数据寻址方式">常见的数据寻址方式</a>分别把指令字段解释为常量、寄存器编号、指针或相对某个基准的偏移。这些含义决定了操作数的来源、地址形成方法及取数所需的访存次数。</p>
-<p>尤其要对照<a href="#寄存器寻址">寄存器寻址</a>与<a href="#寄存器间接寻址">寄存器间接寻址</a>，以及<a href="#基址寻址">基址寻址</a>与<a href="#变址寻址">变址寻址</a>。遇到相似的字段或加法形式时，依据字段承担的角色理解指令。</p>
+<div class="admonition note">
+<p class="admonition-title">总结</p>
+<p>沿用 <span class="arithmatex">\(M[A]\)</span>、<span class="arithmatex">\(R[r]\)</span> 的记法。下面假定一个地址或操作数能一次读出。</p>
+<table>
+<thead>
+<tr>
+<th>寻址方式</th>
+<th>如何取得操作数</th>
+<th style="text-align: center;">为取操作数的访存次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>隐含寻址</td>
+<td>从指令约定的位置取得，如 ACC</td>
+<td style="text-align: center;">取决于隐含位置；在寄存器中为 0</td>
+</tr>
+<tr>
+<td>立即寻址</td>
+<td>地址字段 <span class="arithmatex">\(A\)</span> 本身就是操作数</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>直接寻址</td>
+<td><span class="arithmatex">\(\mathrm{EA}=A\)</span>，操作数为 <span class="arithmatex">\(M[A]\)</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td>一次间接寻址</td>
+<td><span class="arithmatex">\(\mathrm{EA}=M[A]\)</span>，操作数为 <span class="arithmatex">\(M[M[A]]\)</span></td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td>寄存器寻址</td>
+<td>字段指定 <span class="arithmatex">\(r\)</span>，操作数为 <span class="arithmatex">\(R[r]\)</span></td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td>寄存器间接寻址</td>
+<td><span class="arithmatex">\(\mathrm{EA}=R[r]\)</span>，操作数为 <span class="arithmatex">\(M[R[r]]\)</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td>相对寻址</td>
+<td><span class="arithmatex">\(\mathrm{EA}=\mathrm{PC}_{\mathrm{ref}}+\text{位移}\)</span></td>
+<td style="text-align: center;">1 ，若该地址用于取数据</td>
+</tr>
+<tr>
+<td>基址寻址</td>
+<td><span class="arithmatex">\(\mathrm{EA}=R[\mathrm{BR}]+A\)</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td>变址寻址</td>
+<td><span class="arithmatex">\(\mathrm{EA}=A+R[\mathrm{IX}]\)</span></td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td>堆栈寻址</td>
+<td>按 SP 所指示的栈顶位置取得</td>
+<td style="text-align: center;">寄存器栈为 0 ；内存栈读取一个元素通常为 1</td>
+</tr>
+</tbody>
+</table>
 </div>
 <h2 id="程序的机器级代码表示">程序的机器级代码表示<a class="headerlink" href="#程序的机器级代码表示" title="Permanent link">&para;</a></h2>
 <p>机器代码用二进制编码指令，汇编代码则用助记符、寄存器名和地址表达式等表示同样的操作。阅读反汇编时，通常可以看到指令地址、机器码字节和汇编指令三部分；指令地址之差可以帮助判断上一条指令的长度。</p>
@@ -3816,41 +3817,52 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 <thead>
 <tr>
 <th>寄存器</th>
+<th>说明</th>
 <th>常见用途</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>EAX</td>
+<td>累加器 Accumulator</td>
 <td>累加器；部分乘除法的隐含操作数；整数返回值</td>
 </tr>
 <tr>
 <td>EBX</td>
+<td>基地址寄存器 Base Reg</td>
 <td>基址等通用用途</td>
 </tr>
 <tr>
 <td>ECX</td>
+<td>计数寄存器 Count Reg</td>
 <td>计数等通用用途</td>
 </tr>
 <tr>
 <td>EDX</td>
+<td>数据寄存器 Data Reg</td>
 <td>数据等通用用途；与 EAX 配合参与乘除法</td>
 </tr>
 <tr>
 <td>ESI、EDI</td>
+<td>变址寄存器 Index Reg</td>
 <td>变址、数据传送等用途</td>
 </tr>
 <tr>
 <td>EBP</td>
+<td>堆栈基指针 Base Ptr</td>
 <td>采用帧指针时，定位当前<a href="#栈帧与参数位置">栈帧</a></td>
 </tr>
 <tr>
 <td>ESP</td>
+<td>堆栈顶指针 Stack Ptr</td>
 <td>指示当前栈顶</td>
 </tr>
 </tbody>
 </table>
-<p>这些寄存器可以用于通用计算，部分指令还会隐含指定其中某些寄存器。函数调用时，双方遵守<a href="#寄存器保存约定">寄存器保存约定</a>。EIP 对应程序计数器，用于指示指令位置。</p>
+<p>除 EBP 和 ESP 外，其余通用寄存器的用途是比较灵活的。部分指令还会隐含指定其中某些寄存器。函数调用时，双方遵守<a href="#寄存器保存约定">寄存器保存约定</a>。</p>
+<div class="admonition note">
+<p class="admonition-title">此外可能还会遇到 EIP 这个名字。它对应程序计数器，用于指示指令位置。</p>
+</div>
 <p>为了兼容较窄的数据操作，同一寄存器的部分位可以用其他名字访问，它们是 <strong>同一存储位置的不同部分</strong>。例如：</p>
 <div class="arithmatex">\[
 \begin{aligned}
