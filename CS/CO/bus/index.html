@@ -2653,499 +2653,532 @@
 
 
 <h1 id="总线">总线<a class="headerlink" href="#总线" title="Permanent link">&para;</a></h1>
-<p>CPU、主存和外部设备需要交换信息。若为每一对部件都设置专用连线，部件增加时，连接与扩展就会越来越复杂。<strong>总线</strong>（ Bus ）提供一组公共传输线路，让多个部件按约定使用同一条通信通路。</p>
+<p>在一台计算机内部， CPU、主存以及各类外部设备均需持续交换信息。若在每对需要通信的部件之间均敷设专用的点对点连线，随着设备数量增多，系统互连规模将呈组合级数增长，硬件布线复杂度急剧上升，增减外设亦缺乏扩展性。为降低系统互连复杂度，计算机系统引入了 <strong>总线</strong>（ Bus ）——采用一组供多个部件共享的公共传输线路，配合统一的通信协议，使各部件按约定有序复用同一信息通道。</p>
 <h2 id="总线概述">总线概述<a class="headerlink" href="#总线概述" title="Permanent link">&para;</a></h2>
-<p>在<a href="../CPU/#单总线结构的数据通路">单总线数据通路</a>中，我们看到了 CPU 内部会利用总线传送操作数。总线本身不保存信息，寄存器或缓冲器负责暂存数据。</p>
-<p>总线的两个核心特点是 <strong>分时与共享</strong>。多个部件连接到同一组线路，发送方按时间轮流使用，接收方按选择信号取得信息。广播时，一个发送方也可以把同一份信息交给多个接收方。共享线路减少了专用连线，便于统一接口、扩展设备和维护系统。</p>
+<p>在<a href="../CPU/#单总线结构的数据通路">单总线数据通路</a>中， CPU 内部已借助公共总线实现寄存器与运算器之间的数据传输。无论是在芯片内部还是在系统主板层面，总线本身都只是一组传输电信号的物理通路，<strong>自身并不保存任何信息</strong>；数据在送入总线之前与离开总线之后，均须依靠各部件接口处的寄存器或缓冲器暂存。</p>
+<p>理解共享总线的工作机制，核心在于把握 <strong>共享</strong> 与 <strong>分时</strong> 两项基本特征：</p>
+<ul>
+<li><strong>共享</strong> 描述的是空间连接关系：多个功能部件共同挂接在同一组物理总线上，通过这一公共干道彼此交换信息。这种设计省去了繁杂的专用连线，不仅大幅降低了主板布线与接口成本，还使设备遵循标准插槽即可实现模块化扩展，显著简化了系统的集成、扩展与维护。</li>
+<li><strong>分时</strong> 描述的是时间使用纪律：由于多个部件共接于同一组导线，为避免多个电信号同时驱动线路导致电平冲突与叠加干扰，<strong>同一时刻最多只允许一个发送部件向总线驱动输出数据</strong>，各个潜在的发送方必须按时间先后轮流使用总线；在接收端，目标地址或选择信号决定了接收方归属；在广播模式下，同一个发送方驱动的信号亦可由多个接收部件在同一时刻同步采样接收。</li>
+</ul>
 <div id="同一时刻能有多对主从设备通信吗"></div>
 
 <div class="admonition question">
 <p class="admonition-title">同一时刻能有多对主从设备通信吗？</p>
-<p>同一组共享数据线按分时规则使用，每一时刻由一个发送方驱动；广播可以把这份数据送给多个接收方。多条独立总线或点对点链路则可以各自传输。</p>
-<p><a href="#分离式定时">分离式事务</a>还允许多个请求同时处于等待应答状态：请求方用过总线后先释放，准备完成的设备再申请返回数据。事务可以重叠等待，共享线路上的实际传送仍逐次安排。</p>
+<p>这取决于系统采用的是“单一共享总线”还是“多总线／点对点互连”：</p>
+<p>对于 <strong>单一共享数据总线</strong>，受分时规则限制，同一时刻线路上仅允许存在一个发送驱动源，因此无法在同一瞬间支持两对不同的主从设备独立并行传数（仅支持一对一传送，或一主对多从的广播）。但如果系统中配置了 <strong>多条彼此独立的总线</strong>（例如分层总线结构）或者采用现代的 <strong>点对点交换链路</strong>（如 PCIe ），不同物理链路上可同时并行进行多对设备间的通信。</p>
+<p>此外，后文所述的<a href="#分离式定时">分离式事务</a>可实现“逻辑重叠、物理分时”的传输机制：请求方发出读命令后随即释放总线，在慢速从设备内部准备数据的间隙，其他主从设备可申请并占用总线完成其余传输；待先前从设备数据就绪后，再重新申请总线返回结果。从完整事务的生命周期来看，多笔事务在宏观时间轴上处于交叠并发的挂起状态；但具体到共享导线上每一瞬间的物理信号传输，仍严格遵循串行分时规则。</p>
 </div>
 <h3 id="总线的分类">总线的分类<a class="headerlink" href="#总线的分类" title="Permanent link">&para;</a></h3>
-<p>按连接位置和使用范围，可以区分以下类型：</p>
+<p>按照总线在计算机系统中 <strong>所处的物理层次与连接范围</strong>，通常由内向外划分为以下四类：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>类型</th>
-<th>连接的部件</th>
-<th>主要用途</th>
+<th>总线类型</th>
+<th>连接的对象</th>
+<th>主要职责与特点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>内部总线／片内总线</td>
-<td>芯片内部的寄存器、ALU 等</td>
-<td>完成芯片内部的信息传送</td>
+<td>片内总线（内部总线）</td>
+<td>CPU 芯片内部的通用寄存器、PC、ALU 等部件</td>
+<td>完成处理器核心内部各功能单元之间的高速数据交换</td>
 </tr>
 <tr>
 <td>系统总线</td>
-<td>CPU、主存、I/O 接口等系统部件</td>
-<td>连接计算机的主要功能部件</td>
+<td>CPU、主存储器、I/O 接口（或桥接控制器）等核心主机部件</td>
+<td>构筑计算机主机骨架，负责各大核心功能部件之间的信息互通</td>
 </tr>
 <tr>
-<td>I/O 总线</td>
-<td>主机与显卡、网卡等 I/O 控制器</td>
-<td>为外围控制器提供扩展和连接通路</td>
+<td>I/O 总线（扩展总线）</td>
+<td>主机系统与显卡、网卡、硬盘控制器等各类外围设备控制器</td>
+<td>提供标准化的外设扩展插槽与中高速连接通道</td>
 </tr>
 <tr>
-<td>通信总线</td>
-<td>主机与外部设备，或不同系统之间</td>
-<td>适应设备连接距离及相应电气、传输规范</td>
+<td>通信总线（外部总线）</td>
+<td>一台计算机主机与外部独立设备，或两台不同计算机系统之间</td>
+<td>适应较长的线缆传输距离，需规定配套的接口机械形态、电气电平与抗干扰协议</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>这些名称按连接位置描述总线：片内总线连接芯片内部部件，系统总线连接 CPU、主存和 I/O 接口，设备通信还要满足距离及电气规范。具体平台可进一步分层。</p>
-<p>在基本系统总线模型中，按传送信息的用途，又可划分为三组：</p>
+<p>上述四类总线体现了信息通路从处理器内部延伸至系统外部的空间层次：片内总线位于芯片封装内部，系统总线与 I/O 总线布设于主板之上，通信总线则用于连接机箱外部的独立设备或不同计算系统。在真实的现代计算机平台上，主板上还会通过桥接芯片或片上交换结构进一步细分出多级总线层次。</p>
+<p>聚焦于计算机核心组成中的 <strong>系统总线</strong> 模型，若按 <strong>线路所传送信息的功能用途</strong> 划分，系统总线内部由三组各司其职的信号线组成：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>类别</th>
-<th>传送的内容</th>
-<th>方向与位数的含义</th>
+<th>功能子集</th>
+<th>线上承载的具体信息</th>
+<th>传输方向与位宽的物理含义</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>数据总线</td>
-<td>指令、操作数、状态字、中断类型号等</td>
-<td>通常双向；数据线数量决定一次并行传送的数据位数</td>
+<td><strong>数据总线（ DB ）</strong></td>
+<td>机器指令、运算操作数、外设控制命令字、设备状态字、中断类型号等</td>
+<td><strong>双向</strong>传输；数据线的根数（数据总线宽度）决定了一次并行传输能够同时送达的二进制位数</td>
 </tr>
 <tr>
-<td>地址总线</td>
-<td>主存单元或 I/O 端口的地址</td>
-<td>在一次事务中由主设备发向目标设备；地址位数决定可区分的地址数量</td>
+<td><strong>地址总线（ AB ）</strong></td>
+<td>待访问的主存单元地址或 I/O 端口地址</td>
+<td>在单次总线事务中由当前主设备<strong>单向</strong>发往目标从设备；地址线的根数决定了可直接区分的最大地址单元数量</td>
 </tr>
 <tr>
-<td>控制总线</td>
-<td>读写、时钟、复位、请求、允许、确认等信号</td>
-<td>每条控制信号按其用途确定方向，整组可包含不同方向的线路</td>
+<td><strong>控制总线（ CB ）</strong></td>
+<td>主存／ I/O 读写命令、总线时钟、系统复位、总线请求与允许、中断请求与响应、就绪握手等信号</td>
+<td>就<strong>单根</strong>控制线而言方向通常是固定的（单向），但整组包含请求与应答信号的控制总线总体呈现<strong>双向</strong>传输特性</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>这里的“数据”是在线路上传送的编码信息，并不限于程序的操作数。例如， I/O 接口的控制命令字通过数据线写入控制寄存器，而“本次是写操作”由控制线表明，具体见<a href="../co_IO/#io接口的基本结构">I/O 接口的基本结构</a>。</p>
-<p>CPU 和 <a href="../co_IO/#dma-方式">DMA 控制器</a>都可以成为总线主设备。在一次事务中，当前主设备给出地址，从设备按地址响应，这就是地址信号的主从方向。</p>
+<p>关于系统总线的两项概念边界需予以明确：</p>
+<p>第一，数据总线上传输的“数据”是一个广义的传输载荷概念，绝不仅限于程序用于算术逻辑运算的数值操作数。例如 CPU 从主存取出一条机器指令、读取 I/O 接口的状态字、向 I/O 接口的控制寄存器写入“启动设备”的控制命令字，以及在向量中断响应阶段从中断控制器读回中断类型号，<strong>上述信息均经由数据总线传送</strong>；目标接口如何区分数据线上传入比特流的语义，则取决于地址线选通的目标端口编号与控制线发出的读写控制信号（参见<a href="../co_IO/#io接口的基本结构">I/O 接口的基本结构</a>）。</p>
+<p>第二，关于“地址总线是单向的”这一表述，在多主设备系统中应结合总线主从关系准确界定：除 CPU 之外，<a href="../co_IO/#dma-方式">DMA 控制器</a>等高速传输部件亦可获取总线控制权成为 <strong>总线主设备（ Master ）</strong>。在任意单次总线事务中，地址始终 <strong>由当前获得控制权的主设备单向发送至目标从设备（ Slave ，如主存）</strong>；虽然在不同事务之间系统中的地址通路可能由不同的主设备分时驱动，但就每一次主从交互而言，地址流向始终是从主设备单向指向从设备的。</p>
 <h3 id="常见的总线标准">常见的总线标准<a class="headerlink" href="#常见的总线标准" title="Permanent link">&para;</a></h3>
-<p><strong>总线标准</strong> 规定互连的电气、机械和传输协议等要求，便于不同部件采用相容的接口。</p>
-<p>下表列出了一些典型的总线与接口。</p>
+<p>为了让不同厂商生产的处理器主板、内存条、显卡与外接设备能够遵循统一规范协同工作，工业界制定了一系列 <strong>总线标准</strong>，涵盖插槽与接头的机械尺寸、引脚定义、高低电平与阻抗等电气特性，以及握手机制与数据包格式等传输协议。</p>
+<p>下表汇总了计算机发展历程中具有代表性的若干总线与设备接口标准，并重点标明了各自所属的<strong>并行</strong>或<strong>串行</strong>传输体制：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>名称</th>
-<th>英文名称或含义</th>
-<th>串行／并行</th>
-<th>典型特点</th>
+<th>标准名称</th>
+<th>英文全称或来源</th>
+<th style="text-align: center;">串／并行</th>
+<th>定位与典型特征</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ISA</td>
+<td><strong>ISA</strong></td>
 <td>Industry Standard Architecture</td>
-<td>并行</td>
-<td>早期系统总线，传输能力较低， CPU 占用与中断资源开销较大</td>
+<td style="text-align: center;">并行</td>
+<td>早期 PC 的低速系统扩展总线，位宽窄、频率低，高度依赖 CPU 搬运数据且硬件中断共享能力较弱</td>
 </tr>
 <tr>
-<td>EISA</td>
+<td><strong>EISA</strong></td>
 <td>Extended Industry Standard Architecture</td>
-<td>并行</td>
-<td>扩展 ISA ，支持多主控器和突发传送，并兼容 ISA</td>
+<td style="text-align: center;">并行</td>
+<td>在向下兼容 ISA 插卡的基础上扩充至 32 位，引入多主控器仲裁与突发传送机制</td>
 </tr>
 <tr>
-<td>VESA 局部总线</td>
+<td><strong>VESA （ VL-Bus ）</strong></td>
 <td>Video Electronics Standards Association</td>
-<td>并行</td>
-<td>面向高速图形等需求的 32 位局部总线</td>
+<td style="text-align: center;">并行</td>
+<td>早期为缓解图形显示卡带宽瓶颈而直接挂接于处理器近旁的 32 位高速局部总线</td>
 </tr>
 <tr>
-<td>PCI</td>
+<td><strong>PCI</strong></td>
 <td>Peripheral Component Interconnect</td>
-<td>并行</td>
-<td>与处理器时钟相对独立的 32 位或 64 位外围总线，支持即插即用</td>
+<td style="text-align: center;">并行</td>
+<td>经典的高性能 32 ／ 64 位外围局部总线，通过桥接芯片与 CPU 主频解耦独立运行，全面支持<strong>即插即用（ PnP ）</strong></td>
 </tr>
 <tr>
-<td>AGP</td>
+<td><strong>AGP</strong></td>
 <td>Accelerated Graphics Port</td>
-<td>并行</td>
-<td>面向图形卡的专用接口，支持高效访问系统主存</td>
+<td style="text-align: center;">并行</td>
+<td>在 PCI 基础上专门为 3D 图形显卡开辟的点对点高速专用通道，支持显卡直接高速访问系统主存保存纹理</td>
 </tr>
 <tr>
-<td>PCI Express ／ PCIe</td>
+<td><strong>PCIe （ PCI Express ）</strong></td>
 <td>PCI Express</td>
-<td>串行</td>
-<td>高速点对点互连，可组合多条通道，支持全双工</td>
+<td style="text-align: center;"><strong>串行</strong></td>
+<td>全面取代 PCI 与 AGP 的现代高速<strong>点对点串行互连</strong>，支持全双工并发收发，可将多条通道绑定为 <code>×1</code>、<code>×4</code>、<code>×8</code>、<code>×16</code> 以线性倍增带宽</td>
 </tr>
 <tr>
-<td>RS-232C</td>
-<td>推荐标准 232-C</td>
-<td>串行</td>
-<td>用于数据终端与通信设备等的连接</td>
+<td><strong>RS-232C</strong></td>
+<td>Recommended Standard 232-C</td>
+<td style="text-align: center;"><strong>串行</strong></td>
+<td>历史悠久的低速异步串行通信接口标准，广泛用于调制解调器、工业控制台与嵌入式调试串口</td>
 </tr>
 <tr>
-<td>USB</td>
+<td><strong>USB</strong></td>
 <td>Universal Serial Bus</td>
-<td>串行</td>
-<td>外设连接，支持即插即用、热插拔及多设备连接</td>
+<td style="text-align: center;"><strong>串行</strong></td>
+<td>通用外部串行总线，支持<strong>即插即用、带电热插拔</strong>、树状级联扩展多达上百台外设并可提供总线供电</td>
 </tr>
 <tr>
-<td>PCMCIA</td>
+<td><strong>PCMCIA</strong></td>
 <td>Personal Computer Memory Card International Association</td>
-<td>并行</td>
-<td>传统笔记本扩展卡接口，支持即插即用</td>
+<td style="text-align: center;">并行</td>
+<td>早期笔记本电脑侧面的扩展卡接口标准（ PC Card ），用于外扩网卡、存储卡等，支持即插即用</td>
 </tr>
 <tr>
-<td>IDE ／ ATA</td>
-<td>Integrated Drive Electronics ／ ATA</td>
-<td>并行</td>
-<td>硬盘、光驱等的传统设备接口</td>
+<td><strong>IDE （ ATA ／ PATA ）</strong></td>
+<td>Integrated Drive Electronics / AT Attachment</td>
+<td style="text-align: center;">并行</td>
+<td>传统机械硬盘与光驱使用的扁平宽排线并行存储接口（将盘体控制器集成于驱动器电路板上）</td>
 </tr>
 <tr>
-<td>传统 SCSI</td>
+<td><strong>传统 SCSI</strong></td>
 <td>Small Computer System Interface</td>
-<td>并行</td>
-<td>常用于存储设备的接口</td>
+<td style="text-align: center;">并行</td>
+<td>面向服务器与工作站的高性能存储与外设接口，开销低、可串接多台设备并支持多任务并发命令队列</td>
 </tr>
 <tr>
-<td>SATA</td>
+<td><strong>SATA</strong></td>
 <td>Serial Advanced Technology Attachment</td>
-<td>串行</td>
-<td>ATA 系列的设备接口</td>
+<td style="text-align: center;"><strong>串行</strong></td>
+<td>取代并行 IDE ／ PATA 的现代高速串行硬盘／固态硬盘接口，线缆纤细、抗干扰强、传输速率显著提升</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>局部总线为高速外围部件提供更直接的连接，避免它们与传统低速扩展总线竞争。PCIe 可把多条串行通道组合为 ×1、×16 等链路，提高总传输能力。</p>
+<p>由上述演进可见两条核心技术脉络：其一为 <strong>局部总线（ Local Bus ）的引入</strong>——早期高带宽需求的显卡、网卡与低速键盘、声卡共同挂载于低速 ISA 扩展总线，随后 VESA 与 PCI 将高速外设移至紧邻系统存储通路的局部总线上，从而消除旧有扩展总线的速率限制；其二为 <strong>从并行共享总线全面转向高速点对点串行链路</strong>——PCI 演进至 PCIe、并行 IDE 演进至 SATA、传统并行口由 USB 取代。单对（或少数几对）差分串行线在速率上超越数十位并行总线的物理原因，详见后文<a href="#串行与并行传送">串行与并行传送</a>。</p>
 <h3 id="总线的性能指标">总线的性能指标<a class="headerlink" href="#总线的性能指标" title="Permanent link">&para;</a></h3>
 <h4 id="时钟传输周期与宽度">时钟、传输周期与宽度<a class="headerlink" href="#时钟传输周期与宽度" title="Permanent link">&para;</a></h4>
+<p>在定量分析总线传输能力前，需准确区分以下基本性能指标：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>指标</th>
-<th>含义</th>
+<th>指标名称</th>
+<th>准确物理含义</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>总线时钟周期 <span class="arithmatex">\(T_b\)</span></td>
-<td>总线基础时钟的一个周期</td>
+<td><strong>总线时钟周期 <span class="arithmatex">\(T_b\)</span></strong></td>
+<td>总线自身基准时钟信号完成一个完整周期的时间（未必与 CPU 内核主频周期相等）</td>
 </tr>
 <tr>
-<td>总线时钟频率 <span class="arithmatex">\(f_b\)</span></td>
-<td><span class="arithmatex">\(1/T_b\)</span>，不必等于 CPU 主频</td>
+<td><strong>总线时钟频率 <span class="arithmatex">\(f_b\)</span></strong></td>
+<td>总线基准时钟每秒钟的振荡周期数，满足 <span class="arithmatex">\(f_b = 1/T_b\)</span></td>
 </tr>
 <tr>
-<td>总线传输周期／总线周期</td>
-<td>完成一次总线事务所需的时间，可包含多个总线时钟周期</td>
+<td><strong>总线传输周期（总线周期）</strong></td>
+<td>完成<strong>一次完整的总线读写事务</strong>（含寻址、握手、传数据等）所耗费的时间，通常跨越若干个总线时钟周期</td>
 </tr>
 <tr>
-<td>总线工作频率／传输频率</td>
-<td>每秒有效数据传输的次数，可高于基础时钟频率</td>
+<td><strong>总线工作频率（传输频率）</strong></td>
+<td>总线上每秒钟实际完成<strong>有效数据拍传送</strong>的次数；视单周期传送次数不同，它可以低于、等于或高于基准时钟频率 <span class="arithmatex">\(f_b\)</span></td>
 </tr>
 <tr>
-<td>总线宽度 <span class="arithmatex">\(w\)</span></td>
-<td>并行数据线的位数，即一次数据传送的位数</td>
+<td><strong>总线宽度 <span class="arithmatex">\(w\)</span></strong></td>
+<td>数据总线上能够并行同时传送的二进制信号线根数（单位为 <span class="arithmatex">\(\mathrm{bit}\)</span>，如 <span class="arithmatex">\(32\)</span> 位、<span class="arithmatex">\(64\)</span> 位）</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>若一个事务需要 <span class="arithmatex">\(m\)</span> 个基础时钟周期，则其时间为 <span class="arithmatex">\(mT_b\)</span>。若每个时钟周期可传送 <span class="arithmatex">\(q\)</span> 次数据，则传输频率为 <span class="arithmatex">\(qf_b\)</span>。<strong>事务需要几个周期，与每周期能传送几次数据，是两个不同的问题</strong>。</p>
+<p>在定量分析中需注意以下两层换算关系：若完成一次总线传输周期（即一次总线事务）共需耗费 <span class="arithmatex">\(m\)</span> 个基准时钟周期，则总线传输周期为 <span class="arithmatex">\(m T_b\)</span>（若这 <span class="arithmatex">\(m\)</span> 个时钟周期内仅传送 <span class="arithmatex">\(1\)</span> 次数据，则等效有效工作频率降为 <span class="arithmatex">\(f_b / m\)</span>）；反之，若总线在数据阶段采用多倍数据速率技术（如在每个时钟周期的上升沿和下降沿各传一次数据，即每时钟周期传送 <span class="arithmatex">\(q=2\)</span> 次，或四倍数据速率 <span class="arithmatex">\(q=4\)</span>），则实际的数据传输频率提升为 <span class="arithmatex">\(q f_b\)</span>。因此，“单笔完整事务跨越的时钟周期数”与“数据阶段每时钟周期的数据传送次数”分属两个不同层面的参数，分析模型时须严格区分。</p>
 <h4 id="总线带宽">总线带宽<a class="headerlink" href="#总线带宽" title="Permanent link">&para;</a></h4>
-<p>在并行总线的基本模型中，理论峰值带宽为：</p>
+<p><strong>总线带宽</strong>（ Bus Bandwidth ，又称最大数据传输率）衡量的是单位时间内总线上最多能够传送多少位（或多少字节）的数据。在理想满载连续传输的并行总线模型下，用总线宽度 <span class="arithmatex">\(w\)</span>（单位：<span class="arithmatex">\(\mathrm{bit}\)</span>）乘以每秒的数据传输次数（工作频率 <span class="arithmatex">\(q f_b\)</span>），即可得到<strong>理论峰值带宽</strong> <span class="arithmatex">\(B_{\mathrm{peak}}\)</span>：</p>
 <div class="arithmatex">\[
 B_{\mathrm{peak}}=w\times qf_b\quad(\mathrm{bit/s}),
 \qquad
 B_{\mathrm{peak}}=\frac{w}{8}\times qf_b\quad(\mathrm{B/s}).
 \]</div>
-<p>例如，数据总线宽 16 位，时钟为 <span class="arithmatex">\(11\mathrm{MHz}\)</span>，每周期传送两次，则：</p>
+<p>假设某并行数据总线宽度为 <span class="arithmatex">\(16\)</span> 位，基准时钟频率为 <span class="arithmatex">\(11\mathrm{MHz}\)</span>，且采用双沿触发使每个时钟周期可传送 <span class="arithmatex">\(2\)</span> 次数据，则其峰值带宽为：</p>
 <div class="arithmatex">\[
 B_{\mathrm{peak}}=\frac{16}{8}\times2\times11\times10^6
 =44\mathrm{MB/s}.
 \]</div>
-<p>这里带宽单位中的 <span class="arithmatex">\(\mathrm{M}\)</span> 按 <span class="arithmatex">\(10^6\)</span> 计算。位宽除以 8 后得到字节数， MB/s 与 Mb/s 的换算相差 8 倍。</p>
-<p>实际事务还可能包含地址、命令、响应等待和仲裁等开销，因此平均有效传输率应按：</p>
+<p>在总线、网络与磁盘传输速率的工程惯例中，前缀 <span class="arithmatex">\(\mathrm{k}\)</span>、<span class="arithmatex">\(\mathrm{M}\)</span>、<span class="arithmatex">\(\mathrm{G}\)</span> 均按十进制幂次 <strong><span class="arithmatex">\(10^3\)</span>、<span class="arithmatex">\(10^6\)</span>、<span class="arithmatex">\(10^9\)</span></strong> 换算（不同于主存容量常用的 <span class="arithmatex">\(2^{10}\)</span>、<span class="arithmatex">\(2^{20}\)</span>、<span class="arithmatex">\(2^{30}\)</span>）；此外，须严格区分字节每秒（<span class="arithmatex">\(\mathrm{MB/s}\)</span>）与比特每秒（<span class="arithmatex">\(\mathrm{Mb/s}\)</span>）两种单位，二者数值相差 <span class="arithmatex">\(8\)</span> 倍。</p>
+<p>需要指出，上述 <span class="arithmatex">\(B_{\mathrm{peak}}\)</span> 仅代表数据线处于连续满载传送状态下的理论极限带宽。在实际总线事务中，除有效数据传送周期外，通常还包含仲裁交接、地址与命令发送以及等待慢速从设备准备数据等非数据传送周期，因而实际应用需通过 <strong>平均有效数据传输率</strong> <span class="arithmatex">\(B_{\mathrm{effective}}\)</span> 衡量传输效率：</p>
 <div class="arithmatex">\[
 B_{\mathrm{effective}}=
-\frac{\text{实际传送的有效数据量}}{\text{完整传输耗时}}.
+\frac{\text{本次事务实际传送的有效数据总量}}{\text{完成该事务全过程所耗费的总时间}}.
 \]</div>
-<p>峰值带宽由物理传输参数决定，平均速率还要结合<a href="#总线事务">总线事务的时序</a>。突发传送减少事务开销，可以提高平均速率，但不改变相同物理参数下的峰值带宽。</p>
+<p>对比上述两式可见：<strong>峰值带宽仅取决于总线宽度、时钟频率及每拍传送次数等物理参数；而平均有效数据传输率则直接受<a href="#总线事务">总线事务协议与时序开销</a>的影响</strong>。后文讨论的“突发传送”之所以能够提高实际吞吐率，本质在于将单次地址发送的开销分摊至后续连续多个数据拍，从而使 <span class="arithmatex">\(B_{\mathrm{effective}}\)</span> 逼近 <span class="arithmatex">\(B_{\mathrm{peak}}\)</span>，但仍不会突破相同物理频率与位宽所限定的峰值带宽上限。</p>
 <h4 id="总线复用与寻址能力">总线复用与寻址能力<a class="headerlink" href="#总线复用与寻址能力" title="Permanent link">&para;</a></h4>
-<p><strong>总线复用</strong> 让同一组物理线路在不同时间传送不同信息，例如先送地址、再送数据。这可以减少引脚与连线，但接收方需要按阶段识别，并在必要时锁存先前信息。</p>
-<p>复用线路按阶段承担不同角色：地址阶段用于选中位置，数据阶段用于交换内容。接收方按协议识别阶段，并锁存后续仍需使用的信息。</p>
-<p>分时复用还会带来阶段切换和总线周转开销。分析事务时间时，要把各阶段和必要的换向时间分别计入。</p>
-<p>若完整地址为 <span class="arithmatex">\(a\)</span> 位，则可区分 <span class="arithmatex">\(2^a\)</span> 个地址。最大寻址容量还要乘以<a href="../storage/#编址单位与寻址范围">编址单位</a>：</p>
+<p>芯片封装和主板插槽上的金属引脚属于受限物理资源。若地址总线与数据总线各占 <span class="arithmatex">\(32\)</span> 位，独立引出则需占用 <span class="arithmatex">\(64\)</span> 根引脚。为缩减芯片引脚数与主板布线规模，许多经典处理器与总线（如早期 8086、常规 PCI 总线）采用了 <strong>总线分时复用</strong>（ Bus Multiplexing ）技术——常见实现是将地址线与数据线合并至同一组物理引脚（常标为 <code>AD</code> 复用线），按时间阶段分时复用：</p>
+<ol>
+<li><strong>地址阶段</strong>：在事务起始节拍，主设备首先将目标地址输出至该复用线，并同时发出“地址锁存有效”控制脉冲；总线上的各从设备（或外部地址锁存器）在该节拍采样并锁存地址。</li>
+<li><strong>数据阶段</strong>：目标从设备完成地址锁存后，主设备随即在后续节拍撤销地址驱动，将 <strong>同一组物理导线</strong> 切换为数据总线用于双向读写数据。</li>
+</ol>
+<p>可见，总线复用体现了 <strong>时间换空间</strong> 的设计权衡：在节省引脚数量与连线复杂度的同时，无法在同一拍内兼顾地址驱动与数据传输；除接收侧须增设地址锁存电路外，在阶段切换乃至读写方向翻转时还常需插入总线周转（ Turnaround ）保护节拍，计算单次事务总耗时须将此类切换开销一并计入。</p>
+<p>与引脚规模相关的另一指标是总线的 <strong>寻址能力</strong>：假设主设备发出的完整逻辑／物理地址共有 <span class="arithmatex">\(a\)</span> 位，则最多可唯一区分出 <span class="arithmatex">\(2^a\)</span> 个不同的编址单元；其所能覆盖的最大存储容量取决于每个地址对应的<a href="../storage/#编址单位与寻址范围">编址单位大小</a>：</p>
 <div class="arithmatex">\[
-\text{最大寻址容量}=2^a\times\text{每地址对应的容量}.
+\text{最大可寻址存储容量}=2^a\times\text{每个地址单元对应的容量}.
 \]</div>
-<p>例如， 16 位完整地址可区分 <span class="arithmatex">\(2^{16}=65536\)</span> 个单元，按字节编址时容量为 64 KiB。数据宽度另行决定一次传送多少位；分时复用时，完整地址可以分多次经过同一组引脚传入。</p>
+<p>例如，<span class="arithmatex">\(16\)</span> 位完整地址能够区分 <span class="arithmatex">\(2^{16}=65536\)</span> 个地址编号：若系统<strong>按字节编址</strong>，最大寻址容量为 <span class="arithmatex">\(64\text{ KiB}\)</span>；若系统按 <span class="arithmatex">\(16\)</span> 位字（<span class="arithmatex">\(2\text{ B}\)</span>）编址，则最大寻址容量为 <span class="arithmatex">\(128\text{ KiB}\)</span>。地址总线位宽决定的“可寻址空间大小”与数据总线位宽决定的“单次并行传输位数”相互独立，二者之间不存在数学约束关系；即便在采用地址分时复用的引脚受限设计中（如 DRAM 芯片分两次经同一组引脚输入行地址与列地址），只要能在内部拼合恢复完整的 <span class="arithmatex">\(a\)</span> 位地址，其最大寻址空间仍由完整的地址位数 <span class="arithmatex">\(a\)</span> 决定。</p>
 <h3 id="总线的结构">总线的结构<a class="headerlink" href="#总线的结构" title="Permanent link">&para;</a></h3>
+<p>随着处理器主频从数兆赫兹持续提升至数吉赫兹量级，系统总线的互连拓扑经历了从“单一共享通路”到“高低速分级隔离”，再演进至“片上集成直连与高速点对点交换”的架构变革。</p>
 <h4 id="早期共享总线结构">早期共享总线结构<a class="headerlink" href="#早期共享总线结构" title="Permanent link">&para;</a></h4>
+<p>在早期中小型计算机与微机中，围绕缓解 CPU、主存与外设之间的总线拥堵，先后演化出单总线、双总线与三总线三种经典拓扑：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>结构</th>
-<th>基本连接思路</th>
-<th>性能影响</th>
+<th>拓扑结构</th>
+<th>核心连接思路</th>
+<th>优缺点与性能瓶颈</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>单总线</td>
-<td>CPU、主存和各类 I/O 接口共享系统总线</td>
-<td>结构简单，通信竞争集中在同一通路</td>
+<td><strong>单总线结构</strong></td>
+<td>CPU、主存与所有高速／低速 I/O 接口均挂载于唯一的一条系统总线上</td>
+<td>结构最简单、外设扩展方便；但所有访存与 I/O 流量共用同一条物理通路，慢速外设易制约全局性能，总线争用最严重</td>
 </tr>
 <tr>
-<td>双总线</td>
-<td>增设 CPU—主存的专用存储通路</td>
-<td>减少普通 I/O 对存储通路的直接占用；某些结构中 I/O 与主存仍需 CPU 中转</td>
+<td><strong>双总线结构</strong></td>
+<td>在 CPU 与主存之间单独架设高速专用的<strong>存储总线</strong>，另设一条 <strong>I/O 总线</strong>连接各类外设接口（可通过通道或桥接相连）</td>
+<td>将高频的主存取指取数与外设访问分流隔离，减轻了对主存通路的干扰；但在缺乏直接存储通路的简单双总线中，外设与主存搬运数据仍可能需经 CPU 中转</td>
 </tr>
 <tr>
-<td>三总线</td>
-<td>在上述思路上增加 DMA 通路</td>
-<td>高速 I/O 可由 DMA 控制器直接与主存交换数据</td>
+<td><strong>三总线结构</strong></td>
+<td>在主存总线与 I/O 总线之外，再专门开辟连接高速外设与主存的 <strong>DMA 总线</strong>（或由主存总线、I/O 总线与高速局部／ DMA 通路三路分工）</td>
+<td>使磁盘等高速块设备可通过 DMA 通路直接与主存大批量交换数据，既不占用低速 I/O 总线，也大幅减轻了 CPU 的数据搬运开销</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>三总线结构中的 DMA 通路负责设备与主存之间的传送。CPU 内部的三总线则可以分别承载两个源操作数和一个运算结果，属于<a href="../CPU/#数据通路的组织与分类">CPU 内部数据通路</a>的组织。</p>
+<p>需根据上下文区分同名术语的适用层次：本节所述的“三总线结构”指连接 CPU、主存与外设的 <strong>系统级三总线</strong>（特征在于增设独立的 DMA ／高速外设访存通路）；而在<a href="../CPU/#数据通路的组织与分类">CPU 内部数据通路的组织</a>中提及的“三总线结构”，则指 <strong>CPU 芯片内部</strong> 设置两条源操作数总线与一条运算结果写回总线以供 ALU 单拍完成运算，二者分属系统互连与微体系结构两个不同层次。</p>
 <h4 id="传统分层总线南北桥结构">传统分层总线：南北桥结构<a class="headerlink" href="#传统分层总线南北桥结构" title="Permanent link">&para;</a></h4>
-<p>南北桥把设备按带宽需求分层连接：</p>
+<p>在 20 世纪 90 年代至 21 世纪初的传统个人计算机主板设计中，为统一协调速率差异悬殊的内存、图形显卡、硬盘及低速外设，主板上普遍采用了以两颗核心芯片组为枢纽的 <strong>南北桥分层总线结构</strong>：</p>
 <ul>
-<li><strong>北桥</strong>（ MCH ）连接 CPU、主存和高速图形通路，负责高带宽传输。</li>
-<li><strong>南桥</strong>（ ICH ）连接 USB、磁盘等外围控制器，管理较低速的 I/O 通路。</li>
-<li><strong>前端总线</strong>（ FSB ）连接 CPU 与北桥；南、北桥之间通过桥间通路连接。</li>
+<li><strong>北桥芯片</strong>（ Northbridge ，又称存储控制中心 MCH ）：直接与 CPU 相连，负责接管对带宽与低延迟要求最高的高速部件——向上通过前端总线连接 CPU ，侧向直连<strong>主存（ DRAM ）</strong>与<strong>高速显卡插槽</strong>（如 AGP 或早期高速 PCIe ）。</li>
+<li><strong>南桥芯片</strong>（ Southbridge ，又称 I/O 控制中心 ICH ）：位于系统外围 I/O 侧，负责汇集各类中低速外围接口——如 USB、SATA ／ IDE 硬盘接口、PCI 扩展槽、声卡、网卡以及 BIOS 固件芯片等。</li>
+<li><strong>前端总线</strong>（ Front-Side Bus ，<strong>FSB</strong>）：连接 CPU 与北桥芯片的唯一共享高速通道；北桥与南桥之间则通过专门的内部桥间总线相连。</li>
 </ul>
-<p>典型访问路径可以写成：</p>
+<p>在该架构下， CPU 的对外通信呈现出清晰的分级走向：</p>
 <div class="arithmatex">\[
-\text{CPU}\to\text{FSB}\to\text{北桥}\to\text{主存},
+\text{CPU}\longleftrightarrow\text{前端总线 FSB}\longleftrightarrow\text{北桥}\longleftrightarrow\text{主存／高速显卡},
 \]</div>
 <div class="arithmatex">\[
-\text{外围设备}\to\text{设备控制器／南桥}\to\text{北桥}
-\to\text{CPU 或主存通路}.
+\text{中低速外设}\longleftrightarrow\text{设备接口／南桥}\longleftrightarrow\text{北桥}
+\longleftrightarrow\text{主存（ DMA ）或经 FSB 至 CPU}.
 \]</div>
-<p>分层连接把高、低速部件的竞争分散到不同通路； CPU 与其他部件的通信仍共享 FSB ，所以 FSB 带宽可能成为瓶颈。外设到主存的 DMA 数据经设备控制器和存储通路直接传送。</p>
+<p>南北桥架构实现了高速部件与低速外设的流量隔离：低速外设的数据访问局限于南桥一侧而不直接占用主存通路，外设执行 DMA 传送时亦可经南桥直接通过北桥访问主存，无需穿过前端总线经过 CPU。然而，随着多核处理器与高频内存的普及，该架构的核心瓶颈日益显现：<strong>CPU 访问主存、高速显卡及南桥外设的所有通信流量均须汇聚于唯一的前端总线（ FSB ）</strong>，前端总线随之成为制约多核系统扩展性能的主要带宽瓶颈。</p>
 <h4 id="集成化与点对点互连">集成化与点对点互连<a class="headerlink" href="#集成化与点对点互连" title="Permanent link">&para;</a></h4>
-<p>进一步的设计把内存控制器等功能集成进 CPU ，并为不同通信需求提供相应路径：</p>
+<p>为消除前端总线与北桥中转带来的带宽限制与延迟瓶颈，现代处理器架构将原北桥芯片的核心职能直接集成至 CPU 硅片内部，并引入高速点对点互连：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>变化</th>
-<th>带来的作用</th>
+<th>架构演进举措</th>
+<th>带来的实质性能提升</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>内存控制器集成到 CPU</td>
-<td>缩短 CPU 到主存的路径，减少桥接中转</td>
+<td><strong>将内存控制器（ IMC ）直接集成进 CPU 芯片</strong></td>
+<td>彻底废除了前端总线 FSB 与北桥芯片中转， CPU 核心通过片内高速互连直通内存条，访存延迟大幅缩减</td>
 </tr>
 <tr>
-<td>多个存储通道</td>
-<td>各通道可并行传送，提高可用总带宽</td>
+<td><strong>支持多通道并行存储访问（双通道／四通道／八通道等）</strong></td>
+<td>CPU 引出多组完全独立的内存总线通道并行读写不同内存条，使可用内存总带宽成倍跃升</td>
 </tr>
 <tr>
-<td>处理器间点对点链路</td>
-<td>例如 QPI （ QuickPath Interconnect ）在多 CPU 或 CPU 与 I/O 集线器之间提供高速互连</td>
+<td><strong>引入高速点对点处理器间互连链路</strong></td>
+<td>在多路服务器多颗 CPU 之间（或 CPU 与芯片组之间）采用如 Intel QPI ／ UPI、AMD HyperTransport ／ Infinity Fabric 等全双工高速串行点对点链路取代共享前端总线</td>
 </tr>
 <tr>
-<td>高速外设通过 PCIe 接入</td>
-<td>为图形、存储等控制器提供高速路径</td>
+<td><strong>将高速 PCIe 根复合体集成进 CPU</strong></td>
+<td>独立显卡与 NVMe 高速固态硬盘直接连入 CPU 引出的原生 PCIe 通道，从而获得低延迟与高独占带宽</td>
 </tr>
 <tr>
-<td>其他外围接口由 PCH 等集线器管理</td>
-<td>保留分层连接，协调多种外围设备</td>
+<td><strong>原南桥演变为单芯片平台控制器集线器（ PCH ）</strong></td>
+<td>主板上仅保留一颗 PCH （或 FCH ）芯片，通过专用高速链路连向 CPU ，集中管理常规 USB、SATA、音频与局域网等众多外围接口</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>相同通道条件下，<span class="arithmatex">\(c\)</span> 个独立存储通道的理论总带宽可按单通道的 <span class="arithmatex">\(c\)</span> 倍估算，实际效果仍取决于是否同时使用各通道。多处理器的本地、远程内存访问问题见<a href="../CPU/#uma与numa">UMA 与 NUMA</a>。</p>
+<p>在多通道内存的定量估算中，若单条内存通道的峰值带宽为 <span class="arithmatex">\(B\)</span>，则在相同规格下配置 <span class="arithmatex">\(c\)</span> 个彼此独立的内存通道（并按地址交错映射分布数据），系统理论上的聚合峰值内存带宽即可达到单通道的 <span class="arithmatex">\(c\)</span> 倍（即 <span class="arithmatex">\(cB\)</span>）；实际负载能否充分利用这 <span class="arithmatex">\(c\)</span> 倍聚合带宽，取决于访存请求能否均匀分布至各个通道上并行展开。在多路服务器中，多颗集成了本地内存控制器的处理器芯片通过高速点对点链路互连构成统一物理地址空间；由于访问本地内存控制器的延迟低于跨互连链路访问远端节点内存的延迟，系统遂呈现前章所述的 <a href="../CPU/#uma与numa">NUMA （非统一存储访问）特征</a>。</p>
 <h2 id="总线仲裁">总线仲裁<a class="headerlink" href="#总线仲裁" title="Permanent link">&para;</a></h2>
-<p><strong>总线仲裁</strong> 在多个主设备同时申请共享通路时，决定由谁取得控制权。获得控制权的主设备才能发起相应传送；仲裁部件负责选择，获选的主设备负责后续事务。</p>
-<p>仲裁可以采用集中式判定，也可由各申请者按协议分布式决定。</p>
+<p>在一条挂载了多个潜在主设备（例如 CPU 以及一个或多个独立的 DMA 控制器、智能网卡控制器等）的共享总线上，可能在同一时刻有多个主设备同时发起总线使用请求。由于分时共享总线同一时刻仅允许一个主设备驱动总线，系统须配备一套裁决机制，在竞争者中决定下一轮总线控制权的归属——这一过程称为 <strong>总线仲裁</strong>（ Bus Arbitration ）。唯有在仲裁中胜出并获得“总线允许”授权的主设备，方可在接下来的事务中驱动地址线和控制线发起传输。</p>
+<p>按照裁决逻辑集中在一处还是分散在各个主设备接口中，总线仲裁分为 <strong>集中式仲裁</strong> 与 <strong>分布式仲裁</strong> 两类基本方法：</p>
 <ul>
-<li><strong>集中式</strong>：专用仲裁器收集请求，给出允许信号，便于统一优先级。</li>
-<li><strong>分布式</strong>：不设集中仲裁器，各主设备按共享协议竞争。可靠性较好，但时序控制更复杂。</li>
+<li><strong>集中式仲裁</strong>：在主板上（或总线控制器内）设置一个统一的中央 <strong>总线仲裁器</strong>，所有主设备的请求信号均汇总至仲裁器，再由仲裁器统一按优先级发出授权。常见的集中式实现有三种：<ol>
+<li><em>链式查询方式</em>：所有主设备共用一根总线请求线，而仲裁器发出的“总线允许”信号沿物理连线从近至远依次串行穿过各设备——物理位置最接近仲裁器且已提出请求的设备将截留允许信号并获得总线控制权。其控制线极少（仅需两三根线，与设备数无关）、扩充设备方便，但优先级与物理位置严格绑定，远端设备容易“饥饿”，且对链路上某台设备的电路断路故障极为敏感。</li>
+<li><em>计数器定时查询方式</em>：取消串行允许链，改由仲裁器内部维护一个循环计数的设备编号计数器，收到请求后通过一组设备地址线轮流广播计数值；当计数值与某个正在请求的主设备编号匹配时，该设备即获准接管总线。若每次均从 <code>0</code> 开始计数，则为固定优先级；若每次从 <strong>上一次中止的编号</strong> 继续计数，则可使所有主设备享有均等的循环轮转机会，灵活性较好且避免了单点断链问题，代价是需要约 <span class="arithmatex">\(\lceil\log_2 n\rceil\)</span> 根设备地址查询线。</li>
+<li><em>独立请求方式</em>：每个主设备均拥有一对独享的“总线请求线”和“总线允许线”直通中央仲裁器。所有请求同时送达，仲裁器内部通过并行判优电路快速确定获选设备，<strong>响应速度最快</strong>，且可通过软件编程灵活调整优先级次序或屏蔽故障设备；代价是控制线根数随主设备数量 <span class="arithmatex">\(n\)</span> 呈 <span class="arithmatex">\(2n\)</span> 线性增长，硬件连线开销最大。</li>
+</ol>
+</li>
+<li><strong>分布式仲裁</strong>：取消中央仲裁器，每个主设备接口均配备仲裁号与仲裁比较逻辑，各竞争者将自身仲裁号送至共享仲裁总线，按约定协议相互比对竞争（如自举分布式仲裁或冲突检测机制），最终确定优先级最高的一方获得总线。由于消除了集中式单点失效风险，分布式仲裁的可靠性与扩展性较高，但各接口的握手时序设计更为复杂。</li>
 </ul>
-<p>常见思路包括链式传递允许信号、集中并行判优和分布式自选择。设计时既要考虑优先级，也要考虑公平性，避免某个申请者长期无法取得通路。</p>
-<p>仲裁会决定 <strong>谁先使用总线</strong>，<a href="#总线定时">总线定时</a>则决定 <strong>取得通路后怎样协调传送</strong>。它与<a href="../co_IO/#中断请求与响应判优">I/O 中断判优</a>的对象不同：后者选择 CPU 接下来响应哪个中断请求。</p>
+<p>无论采用哪一种方案，仲裁策略均须在 <strong>紧急度（高优先级设备优先，如高速实时 DMA 优先以避免数据丢失）</strong> 与 <strong>公平性（防止低优先级主设备长期无法获取总线而陷入饥饿）</strong> 之间取得平衡。</p>
+<p>需注意区分以下三类作用阶段与层次各不相同的调度机制：<strong>总线仲裁</strong> 决定多个主设备竞争总线时 <strong>下一轮总线控制权的归属</strong>；获得总线控制权后，<strong><a href="#总线定时">总线定时</a></strong> 规定主设备与从设备之间 <strong>一次总线事务内各阶段信号的时序配合方式</strong>；而 <strong><a href="../co_IO/#中断请求与响应判优">I/O 中断判优</a></strong> 则用于在多个外设同时发出中断请求时，决定 <strong>CPU 优先响应哪一个中断源并转入对应服务程序</strong>。上述机制分别作用于总线控制权分配、总线传输时序控制与 CPU 中断响应调度，相互独立。</p>
 <h2 id="总线事务和定时">总线事务和定时<a class="headerlink" href="#总线事务和定时" title="Permanent link">&para;</a></h2>
 <h3 id="总线事务">总线事务<a class="headerlink" href="#总线事务" title="Permanent link">&para;</a></h3>
-<p><strong>总线事务</strong> 是主设备与从设备的一次完整信息交换。主设备发起并控制事务，如 CPU、DMA 控制器。从设备响应请求，如主存、I/O 接口。读事务由从设备向主设备返回数据，写事务由主设备向从设备送数据。</p>
-<p>一次事务可以只传送一个数据单元，也可以在突发方式下连续传送多个数据单元。<strong>事务的边界由地址、命令和协议的完成条件确定，并不等同于一次数据传送</strong>。具体的传送组织见<a href="#非突发与突发传送">非突发与突发传送</a>。</p>
-<p>常见事务包括主存读写、I/O 读写和中断响应。取得共享总线使用权的机制见<a href="#总线仲裁">总线仲裁</a>。一个基本读事务可分为：</p>
+<p>主设备通过仲裁获得总线控制权后，从发出地址和命令开始，直至与目标从设备完成本次数据交互并释放总线为止的完整协议过程，称为一次 <strong>总线事务</strong>（ Bus Transaction ，对应的时间跨度即为前文所述的“总线传输周期”）。在一笔事务中，主动发起请求、提供地址并发出读写控制命令的一方称为 <strong>主设备</strong>（ Master ，如 CPU 或 DMA 控制器）；被动识别地址、响应读写命令交出或接收数据的一方称为 <strong>从设备</strong>（ Slave ，如主存储器或普通 I/O 接口的数据端口）。若是<strong>读事务</strong>，数据从从设备流向主设备；若是<strong>写事务</strong>，数据则从主设备流向从设备。</p>
+<p>需要明确的是，<strong>“一次总线事务”并不等同于“仅传送一个数据字”</strong>。在普通单字事务中，一次事务仅传送单个数据字；而在 <strong>突发（ Burst ）事务</strong> 中，主设备仅发送一次起始地址与突发命令，即可在同一笔事务内连续传送 <span class="arithmatex">\(4\)</span> 个、<span class="arithmatex">\(8\)</span> 个乃至整行 Cache 数据块。因此，<strong>总线事务的边界由“寻址发令—数据传输—结束释放”的完整协议周期界定</strong>，具体对比参见<a href="#非突发与突发传送">非突发与突发传送</a>。</p>
+<p>计算机系统中最常见的总线事务包括主存读／写、I/O 端口读／写以及中断响应周期。不计入前置仲裁阶段（见<a href="#总线仲裁">总线仲裁</a>），一笔典型的单次读事务在进入传输后主要经历以下三个阶段：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>阶段</th>
-<th>主要动作</th>
+<th>事务阶段</th>
+<th>主从双方的主要动作</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>地址与命令传送</td>
-<td>主设备给出目标地址和读写等操作类型</td>
+<td><strong>地址与命令阶段</strong></td>
+<td>主设备将目标主存或端口号送上地址总线，同时在控制总线上发出“读”命令使能信号</td>
 </tr>
 <tr>
-<td>从设备响应／数据准备</td>
-<td>从设备选中相应位置并准备本次交换所需的数据</td>
+<td><strong>从设备译码与数据准备阶段</strong></td>
+<td>被地址选中的从设备识别命令，访问内部存储阵列或缓冲寄存器，将待读取的数据准备就绪</td>
 </tr>
 <tr>
-<td>数据传送</td>
-<td>双方按协议完成数据交换</td>
+<td><strong>数据传送（与结束）阶段</strong></td>
+<td>从设备将数据驱动至数据总线，主设备在约定时序采样锁存数据，随后双方按协议撤销信号、释放总线</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>总线事务的耗时由地址、数据准备、传送及协议规定的其他阶段共同构成。有效数据量与完整耗时之比，就是该事务的平均传输率。</p>
+<p>一笔事务的总耗时由地址阶段、从设备数据准备等待阶段、实际数据拍传送阶段以及必要的仲裁与周转节拍共同构成；该事务传送的有效数据总量与上述总耗时之比，即为前文定义的 <strong>平均有效传输率</strong>。</p>
 <h4 id="非突发与突发传送">非突发与突发传送<a class="headerlink" href="#非突发与突发传送" title="Permanent link">&para;</a></h4>
-<p><strong>非突发传送</strong> 每次传送一个数据单元，每个单元都重新经历地址、准备和数据传送。<strong>突发传送</strong> 给出一个数据块的首地址后，连续传送多个数据单元，由硬件形成后续地址，摊薄地址和命令开销。</p>
-<p>假设每个数据单元占 <span class="arithmatex">\(d\)</span> 字节，地址阶段为 <span class="arithmatex">\(t_a\)</span>，数据准备为 <span class="arithmatex">\(t_r\)</span>，每次数据传送为 <span class="arithmatex">\(t_d\)</span>。在突发期间可连续供数、只计一次初始准备的模型中，传送 <span class="arithmatex">\(n\)</span> 个单元需要：</p>
+<p>以主存与 Cache 之间交换连续数据块（例如连续读取 <span class="arithmatex">\(n\)</span> 个相邻数据单元，每单元占 <span class="arithmatex">\(d\)</span> 字节）为例，两种事务组织方式的差异如下：</p>
+<ul>
+<li><strong>非突发传送（单字传送）</strong>：每传送 <span class="arithmatex">\(1\)</span> 个数据单元，均须完整经历“发送地址 <span class="arithmatex">\(\to\)</span> 等待从设备准备 <span class="arithmatex">\(\to\)</span> 传送 <span class="arithmatex">\(1\)</span> 个数据单元”的全流程；传送 <span class="arithmatex">\(n\)</span> 个单元需拆分为 <span class="arithmatex">\(n\)</span> 笔独立事务，共发送 <span class="arithmatex">\(n\)</span> 次地址。</li>
+<li><strong>突发传送（ Burst Transfer ，成块连续传送）</strong>：主设备仅在事务起始阶段给出 <strong>整块数据的起始首地址</strong> 与突发长度命令，随后由从设备内部地址计数器自动递增生成后续各单元地址，并在连续节拍内依次将 <span class="arithmatex">\(n\)</span> 个数据单元连续输出至数据总线上，从而将寻址与命令开销分摊至整块数据。</li>
+</ul>
+<p>设地址发送阶段耗时为 <span class="arithmatex">\(t_a\)</span>，从设备首次寻址与初始数据准备耗时为 <span class="arithmatex">\(t_r\)</span>，每次在数据线上实际传送一个数据单元（<span class="arithmatex">\(d\)</span> 字节）耗时为 <span class="arithmatex">\(t_d\)</span>。在“突发开始后从设备内部流水供数、后续单元不产生额外准备停顿”的典型连续突发模型下，搬运完这 <span class="arithmatex">\(n\)</span> 个数据单元（总有效数据量均为 <span class="arithmatex">\(nd\)</span> 字节）在两种方式下的总耗时分别为：</p>
 <div class="arithmatex">\[
 T_{\mathrm{nonburst}}=n(t_a+t_r+t_d),
 \qquad
 T_{\mathrm{burst}}=t_a+t_r+nt_d.
 \]</div>
-<p>两者的有效数据量均为 <span class="arithmatex">\(nd\)</span>。突发方式减少了重复寻址与准备时间，因此具有更高的<a href="#总线带宽">平均有效传输率</a>；后续等待、分批突发或额外确认则增加事务耗时，降低实际速率。</p>
-<p>后续地址的增量由编址单位和传送量确定。例如，按字节编址、每次传送 4 字节字时，相邻字的地址相差 4。</p>
+<p>由此可见，<span class="arithmatex">\(T_{\mathrm{burst}}\)</span> 消除了 <span class="arithmatex">\((n-1)(t_a+t_r)\)</span> 的重复寻址与初始准备延迟，使分母显著减小，因而获得远高于非突发方式的<a href="#总线带宽">平均有效传输率</a>（这也是现代 DDR 内存读写 Cache 行普遍采用突发传送的原因）。若特定存储器件在突发期间仍需间隔插入额外等待拍，或单次突发长度受限而需拆分为多轮突发并附带额外控制周期，分析时将相应额外周期计入总耗时即可。</p>
+<p>此外，突发期间硬件自动递增地址的步长取决于 <strong>系统的编址单位</strong> 与 <strong>单次传送的数据宽度</strong>。例如，在<strong>按字节编址</strong>系统中，若数据总线宽度为 <span class="arithmatex">\(32\)</span> 位（每次传送 <span class="arithmatex">\(1\)</span> 个 <span class="arithmatex">\(4\)</span> 字节的字），首地址为 <code>0x1000</code> 时，硬件自动生成的后续三个突发单元地址依次为 <code>0x1004</code>、<code>0x1008</code>、<code>0x100C</code>（每次递增 <span class="arithmatex">\(4\)</span> 而非 <span class="arithmatex">\(1\)</span>）。</p>
 <h4 id="串行与并行传送">串行与并行传送<a class="headerlink" href="#串行与并行传送" title="Permanent link">&para;</a></h4>
+<p>按照数据在物理通路上的传输方式，总线传输分为 <strong>串行传送</strong> 与 <strong>并行传送</strong>：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>方式</th>
-<th>数据组织</th>
-<th>连接特点</th>
+<th>传输方式</th>
+<th>数据在线路上的排布方式</th>
+<th>物理连接与高频传输特性</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>串行</td>
-<td>各位按顺序传送</td>
-<td>单通道引脚少，适合较长距离，也可通过高速或多通道提高带宽</td>
+<td><strong>串行传送</strong></td>
+<td>数据在单条通道上按时间先后顺次逐位传送</td>
+<td>单通道所需引脚与导线极少、抗干扰能力强、适合中长距离连接；结合低压差分收发与多通道绑定技术，工作频率可达数 <span class="arithmatex">\(\mathrm{GHz}\)</span> 以上</td>
 </tr>
 <tr>
-<td>并行</td>
-<td>多位经多条数据线同时传送</td>
-<td>适合较短距离，但多线间的时序偏移和串扰会限制高速传输</td>
+<td><strong>并行传送</strong></td>
+<td>多位数据（如 <span class="arithmatex">\(32\)</span> 位或 <span class="arithmatex">\(64\)</span> 位）同时分配至多根并排的数据线上，在同一拍同步驱动输出</td>
+<td>短距离低频下结构直观；但在较高频率下，并行导线之间的 <strong>传播时序偏移（ Skew ）</strong> 与 <strong>电磁串扰（ Crosstalk ）</strong> 会急剧恶化，严重限制时钟频率的提升</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>比较串行与并行的速率，要同时计算传输频率、通道数量和协议开销。多条独立串行通道也可同时传输，形成高带宽链路。</p>
-<p>串行通信按位同步方式又可区分同步与异步。同步串行传送需要收发双方维持位同步；异步字符传送则在每个字符中加入起止标记，让接收方确定采样起点。</p>
-<p>典型异步字符的组成是：</p>
+<p>表面上并行总线单拍传送位数远高于单条串行通路，但现代高速互连（如 PCIe 与 SATA ）普遍由串行链路取代并行总线（如 PCI 与 IDE ），其根本物理制约在于高频下的并行同步难题：并行总线工作在较高频率时，主板上数十条并行走线在物理长度上的微小差异以及相邻线路间的电磁串扰，会导致各比特到达接收端的时间出现显著偏移；当偏移量接近甚至超过半个时钟周期时，接收端无法在同一时钟沿对所有信号线完成同步采样，从而限制了工作频率的进一步提升。相比之下，高速串行链路采用抗干扰能力强的 <strong>低压差分信号</strong>，并将时钟信息直接编码嵌入数据流中恢复（无需与相邻信号线对齐相位），使得单通道工作频率大幅提升；同时借助多通道（如 <code>×16</code>）独立并行传输并在链路层重组数据，有效聚合带宽远超传统并行总线。因此，评估串行与并行接口的实际传输速率，须综合考量 <strong>单通道位速率、绑定通道数（ Lanes ）以及链路层编码效率</strong>（如早期 PCIe 采用 <code>8b/10b</code> 编码，后续版本演进至 <code>128b/130b</code> 编码）。</p>
+<p>聚焦于单通道 <strong>串行通信</strong>，按收发双方对齐比特与字节边界的方式，又细分为 <strong>同步串行通信</strong>（以大块数据帧为单位连续发送，依靠前导同步字符或恢复出的连续位同步时钟严格对齐，开销占比较小、效率较高）与 <strong>异步串行通信</strong>（以单个字符为单位间断发送，字符之间的空闲间隔长度可变，无需维持长时连续的帧时钟，但每个字符均须附加起始位与停止位以界定边界）。</p>
+<p>通用异步收发器（ UART ，如 RS-232 串口）采用的 <strong>异步串行字符帧格式</strong> 如下：</p>
 <div class="arithmatex">\[
-\boxed{\text{起始位}\;\mid\;\text{数据位}\;\mid\;
-\text{可选校验位}\;\mid\;\text{停止位}}.
+\boxed{\text{起始位（ 1 位）}\;\mid\;\text{数据位（ 5}\sim\text{8 位）}\;\mid\;
+\text{可选奇偶校验位（ 0 或 1 位）}\;\mid\;\text{停止位（ 1 / 1.5 / 2 位）}}.
 \]</div>
-<p>通常空闲状态为逻辑 1 ，起始位为逻辑 0 ，停止位为逻辑 1 ，数据从低位开始传送。以 1 个起始位、8 个数据位、无校验、1 个停止位为例，每字符共传送 10 位，数据位只占 <span class="arithmatex">\(8/10=80\%\)</span>。若线路位速率为 <span class="arithmatex">\(R_{\mathrm{bit}}\)</span>，则有效字节速率为 <span class="arithmatex">\(R_{\mathrm{bit}}/10\)</span>。</p>
+<p>其电平与时序约定如下：无字符发送时，信道维持在高电平（逻辑 <code>1</code>，空闲态）；开始发送字符时，发送方首先输出持续一个比特周期的低电平（逻辑 <code>0</code>）作为 <strong>起始位</strong>，接收方检测到该由 <code>1</code> 至 <code>0</code> 的下降沿后即触发本地接收时钟同步；随后发送方按从 <strong>最低有效位（ LSB ）到最高有效位（ MSB ）</strong> 的顺序依次发送数据位，并按需附加奇偶校验位；最后将电平拉高至逻辑 <code>1</code> 并维持规定的 <strong>停止位</strong> 时长，既标志当前字符帧结束，又为下一字符起始位的下降沿检测提供电平准备。</p>
+<p>在速率计算中须严格区分 <strong>线路总比特率（波特率，二元调制下数值等于每秒传输的总位数 <span class="arithmatex">\(R_{\mathrm{bit}}\)</span>）</strong> 与 <strong>有效数据字节传输率</strong>：以“<span class="arithmatex">\(1\)</span> 位起始位 + <span class="arithmatex">\(8\)</span> 位数据位 + 无校验位 + <span class="arithmatex">\(1\)</span> 位停止位（简称 <code>8N1</code>）”配置为例，每传输 <span class="arithmatex">\(1\)</span> 字节（<span class="arithmatex">\(8\)</span> 位有效数据），在线路上实际须发送 <span class="arithmatex">\(1+8+0+1=10\)</span> 个比特，有效载荷占比为 <span class="arithmatex">\(8/10 = 80\%\)</span>。因此，若线路的串行传输位速率为 <span class="arithmatex">\(R_{\mathrm{bit}}\)</span>（单位：<span class="arithmatex">\(\mathrm{bit/s}\)</span> 或 <span class="arithmatex">\(\mathrm{bps}\)</span>），实际每秒传输的有效数据字节速率等于 <span class="arithmatex">\(R_{\mathrm{bit}} / 10\)</span>（单位：<span class="arithmatex">\(\mathrm{B/s}\)</span>）。</p>
 <h3 id="总线定时">总线定时<a class="headerlink" href="#总线定时" title="Permanent link">&para;</a></h3>
-<p><strong>总线定时</strong> 规定主从设备何时发送和接收地址、命令与数据，协调一次事务的操作时序。这里的同步、异步是事务控制规则；<a href="#串行与并行传送">上一节</a>的同步、异步则描述串行通信中数据位与字符的组织。</p>
+<p>主设备获得总线控制权并与目标从设备开展总线事务时，双方须依据统一的时序协议协调地址发出、命令识别、数据采样及信号撤销等各步操作的起止时刻——这种协调主从双方在一次事务内部各阶段时间配合的控制方式，称为 <strong>总线定时</strong>（ Bus Timing ，又称总线通信控制）。</p>
+<p>须注意区分概念语境：本节所述的“同步定时／异步定时”指 <strong>总线主从设备在一次事务内协调交互动作的时序控制协议</strong>；而<a href="#串行与并行传送">串行通信</a>中的“同步串行／异步串行”则指 <strong>串行传输线上比特流与字符帧的同步封装方式</strong>，二者属于不同的体系层面。</p>
+<p>按照主从双方以“全局统一时钟”还是以“事件驱动的握手信号”作为推进依据，总线定时分为以下四种典型方式：</p>
 <h4 id="同步定时">同步定时<a class="headerlink" href="#同步定时" title="Permanent link">&para;</a></h4>
-<p>双方按照统一总线时钟，在预先规定的时刻发送和接收信号。基本固定时序模型中，每次事务占用规定数量的节拍，从设备须在规定期限内完成准备。</p>
-<p>这种方式控制简单、传送较快，适合连接距离短、部件速度相近的系统。固定时序按规定的最坏响应时间安排，各从设备都需在期限内完成。</p>
+<p>在 <strong>同步定时</strong>（ Synchronous Timing ）方式下，系统设置一根连接到所有部件的 <strong>统一公共总线时钟线</strong>。不论本次访问的目标从设备类型如何，主从双方均不做额外的就绪确认，而是完全依据统一时钟节拍按预设周期推进：例如固定在第 <span class="arithmatex">\(1\)</span> 个时钟周期上升沿由主设备送出地址和读命令、第 <span class="arithmatex">\(2\)</span> 个周期从设备内部取数、第 <span class="arithmatex">\(3\)</span> 个周期数据出现在数据线上由主设备采样、第 <span class="arithmatex">\(4\)</span> 个周期结束事务。</p>
+<p>此类固定节拍控制方式 <strong>控制逻辑简洁、无需附加握手信号线与等待时间，单次传输速率较高</strong>，适用于连接距离较短、各挂接部件存取速度较为一致的场合（如片内总线或同规格存储阵列）。然而，当同一条总线上同时挂载响应速度差异悬殊的各类器件时，公共时钟周期与固定节拍必须 <strong>受限于全总线上最慢从设备的最坏响应时间</strong>，导致高速设备无法发挥应有性能；此外，由于缺乏从设备回传的确认应答信号，若从设备未能按时完成数据输出，主设备无法感知而可能采样错误数据，因而容错能力相对较弱。</p>
 <h4 id="异步定时与互锁">异步定时与互锁<a class="headerlink" href="#异步定时与互锁" title="Permanent link">&para;</a></h4>
-<p>异步定时不依赖统一的总线时钟，而是通过 <strong>请求与回答</strong> 协调操作。从设备准备就绪后再回答，使事务时间能够适应不同设备的响应速度。</p>
-<p>按信号撤销是否依赖对方确认，可以分为三种：</p>
+<p>为克服固定时钟周期对不同速度设备的限制，<strong>异步定时</strong>（ Asynchronous Timing ）取消了公共总线时钟线，采用完全事件驱动的 <strong>“请求（ Request ）—回答（ Acknowledge ）”双线握手（应答）机制</strong>：主设备发出请求后等待从设备返回应答信号，事务持续时间随当前通信设备的实际响应速度自适应伸缩，从而使高速与低速设备均可按自身速率协同工作。</p>
+<p>根据主设备撤销“请求”信号与从设备撤销“回答”信号时 <strong>是否须等待对方先行做出状态确认（即“互锁”程度的高低）</strong>，异步定时由松至严细分为三种握手协议：</p>
 <center class="centered-table">
 <table>
 <thead>
 <tr>
-<th>方式</th>
-<th>主设备何时撤销请求</th>
-<th>从设备何时撤销回答</th>
+<th>互锁等级</th>
+<th>主设备何时撤销“请求”信号</th>
+<th>从设备何时撤销“回答”信号</th>
+<th>可靠性与速度特征</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>不互锁</td>
-<td>发出请求后按预定延时撤销</td>
-<td>发出回答后按预定延时撤销</td>
+<td><strong>不互锁方式</strong></td>
+<td>发出请求后，经一段固定预设延时即自动撤销请求，不检测从设备是否收到</td>
+<td>收到请求并发出回答后，经一段固定预设延时即自动撤销回答，不检测主设备是否收到</td>
+<td>双方均发送固定宽度脉冲，交互速度较快，但缺乏接收确认，<strong>可靠性最低</strong></td>
 </tr>
 <tr>
-<td>半互锁</td>
-<td>收到回答后才撤销请求</td>
-<td>发出回答后按预定延时撤销</td>
+<td><strong>半互锁方式</strong></td>
+<td><strong>必须保持请求有效，直至检测到从设备发回的“回答”信号后</strong>方撤销请求（有互锁）</td>
+<td>发出回答后不等待主设备撤销请求，仍按自身预设延时自动撤销回答（无互锁）</td>
+<td>避免了主设备过早撤销请求导致从设备漏采；但若主设备未能及时撤销请求，可能引发重复误触发，可靠性居中</td>
 </tr>
 <tr>
-<td>全互锁</td>
-<td>收到回答后才撤销请求</td>
-<td>确认请求已撤销后才撤销回答</td>
+<td><strong>全互锁方式</strong></td>
+<td><strong>必须等待检测到从设备的“回答”信号后</strong>方撤销请求信号</td>
+<td><strong>必须等待检测到主设备的“请求”信号已经撤销后</strong>方撤销回答信号</td>
+<td>形成严格的四步因果闭环确认，可防止信号漏采与重复误触发，<strong>通信可靠性最高</strong>；代价是信号须在总线上经过两次往返（四个边沿传播延迟），传输速率相对较慢</td>
 </tr>
 </tbody>
 </table>
 </center>
-<p>全互锁的事件顺序为“发请求 → 发回答 → 撤请求 → 撤回答”。双方都要确认对方已撤销信号，可靠性较高，但增加了信号交互和传播开销。异步定时适合设备速度差异较大的连接，代价是控制比固定同步时序复杂。</p>
+<p><strong>全互锁</strong> 方式的信号跳变遵循以下四步因果闭环链：</p>
+<div class="arithmatex">\[
+\text{主发请求}\longrightarrow\text{从发回答}\longrightarrow\text{主撤请求}\longrightarrow\text{从撤回答}.
+\]</div>
+<p>每一个后继动作均以前一对方动作的抵达作为唯一触发条件。总体而言，异步定时能够使响应速度差异悬殊的设备共享同一条总线，总线周期按实际需求分配；其代价在于接口握手控制电路较同步定时更为复杂，且长距离通信下全互锁的往返传播延迟会限制极限吞吐率。</p>
 <h4 id="半同步定时">半同步定时<a class="headerlink" href="#半同步定时" title="Permanent link">&para;</a></h4>
-<p>半同步定时以统一时钟为基础，同时增加等待或就绪反馈。</p>
-<p>典型做法是：地址、命令和数据在时钟前沿发出，接收方在后沿采样。慢速从设备通过 <code>Wait</code> 等信号请求插入等待周期。主设备在每个时钟前沿检查该信号，直到它表示就绪。</p>
-<p>它既保留时钟约束，也能延长事务以适应慢速设备。等待信号的高低电平含义应由协议规定，读取 <code>Wait</code>、<code>Ready</code> 等信号时，按协议定义的有效电平判断。</p>
+<p>为兼顾同步定时控制逻辑规整与异步定时可适应慢速设备两方面的优势，系统引入了 <strong>半同步定时</strong>（ Semi-synchronous Timing ）折中方案。</p>
+<p>半同步定时仍保留统一的公共总线时钟线，所有地址、命令与数据的发出和采样均严格对齐至时钟周期的规定边沿（例如在时钟前沿发出信号、在时钟后沿采样锁存）。对于能够按默认节拍完成响应的高速从设备，事务流程与同步定时完全一致；同时，控制总线上增设一根由从设备驱动的 <strong>等待／就绪反馈信号线</strong>（如低电平或高电平有效的 <span class="arithmatex">\(\overline{\mathrm{WAIT}}\)</span> 或 <code>Ready</code> 线）。当从设备无法在预设节拍内完成数据准备时，将驱动 <code>Wait</code> 信号有效；主设备在预定采样沿检测到 <code>Wait</code> 有效后，即在事务中动态插入若干整时钟周期的 <strong>等待周期（<span class="arithmatex">\(T_W\)</span>）</strong>，并在每一拍持续采样 <code>Wait</code>，直至从设备就绪并撤销等待信号后，方采样数据并结束事务。</p>
+<p>这种“基准节拍同步、按需插拍等待”的设计兼顾了电路规整性与设备兼容性，在经典微机系统总线中得到广泛应用（分析具体时序时须先明确控制线以 <code>Wait</code> 还是 <code>Ready</code> 为有效电平约定）。同时，由于所有控制信号与数据采样仍须对齐至公共时钟边沿，系统总线的基准时钟频率仍受一定制约。</p>
 <h4 id="分离式定时">分离式定时<a class="headerlink" href="#分离式定时" title="Permanent link">&para;</a></h4>
-<p>前面几种基本模型在请求发出到传输完成之间通常由一个事务占用总线。若从设备准备较慢，总线会在等待期间闲置。</p>
-<p><strong>分离式定时</strong> 把事务分成请求与应答两个阶段：</p>
+<p>前述同步、异步与半同步三种定时方式尽管握手细节不同，但均存在一项共同局限：<strong>在读事务发出地址后至慢速从设备完成内部数据准备的等待期间，发起该事务的主从双方始终独占系统总线</strong>。在此空闲等待窗口内，总线上并无有效数据传输，其他处于就绪状态的主从设备亦无法使用总线。</p>
+<p>为充分释放从设备内部准备阶段的总线闲置时间，现代高性能系统总线与片上互连网络普遍采用 <strong>分离式定时</strong>（ Split-Transaction Timing ，又称分离式事务通信）：该机制将原本耗时较长的一次读事务拆分为两个在总线控制权上独立申请、彼此分离的 <strong>子事务阶段</strong>：</p>
 <ol>
-<li>请求方取得总线，发送地址和命令，然后释放总线。</li>
-<li>从设备在准备数据期间，其他事务可以使用总线。</li>
-<li>从设备准备好后，重新取得总线，以应答阶段主设备的身份返回结果。</li>
+<li><strong>请求子事务（第一阶段）</strong>：发起读请求的模块 A （此时作为主设备）先通过仲裁获得总线，仅占用短暂节拍发送“目标从设备地址、读命令、请求事务编号以及 <strong>请求方标识（主设备 A 的编号）</strong>”；待目标模块 B （从设备）接收该请求后，<strong>模块 A 立即释放总线控制权</strong>。</li>
+<li><strong>后台准备与总线复用间隙</strong>：当模块 B 在内部执行寻址与数据读取准备时，系统总线处于空闲可分配状态，其他主从设备（如模块 C 与模块 D ）可在此期间申请并完成多笔其他总线事务，从而消除总线的等待空闲期。</li>
+<li><strong>应答子事务（第二阶段）</strong>：待模块 B 完成数据准备后，<strong>主从角色发生转换——模块 B 主动向总线仲裁器申请成为当前总线主设备</strong>；获得总线控制权后，模块 B 依据此前记录的请求方标识与事务编号，将读取的数据连同事务编号发回模块 A ，传输完毕随即释放总线，至此整笔分离式事务全部完成。</li>
 </ol>
-<p>它提高了总线利用率，但需要管理未完成事务及其对应的应答，并增加仲裁与协议控制。多个事务可以同时处于“已请求、尚未完成”的状态，每一时刻的共享传送通路仍需按规则分配。</p>
+<p>由此可见，分离式定时消除了共享总线在从设备等待期内的闲置周期，使占用总线的每个有效节拍均用于传输地址命令或就绪数据，从而显著提升了 <strong>高并发场景下的全局总线有效利用率</strong>，且两个子事务在传输方向上均表现为高速单向流。其相应的工程代价在于：系统中的各通信模块均须具备总线主设备申请能力，协议层须为在途请求维护来源标识与事务序号，导致总线仲裁机制与接口缓冲队列的硬件复杂度显著增加；此外，就单笔孤立事务而言，由于应答阶段须再次参与总线仲裁，其端到端延迟可能略有增大，但换取了全系统在多事务并发下的整体吞吐率提升。</p>
 <div class="admonition note">
-<p class="admonition-title">几种定时方式的比较</p>
-<p>四种方式的差别主要有两点。一是事务何时开始、何时结束由谁决定；二是等待期间，总线能否转作他用。</p>
+<p class="admonition-title">四种总线定时方式的全景对照</p>
+<p>对比四种总线定时方式时，可重点考察两个核心维度：<strong>其一，事务推进与采样时序的同步依据（公共时钟或异步握手信号）；其二，从设备内部准备期间共享总线是否释放供其他事务使用。</strong></p>
 <center class="centered-table" markdown="1">
 <table>
 <thead>
 <tr>
-<th>方式</th>
-<th>时序依据</th>
-<th>事务的时间组织</th>
-<th>速度与适应性</th>
-<th>主要代价</th>
+<th>定时方式</th>
+<th>推进时序依据</th>
+<th>单笔事务的时间形态</th>
+<th>速度与设备适应性</th>
+<th>主要工程代价</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>同步</td>
-<td>统一总线时钟</td>
-<td>固定节拍，按预定时限完成</td>
-<td>速度较快；适合距离短、速度接近的部件</td>
-<td>固定时序按最坏响应安排，缺乏应答</td>
+<td><strong>同步定时</strong></td>
+<td>统一公共总线时钟</td>
+<td>固定时钟节拍数，按预设边沿硬性采样</td>
+<td>控制逻辑简洁、单次传输延迟低；仅适合距离短、速度一致的部件</td>
+<td>统一时钟须迁就最慢设备，无确认应答、容错性弱</td>
 </tr>
 <tr>
-<td>异步</td>
-<td>请求／回答握手</td>
-<td>随设备响应伸缩</td>
-<td>能适应速度差异较大的设备</td>
-<td>握手往返增加时间，控制较复杂</td>
+<td><strong>异步定时</strong></td>
+<td>请求／回答双线握手</td>
+<td>无公共时钟，时长随设备实际响应速率伸缩</td>
+<td>能兼容速度差异悬殊的快慢外设；全互锁可靠性最高</td>
+<td>握手信号往返传播增大延时，接口控制逻辑较复杂</td>
 </tr>
 <tr>
-<td>半同步</td>
-<td>统一时钟＋等待信号</td>
-<td>固定节拍上可插入等待</td>
-<td>兼顾时钟约束与慢速设备</td>
-<td>时钟频率受最慢设备限制</td>
+<td><strong>半同步定时</strong></td>
+<td>统一时钟 ＋ <code>Wait</code>/<code>Ready</code> 线</td>
+<td>基准固定节拍之上，可按需动态插入整拍等待周期 <span class="arithmatex">\(T_W\)</span></td>
+<td>兼顾同步时钟的规整设计与对慢速从设备的弹性兼容</td>
+<td>等待期间仍占用总线，系统主时钟频率受限</td>
 </tr>
 <tr>
-<td>分离式</td>
-<td>请求与应答分阶段，期间释放总线</td>
-<td>请求与应答分开，等待期间可插入其他事务</td>
-<td>提高总线利用率，单次事务延迟可能增加</td>
-<td>需管理未完成事务，仲裁与协议开销较大</td>
+<td><strong>分离式定时</strong></td>
+<td>拆分为请求与应答两轮独立子事务</td>
+<td>发完请求即释放总线，数据就绪后由原从设备作为主设备再次申请发送</td>
+<td>消除等待期总线空占，<strong>全局并发总线利用率最高</strong></td>
+<td>各模块均需主控与编号追踪能力，两次仲裁与协议硬件最复杂</td>
 </tr>
 </tbody>
 </table>
 </center>
 <ul>
-<li>同步与半同步的方式依赖统一时钟，异步方式依赖握手信号；</li>
-<li>分离式则是实际上把一次事务拆成两个可独立调度的阶段。</li>
+<li>前三种方式（同步、异步、半同步）无论如何调节时序节拍，在单笔事务从发起到结束的全程中均始终独占总线；</li>
+<li>唯独 <strong>分离式定时</strong> 打破了单一事务全程独占总线的限制，将包含长等待的交互拆解为两段互不阻塞的短促单向传输。</li>
 </ul>
 </div>
 

@@ -2053,6 +2053,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#常见协议的传输层承载汇总" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        常见协议的传输层承载汇总
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见协议的传输层承载汇总">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#应用层与基于传输服务的协议" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        应用层与基于传输服务的协议
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#路由协议与网络控制协议" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        路由协议与网络控制协议
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2629,6 +2668,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#常见协议的传输层承载汇总" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        常见协议的传输层承载汇总
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见协议的传输层承载汇总">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#应用层与基于传输服务的协议" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        应用层与基于传输服务的协议
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#路由协议与网络控制协议" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        路由协议与网络控制协议
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3129,6 +3207,204 @@ L=4\left\lceil\frac N3\right\rceil\ \mathrm B
 <p>常见属性包括作用域 <strong>Domain、Path</strong>，有效期 <strong>Expires、Max-Age</strong>，以及 <strong>Secure、HttpOnly、SameSite</strong>等。Secure 限制安全传输， HttpOnly 限制脚本读取， SameSite 约束跨站发送条件。</p>
 <p>Cookie 中可以只保存一个会话标识；购物车、登录状态等实际数据保存在服务器上，再按标识查找。<strong>Cookie 是浏览器保存并回传的数据机制，会话是应用组织状态的方式。</strong></p>
 <p>网站也可以利用 Cookie 或浏览器指纹识别访问者。隐私分析需要同时关注数据由谁收集、会在哪些请求中发送，以及是否跨站关联。</p>
+<h2 id="常见协议的传输层承载汇总">常见协议的传输层承载汇总<a class="headerlink" href="#常见协议的传输层承载汇总" title="Permanent link">&para;</a></h2>
+<h3 id="应用层与基于传输服务的协议">应用层与基于传输服务的协议<a class="headerlink" href="#应用层与基于传输服务的协议" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>协议</th>
+<th>主要用途</th>
+<th>传输层协议</th>
+<th>常用 / 默认端口</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DNS</strong></td>
+<td><a href="#域名系统-dns">域名解析</a></td>
+<td><strong>UDP / TCP</strong></td>
+<td>53</td>
+<td>普通查询以 <strong>UDP</strong> 为主以减少握手开销；响应截断重试、区域传送等场景使用 <strong>TCP</strong></td>
+</tr>
+<tr>
+<td><strong>FTP</strong></td>
+<td><a href="#文件传输-ftp">文件传输</a></td>
+<td><strong>TCP</strong></td>
+<td>21 （控制）、20 （主动数据）</td>
+<td>控制与数据采用两条并行 TCP 连接（带外控制）；被动模式数据端口由服务器动态开放</td>
+</tr>
+<tr>
+<td><strong>TFTP</strong></td>
+<td>简单文件传输（见<a href=".././transport/#进程寻址与端口">端口表</a>）</td>
+<td><strong>UDP</strong></td>
+<td>69</td>
+<td>轻量级文件传输，基于 UDP 并在应用层自行实现简单的停等确认与重传</td>
+</tr>
+<tr>
+<td><strong>HTTP/1.0、HTTP/1.1、HTTP/2</strong></td>
+<td><a href="#http">Web 通信</a></td>
+<td><strong>TCP</strong></td>
+<td>80 （ HTTPS 为 443 ）</td>
+<td>需可靠有序的字节流； HTTPS 在 HTTP 与 TCP 之间引入 TLS</td>
+</tr>
+<tr>
+<td><strong>HTTP/3</strong></td>
+<td><a href="#连接复用与版本演进">Web 通信（演进）</a></td>
+<td><strong>UDP</strong>（经 <strong>QUIC</strong>）</td>
+<td>443</td>
+<td>基于运行在 UDP 之上的 QUIC ，在独立流内实现可靠交付，减少跨流队头阻塞</td>
+</tr>
+<tr>
+<td><strong>SMTP</strong></td>
+<td><a href="#smtp-的提交与传送">邮件发送与中继</a></td>
+<td><strong>TCP</strong></td>
+<td>25 （传送）、587 （提交）</td>
+<td>采用“推（ Push ）”方式将邮件可靠送达接收端邮件服务器</td>
+</tr>
+<tr>
+<td><strong>POP3</strong></td>
+<td><a href="#pop3-与-imap">邮件读取</a></td>
+<td><strong>TCP</strong></td>
+<td>110 （隐式 TLS 995 ）</td>
+<td>采用“拉（ Pull ）”方式取回邮件，支持下载并保留或删除</td>
+</tr>
+<tr>
+<td><strong>IMAP</strong></td>
+<td><a href="#pop3-与-imap">邮件读取与同步</a></td>
+<td><strong>TCP</strong></td>
+<td>143 （隐式 TLS 993 ）</td>
+<td>采用“拉（ Pull ）”方式，支持服务端文件夹、状态同步与选择性获取，需维护会话状态</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>安全远程登录（见<a href=".././transport/#进程寻址与端口">端口表</a>）</td>
+<td><strong>TCP</strong></td>
+<td>22</td>
+<td>提供加密远程登录、命令执行与安全文件传输</td>
+</tr>
+<tr>
+<td><strong>Telnet</strong></td>
+<td>明文远程终端（见<a href=".././transport/#进程寻址与端口">端口表</a>）</td>
+<td><strong>TCP</strong></td>
+<td>23</td>
+<td>早期交互式远程终端登录协议，需可靠有序的字符流</td>
+</tr>
+<tr>
+<td><strong>SNMP</strong></td>
+<td>简单网络管理（见<a href=".././transport/#进程寻址与端口">端口表</a>）</td>
+<td><strong>UDP</strong></td>
+<td>161 （代理）、162 （ Trap ）</td>
+<td>网络设备状态查询与告警报文短小、要求低开销，常基于无连接的 UDP</td>
+</tr>
+<tr>
+<td><strong>DHCP</strong></td>
+<td><a href=".././network/#dhcp">动态地址配置</a></td>
+<td><strong>UDP</strong></td>
+<td>67 （服务端）、68 （客户端）</td>
+<td>协议位于应用层；主机未获 IP 时需以广播方式寻找服务器，无法建立 TCP 连接</td>
+</tr>
+<tr>
+<td><strong>RTP / RTCP</strong></td>
+<td><a href=".././transport/#rtp-与-rtcp">实时媒体传输与控制</a></td>
+<td><strong>UDP</strong>（为主）</td>
+<td>动态分配</td>
+<td>音视频等实时流媒体更关注低时延而非零丢包，通常运行在 UDP 之上</td>
+</tr>
+<tr>
+<td><strong>QUIC</strong></td>
+<td><a href=".././transport/#quic">通用多流传输</a></td>
+<td><strong>UDP</strong></td>
+<td>随上层应用而定</td>
+<td>在 UDP 之上于用户态实现可靠传输、流控、拥塞控制与加密握手</td>
+</tr>
+<tr>
+<td><strong>RPC</strong></td>
+<td><a href=".././transport/#rpc">远程过程调用</a></td>
+<td><strong>TCP 或 UDP</strong></td>
+<td>随具体实现而定</td>
+<td>可按设计需求构建在 UDP 或 TCP （如基于 HTTP/2 ）之上</td>
+</tr>
+</tbody>
+</table>
+<h3 id="路由协议与网络控制协议">路由协议与网络控制协议<a class="headerlink" href="#路由协议与网络控制协议" title="Permanent link">&para;</a></h3>
+<p>部分路由选择协议与网络辅助协议在功能上服务于网络互联与寻址，但封装位置各不相同，是分析分层与考试作答的高频易错点：</p>
+<table>
+<thead>
+<tr>
+<th>协议</th>
+<th>功能定位</th>
+<th>所属层次</th>
+<th>承载方式（ TCP / UDP / 下层）</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RIP</strong></td>
+<td><a href=".././network/#rip">域内路由（ IGP ）</a></td>
+<td><strong>应用层</strong></td>
+<td><strong>UDP</strong>（端口 520 ）</td>
+<td>周期性交换距离向量路由表，报文较短且可周期刷新，容忍偶发丢失</td>
+</tr>
+<tr>
+<td><strong>BGP</strong></td>
+<td><a href=".././network/#bgp">域间路由（ EGP ）</a></td>
+<td><strong>应用层</strong></td>
+<td><strong>TCP</strong>（端口 179 ）</td>
+<td>AS 间路由规模大且多为增量 <code>UPDATE</code>，需半永久可靠的 TCP 会话保证不丢不乱</td>
+</tr>
+<tr>
+<td><strong>OSPF</strong></td>
+<td><a href=".././network/#ospf">域内路由（ IGP ）</a></td>
+<td><strong>网络层</strong></td>
+<td><strong>不使用 TCP/UDP</strong>（直接封装在 <strong>IP</strong> 中，协议号 89 ）</td>
+<td>减少传输层开销，依靠 Hello、LSR、LSU、LSAck 等报文自行实现可靠泛洪</td>
+</tr>
+<tr>
+<td><strong>ICMP / ICMPv6</strong></td>
+<td><a href=".././network/#icmp">差错报告与询问</a></td>
+<td><strong>网络层</strong></td>
+<td><strong>不使用 TCP/UDP</strong>（直接封装在 <strong>IP</strong> 中，协议号 1 / 下一首部 58 ）</td>
+<td><code>ping</code>、<code>traceroute</code> 依赖 ICMP 反馈；注：部分系统的 <code>traceroute</code> 可发送 UDP 探测包以触发 ICMP 差错返回</td>
+</tr>
+<tr>
+<td><strong>IGMP</strong></td>
+<td><a href=".././network/#多播地址与成员管理">多播组成员管理</a></td>
+<td><strong>网络层</strong></td>
+<td><strong>不使用 TCP/UDP</strong>（直接封装在 <strong>IP</strong> 中，协议号 2 ）</td>
+<td>管理本地子网的多播组成员关系，常视为 IP 的组成部分</td>
+</tr>
+<tr>
+<td><strong>ARP</strong></td>
+<td><a href=".././network/#逐跳交付和-arp">IPv4 到 MAC 地址解析</a></td>
+<td><strong>链路层与网络层之间</strong></td>
+<td><strong>不使用 IP ，也不使用 TCP/UDP</strong>（直接封装在 <strong>MAC 帧</strong> 中，类型 <code>0x0806</code>）</td>
+<td>仅在局域网内通过二层广播请求、单播应答完成解析（ IPv6 由 ICMPv6 邻居发现替代）</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">选型规律与易混点</p>
+<ul>
+<li><strong>优先选用 TCP 的情形</strong>：需要完整、有序、可靠的字节流交付，且通信双方具备明确的单播端点，例如 Web （ HTTP/1.x、HTTP/2 ）、文件传输（ FTP ）、电子邮件（ SMTP、POP3、IMAP ）、远程登录（ SSH、Telnet ）以及需要长期增量同步路由的 <strong>BGP</strong>。</li>
+<li><strong>优先选用 UDP 的情形</strong>：<ol>
+<li>报文短小且交互轮次少，省去 TCP 三次握手与连接状态开销，如 <strong>DNS</strong> 普通查询、<strong>SNMP</strong>、<strong>TFTP</strong>；</li>
+<li>周期性发送全量更新、容忍偶发丢包，如 <strong>RIP</strong>；</li>
+<li>依赖广播/多播，或主机尚未取得 IP 地址、无法建立 TCP 连接，如 <strong>DHCP</strong>；</li>
+<li>对低时延比完全可靠更敏感，如 <strong>RTP / RTCP</strong>；或在用户态自行构建更灵活的可靠与多流控制机制，如 <strong>QUIC</strong>（以及运行在其上的 <strong>HTTP/3</strong>）。</li>
+</ol>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">高频考点辨析</p>
+<ol>
+<li><strong>路由协议的分层并不相同</strong>：<strong>RIP</strong>（ UDP 520 ）和 <strong>BGP</strong>（ TCP 179 ）运行在传输层之上，按五层模型属于<strong>应用层协议</strong>；<strong>OSPF</strong> 直接封装在 IP 数据报中（协议号 89 ），属于<strong>网络层协议</strong>，不使用 TCP 或 UDP。</li>
+<li><strong>配置与辅助协议的区别</strong>：<strong>DHCP</strong> 基于 UDP （ 67/68 ），属于<strong>应用层</strong>；<strong>ICMP</strong>、<strong>IGMP</strong> 直接封装在 IP 中，属于<strong>网络层</strong>；<strong>ARP</strong> 直接封装在 MAC 帧中，不经过 IP 与传输层。</li>
+<li><strong>部分协议并非只绑定单一传输协议</strong>：<strong>DNS</strong> 以 UDP 53 为主，但响应截断重试与区域传送使用 TCP 53 ；<strong>HTTP/1.0、HTTP/1.1、HTTP/2</strong> 使用 TCP ，而 <strong>HTTP/3</strong> 使用基于 UDP 的 QUIC ；<strong>RPC</strong> 则可按具体实现选用 TCP 或 UDP。</li>
+</ol>
+</div>
+</div>
 
 
 

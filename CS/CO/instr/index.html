@@ -3900,7 +3900,7 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 </tbody>
 </table>
 <p><strong>x86 汇编中的 word 为 16 位， dword 为 32 位</strong>。汇编操作数的宽度按这些术语对应的位宽读取。</p>
-<p>如果另一操作数的寄存器已经表明宽度，如 <code>mov [ebx], eax</code>，汇编器通常能推断该内存操作为 32 位；若写成 <code>mov [ebx], 5</code>，则缺少明确的数据宽度，应写成 <code>mov dword ptr [ebx], 5</code> 等形式。</p>
+<p>如果另一操作数的寄存器已经表明宽度，如 <code>mov [ebx], eax</code>，汇编器通常能推断该内存操作为 32 位；若写成 <code>mov [ebx], 5</code>，则缺少明确的数据宽度，应写成 <code>mov dword ptr [ebx], 5</code> 或其他无歧义形式。</p>
 <div class="admonition note">
 <p class="admonition-title">AT&amp;T 格式</p>
 <p>另一种汇编指令的常见写法是 <strong>AT&amp;T 格式</strong>。它和 Intel 方式的差别主要在：</p>
@@ -3976,7 +3976,7 @@ M[A_1]\operatorname{OP}M[A_2]\to M[A_3].
 <div class="arithmatex">\[
 A,A+1,\ldots,A+k-1.
 \]</div>
-<p>例如，<code>mov eax, dword ptr [1000H]</code> 以 <code>1000H</code> 为起点，按 <code>dword ptr</code> 指定的宽度访问 <code>1000H</code>～<code>1003H</code> 的 4 个字节，再组合成一个 32 位操作数。宽度写法见<a href="#汇编格式与操作数宽度">汇编格式与操作数宽度</a>。</p>
+<p>例如，<code>mov eax, dword ptr [1000H]</code> 以 <code>1000H</code> 为起点，按 <code>dword ptr</code> 指定的宽度访问 <code>1000H</code>～<code>1003H</code> 的 4 个字节，再组合成一个 32 位操作数。</p>
 <p>多字节数据还要按 ISA 规定的字节顺序组合。以 x86 的小端存放为例，若这四个地址依次保存 <code>44H</code>、<code>33H</code>、<code>22H</code>、<code>11H</code>，则加载到 EAX 的数值为 <code>11223344H</code>。</p>
 </div>
 <h4 id="x86-的内存地址表达式">x86 的内存地址表达式<a class="headerlink" href="#x86-的内存地址表达式" title="Permanent link">&para;</a></h4>
@@ -3993,7 +3993,7 @@ A,A+1,\ldots,A+k-1.
 <div class="language-asm highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">mov</span><span class="w"> </span><span class="no">eax</span><span class="p">,</span><span class="w"> </span><span class="no">dword</span><span class="w"> </span><span class="no">ptr</span><span class="w"> </span><span class="p">[</span><span class="no">esi</span><span class="p">]</span><span class="w">   </span><span class="c1"># 读出源数据</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nf">mov</span><span class="w"> </span><span class="no">dword</span><span class="w"> </span><span class="no">ptr</span><span class="w"> </span><span class="p">[</span><span class="no">edi</span><span class="p">],</span><span class="w"> </span><span class="no">eax</span><span class="w">   </span><span class="c1"># 写入目的位置</span>
 </span></code></pre></div>
-<p><strong>LEA</strong> 把地址表达式的计算结果写入寄存器，<strong>不会读取该地址处的内存数据</strong>。比较：</p>
+<p><strong>LEA</strong> 把地址表达式的计算结果写入寄存器，而 <strong>不会读取该地址处的内存数据</strong>。比较：</p>
 <div class="language-asm highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nf">lea</span><span class="w"> </span><span class="no">edx</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">eax</span><span class="err">+</span><span class="no">ecx</span><span class="p">*</span><span class="mi">4</span><span class="err">+</span><span class="mi">8</span><span class="p">]</span><span class="w">     </span><span class="c1"># edx = eax + ecx*4 + 8</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nf">mov</span><span class="w"> </span><span class="no">edx</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">eax</span><span class="err">+</span><span class="no">ecx</span><span class="p">*</span><span class="mi">4</span><span class="err">+</span><span class="mi">8</span><span class="p">]</span><span class="w">     </span><span class="c1"># edx = 该地址处的32位数据</span>
 </span></code></pre></div>
@@ -4010,11 +4010,11 @@ A,A+1,\ldots,A+k-1.
 <tbody>
 <tr>
 <td><code>push eax</code></td>
-<td>先使 ESP 减 4 ，再把 EAX 写入新栈顶</td>
+<td>先使 ESP 减 4 （增长 1 单元），再把 EAX 写入新栈顶</td>
 </tr>
 <tr>
 <td><code>pop eax</code></td>
-<td>先从当前栈顶读入 EAX ，再使 ESP 加 4</td>
+<td>先从当前栈顶读入 EAX ，再使 ESP 加 4 （减少 1 单元）</td>
 </tr>
 </tbody>
 </table>
@@ -4078,8 +4078,11 @@ A,A+1,\ldots,A+k-1.
 </tbody>
 </table>
 <p>两操作数 IMUL 使用目的寄存器的 <strong>原值</strong> 作为一个乘数；三操作数 IMUL 则用第二个操作数与第三个立即数相乘，第一项只接收结果。EDX:EAX 表示拼接，高 32 位为 EDX ，低 32 位为 EAX。</p>
-<p>对 32 位 MUL ，若 EDX 非零，说明乘积不能只用低 32 位表示， CF 和 OF 置 1 ，否则置 0。对上述截断结果的 IMUL ，若完整乘积不能表示为 32 位有符号数， CF 和 OF 置 1 ，即高半部应恰好是低半部的符号扩展。</p>
-<p><strong>除法</strong> 的显式操作数是除数。32 位 <code>div</code> 和 <code>idiv</code> 都以 EDX:EAX 为 64 位被除数，结果的商放在 EAX ，余数放在 EDX ；前者按无符号数解释，后者按有符号数解释。除数可以是寄存器或内存，不能直接写成立即数。</p>
+<ul>
+<li>对 32 位 MUL ，若 EDX 非零，说明乘积不能只用低 32 位表示， CF 和 OF 置 1 ，否则置 0。</li>
+<li>对上述截断结果的 IMUL ，若完整乘积不能表示为 32 位有符号数， CF 和 OF 置 1 ，即高半部应恰好是低半部的符号扩展。</li>
+</ul>
+<p><strong>除法</strong> 的显式操作数是除数。32 位 <code>div</code> 和 <code>idiv</code> 都以 EDX:EAX 为 64 位被除数，结果的商放在 EAX ，余数放在 EDX ；前者按无符号数解释，后者按有符号数解释。除数可以是寄存器或内存值，不能直接写成立即数。</p>
 <p>若原始被除数是 EAX 中的一个 32 位有符号数，执行 <code>idiv ebx</code> 前需要把它符号扩展到 EDX:EAX ，例如使用 <code>cdq</code>；无符号 <code>div</code> 的相应准备则是让 EDX 为 0。随后都以完整 EDX:EAX 参与除法。</p>
 <h4 id="逻辑运算与移位">逻辑运算与移位<a class="headerlink" href="#逻辑运算与移位" title="Permanent link">&para;</a></h4>
 <table>
@@ -4126,12 +4129,12 @@ A,A+1,\ldots,A+k-1.
 <p>例如，<code>and eax, 0x0f</code> 保留低 4 位并清除其余位，<code>xor edx, edx</code> 将 EDX 清零。NOT 对每一位取反， NEG 取算术负值，两者相差“加 1”这一步，分别用于按位取反与取负。</p>
 <p>移位计数可以由立即数或 CL 提供，寄存器计数形式固定使用 CL。用移位替代乘法时，还要考虑数据宽度、符号解释以及被移出的位。</p>
 <h4 id="比较测试与控制流">比较、测试与控制流<a class="headerlink" href="#比较测试与控制流" title="Permanent link">&para;</a></h4>
-<p><strong>CMP</strong> 相当于执行减法但不保存差，只更新条件码。例如 <code>cmp eax, ebx</code> 按 <code>eax - ebx</code> 设置标志， EAX 和 EBX 的值不变。</p>
-<p><strong>TEST</strong> 相当于执行按位与但不保存结果。例如 <code>test eax, eax</code> 可以检查 EAX 是否为零；<code>test eax, 1</code> 可以检查最低位是否为 1。</p>
+<p><strong>CMP</strong> 相当于执行减法但不保存运算结果，只更新标志位。例如，<code>cmp eax, ebx</code> 按 <code>eax - ebx</code> 设置标志， EAX 和 EBX 的值不变。</p>
+<p><strong>TEST</strong> 相当于执行按位与但同样不保存运算结果，只更新标志位。例如，<code>test eax, eax</code> 可以检查 EAX 是否为零；<code>test eax, 1</code> 可以检查最低位是否为 1。</p>
 <p><strong>JMP</strong> 无条件转向目标，目标可以是标签，也可以由寄存器或内存给出。条件转移指令则检测条件码，例如 JE/JZ 表示条件满足“相等/结果为零”时转移， JNE/JNZ 表示“不等/结果非零”时转移。比较类型和具体判定见<a href="#有符号与无符号比较">有符号与无符号比较</a>。</p>
-<p>CALL 和 RET 用于调用及返回，保存和使用返回地址的细节放在<a href="#过程调用的机器级表示">过程调用的机器级表示</a>中统一说明。</p>
+<p><strong>CALL</strong> 和 <strong>RET</strong> 用于调用及返回，保存和使用返回地址的细节放在<a href="#过程调用的机器级表示">过程调用的机器级表示</a>中统一说明。</p>
 <h3 id="选择语句的机器级表示">选择语句的机器级表示<a class="headerlink" href="#选择语句的机器级表示" title="Permanent link">&para;</a></h3>
-<p>选择结构通过 <strong>设置条件码、条件转移和必要的无条件转移</strong> 组合实现。在 C 的整数条件表达式中， 0 为假，任何非零值（包括负数）都为真。</p>
+<p>选择结构通过 <strong>设置条件码（标志位）、条件转移和必要的无条件转移</strong> 组合实现。在 C 语言的整数条件表达式中， 0 为假，任何非零值（包括负数）都为真。</p>
 <h4 id="条件码与分支">条件码与分支<a class="headerlink" href="#条件码与分支" title="Permanent link">&para;</a></h4>
 <p>判断条件之前，需要确认哪些指令最近设置过相关标志。四个常用标志是：</p>
 <ul>
@@ -4408,64 +4411,33 @@ A,A+1,\ldots,A+k-1.
 <p>x86 的 CALL 将返回地址压栈； RISC-V 则可以先将返回地址写入约定的寄存器，再由过程根据需要保存。分析其他体系结构时，应先检查调用和返回指令的语义。</p>
 </div>
 <h2 id="cisc-和-risc-的基本概念">CISC 和 RISC 的基本概念<a class="headerlink" href="#cisc-和-risc-的基本概念" title="Permanent link">&para;</a></h2>
-<p>指令系统的设计需要权衡功能、编码空间和实现成本。CISC 与 RISC 表示两种具有代表性的设计思路，传统对照有助于理解它们的取舍。</p>
+<p>指令系统的设计需要权衡功能、编码空间和实现成本。CISC 与 RISC 就是两种具有代表性的设计思路。</p>
 <h3 id="cisc">CISC<a class="headerlink" href="#cisc" title="Permanent link">&para;</a></h3>
 <p><strong>复杂指令系统计算机</strong>（ Complex Instruction Set Computer ， CISC ）倾向于把更多功能直接纳入指令系统，用较复杂的单条指令表达原本可能需要多条简单指令完成的工作。x86 是典型例子。</p>
-<p>传统 CISC 的主要特征可以从以下几个方面理解：</p>
-<table>
-<thead>
-<tr>
-<th>方面</th>
-<th>特征</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>指令规模</td>
-<td>指令种类较多</td>
-</tr>
-<tr>
-<td>编码与寻址</td>
-<td>指令长度常为变长，格式和寻址方式较多；例见 <a href="#x86-的内存地址表达式">x86 的编码与地址表达式</a></td>
-</tr>
-<tr>
-<td>数据访问</td>
-<td>运算指令也可以直接使用内存操作数；例见<a href="#loadstore-怎样完成对内存数据的计算">对内存数据的计算</a></td>
-</tr>
-<tr>
-<td>执行工作量</td>
-<td>各类指令差别较大，复杂操作通常需要多个时钟周期</td>
-</tr>
-<tr>
-<td>控制实现</td>
-<td>常采用微程序控制处理复杂操作，控制逻辑较复杂</td>
-</tr>
-<tr>
-<td>编译优化</td>
-<td>需要处理较多指令和寻址组合，选择高效指令序列较困难</td>
-</tr>
-</tbody>
-</table>
-<p>这种思路有助于支持丰富的软件需求，并在扩展新功能时保留原有指令。代价是需要处理更多操作组合与特殊情况，译码、控制和验证工作更复杂，设计周期也可能更长。</p>
-<p>在传统指令使用情况的分析中，各指令的执行频率差别很大：少数简单指令承担了大部分实际执行工作，而不少复杂指令很少被使用。这促使设计者重新考虑是否值得为每一种复杂功能增加专门的硬件支持。</p>
+<p>CISC 的主要特征可以从以下几个方面说：</p>
+<ul>
+<li><strong>指令规模</strong>：指令种类较多，指令系统庞大复杂。</li>
+<li><strong>编码与寻址</strong>：指令长度常为变长，格式和寻址方式较多；例见 <a href="#x86-的内存地址表达式">x86 的编码与地址表达式</a>。</li>
+<li><strong>数据访问</strong>：运算指令也可以直接使用内存操作数，多数指令可以直接访问内存。</li>
+<li><strong>执行工作量</strong>：各类指令的使用频率和执行时间差别较大，复杂操作通常需要多个时钟周期。</li>
+<li><strong>控制实现</strong>：常采用 <a href=".././CPU/#微程序控制器"><strong>微程序控制</strong></a> 处理复杂操作，控制逻辑较复杂。</li>
+<li><strong>编译优化</strong>：需要处理较多指令和寻址组合，选择高效指令序列较困难，难以通过编译优化生成高效的目标代码。</li>
+</ul>
+<p>这种思路有助于支持丰富的软件需求，并在扩展新功能时保留原有指令。相应的代价是需要处理更多操作组合与特殊情况，译码、控制和验证工作更复杂，设计周期也可能更长。</p>
+<p>对传统 CISC 指令系统使用情况的分析表明，各指令的执行频率差别很大：少数简单指令承担了大部分实际执行工作，而不少复杂指令很少被使用。这促使设计者重新考虑是否值得为每一种复杂功能增加专门的硬件支持。于是，设计者开始尝试仅保留高频使用的简单指令，并通过它们组合实现不常用的复杂指令功能，这就催生了 RISC 架构。</p>
 <h3 id="risc">RISC<a class="headerlink" href="#risc" title="Permanent link">&para;</a></h3>
 <p><strong>精简指令系统计算机</strong>（ Reduced Instruction Set Computer ， RISC ）优先支持常用的简单操作，把较复杂的功能交给这些操作的组合。ARM、MIPS、RISC-V 是常见例子。</p>
-<p>它强调 <strong>寄存器之间的运算</strong>，通常采用 <strong>LOAD/STORE 结构</strong>：访问内存中的数据由加载和存储指令承担，算术、逻辑操作主要在寄存器中完成。这里的“访问内存”指数据访问，取指仍然需要取得指令编码。具体指令序列见<a href="#loadstore-怎样完成对内存数据的计算">访存与运算分离的例子</a>。</p>
-<p>传统 RISC 的常见做法是：</p>
+<p>它强调 <strong>寄存器之间的运算</strong>，通常采用 <strong>LOAD/STORE 结构</strong>：访问内存中的数据由加载和存储指令承担，算术、逻辑操作主要在寄存器中完成。具体指令序列见<a href="#loadstore-怎样完成对内存数据的计算">访存与运算分离的例子</a>。</p>
+<p>RISC 的主要特征是：</p>
 <ul>
 <li>基本指令采用定长编码，格式和寻址方式较少，便于译码。</li>
 <li>设置较多通用寄存器，减少数据在主存与寄存器之间的往返。</li>
-<li>控制器以硬布线逻辑为主。</li>
-<li>多数简单指令在一个时钟周期内完成，复杂操作由多条指令组合实现。</li>
+<li>RISC 普遍采用流水线来提高指令吞吐率。多数简单指令在一个时钟周期内完成，复杂操作由多条指令组合实现。</li>
+<li>控制器以 <a href=".././CPU/#硬布线控制器"><strong>硬布线控制</strong></a> 为主。</li>
+<li>编译器需要选择指令组合、分配寄存器并安排执行顺序，因此编译优化在这种设计中十分重要（ RISC 高度依赖编译器优化来缩短执行时间）。</li>
 </ul>
-<p>指令周期较规整，便于流水线调度。</p>
-<p>RISC 普遍采用流水线来提高指令吞吐率。编译器需要选择指令组合、分配寄存器并安排执行顺序，因此编译优化在这种设计中十分重要。</p>
 <p>流水线并不是 RISC 独有的技术， CISC 同样可以采用。不过 RISC 的定长编码、规整格式和 LOAD/STORE 组织使流水段更容易划分，所以流水线在 RISC 中更为普遍。</p>
-<p>RISC 的“精简”侧重常用操作、规整格式和易于实现的指令语义。扩展可以加入新的功能和编码形式，例如 RISC-V 基本指令为 32 位， C 扩展提供 16 位压缩指令。</p>
-<div class="admonition note">
-<p class="admonition-title">吞吐率与单条指令延迟</p>
-<p>理想单发射流水线填满后，可以每周期完成一条指令；单条指令仍经过多个阶段。前者是吞吐率，后者是延迟，访存等待和冒险停顿会增加实际执行时间。</p>
-</div>
+<p>RISC 的“精简”侧重常用操作、规整格式和易于实现的指令语义。CISC 架构通常支持向后兼容（新包含老）；而传统的 RISC 架构则由于大幅简化指令集、改变指令格式，通常不能向后兼容。</p>
 <div id="loadstore-怎样完成对内存数据的计算"></div>
 
 <div class="admonition question">
@@ -4533,7 +4505,7 @@ T_{\mathrm{CPU}}=I\times\mathrm{CPI}\times T_{\mathrm{clk}}.
 <p>显然，复杂指令可能减少 I 但同时增加 CPI ，简单指令可能降低 CPI 或缩短时钟周期但增加 I。</p>
 <div class="admonition question">
 <p class="admonition-title">现代处理器是什么样的？</p>
-<p>现代处理器并不严格按这两类划分。CISC 常把复杂指令译码为内部微操作，再交给类 RISC 的执行核心完成。RISC 也会通过扩展来加入新的功能和编码形式。总的来说，在现代，两类名称描述的是设计倾向，并不是硬性界限。</p>
+<p>在历史上， RISC 由于其高效性和简洁性曾经被视为未来处理器的发展方向，然而在现实中， x86 架构凭借庞大的软件生态占据主流，早期的大量软件也基于 CISC 设计而是纯 RISC 所无法满足的。此外，现在 CISC 常把复杂指令译码为内部微操作，再交给类 RISC 的执行核心完成， RISC 也会通过扩展来加入新的功能和编码形式。两者在性能上的差距日益缩小。</p>
 </div>
 
 
