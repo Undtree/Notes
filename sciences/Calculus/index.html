@@ -14470,7 +14470,7 @@ q&gt;1\text{ 或 }q=+\infty\ \Longrightarrow\ \sum u_n\text{ 发散}.
 </div>
 <h3 id="3-一般数项级数收敛性的判别法">§3 一般数项级数收敛性的判别法<a class="headerlink" href="#3-一般数项级数收敛性的判别法" title="Permanent link">&para;</a></h3>
 <h4 id="31-交错级数">§3.1 交错级数<a class="headerlink" href="#31-交错级数" title="Permanent link">&para;</a></h4>
-<p>（<strong>莱布尼兹定理</strong>）设 <span class="arithmatex">\(u_n&gt;0\)</span>，级数</p>
+<p>（<strong>莱布尼茨定理</strong>）设 <span class="arithmatex">\(u_n&gt;0\)</span>，级数</p>
 <div class="arithmatex">\[
 \sum_{n=1}^{\infty}(-1)^{n-1}u_n
 \]</div>
@@ -14522,7 +14522,7 @@ S_{2m}=u_1-(u_2-u_3)-\cdots-(u_{2m-2}-u_{2m-1})-u_{2m}\le u_1,
 0&lt;a_n\le\int_0^{\frac\pi2}\left(1+\frac{2x}{\pi}\right)^{-n}\mathrm dx=\frac{\pi}{2(n-1)}(1-2^{1-n})\longrightarrow0.
 \]</div>
 <p>所以 <strong><span class="arithmatex">\(\lim a_n=0\)</span></strong>。若用积分中值定理，中值点会随 <span class="arithmatex">\(n\)</span> 移动，不能把它当常数取极限。</p>
-<p><strong>（ 2 ）再证单调性。</strong> 对每个 <span class="arithmatex">\(x\)</span>，底数 <span class="arithmatex">\(1+\sin x\ge1\)</span>，故指数由 <span class="arithmatex">\(-n\)</span> 变为 <span class="arithmatex">\(-(n+1)\)</span> 时，被积函数不增。积分后 <span class="arithmatex">\(a_{n+1}\le a_n\)</span>。结合 <span class="arithmatex">\(a_n\downarrow0\)</span>，由莱布尼兹判别法，所给交错级数收敛，即题中的部分和极限存在。</p>
+<p><strong>（ 2 ）再证单调性。</strong> 对每个 <span class="arithmatex">\(x\)</span>，底数 <span class="arithmatex">\(1+\sin x\ge1\)</span>，故指数由 <span class="arithmatex">\(-n\)</span> 变为 <span class="arithmatex">\(-(n+1)\)</span> 时，被积函数不增。积分后 <span class="arithmatex">\(a_{n+1}\le a_n\)</span>。结合 <span class="arithmatex">\(a_n\downarrow0\)</span>，由莱布尼茨判别法，所给交错级数收敛，即题中的部分和极限存在。</p>
 </details>
 </div>
 <h4 id="32-绝对收敛级数与条件收敛级数">§3.2 绝对收敛级数与条件收敛级数<a class="headerlink" href="#32-绝对收敛级数与条件收敛级数" title="Permanent link">&para;</a></h4>
@@ -14567,9 +14567,9 @@ q&gt;1\text{ 或 }q=+\infty\ \Longrightarrow\ \sum u_n\text{ 发散}.
 </div></p>
 <details class="success">
 <summary>解析</summary>
-<p><strong>先看交错级数本身。</strong> 写成 <span class="arithmatex">\(\sum(-1)^n u_n\)</span>，其中 <span class="arithmatex">\(u_n=\dfrac{\ln n}{n^k}\)</span>。对任意 <span class="arithmatex">\(k&gt;0\)</span>，幂函数比对数增长快，故 <span class="arithmatex">\(u_n\to0\)</span>。又 <span class="arithmatex">\(u'(x)=x^{-k-1}(1-k\ln x)\)</span> 在 <span class="arithmatex">\(x&gt;e^{\frac1k}\)</span> 后为负，所以 <span class="arithmatex">\(u_n\)</span> 最终单调递减。由莱布尼兹判别法，原级数收敛。</p>
+<p><strong>先看交错级数本身。</strong> 写成 <span class="arithmatex">\(\sum(-1)^n u_n\)</span>，其中 <span class="arithmatex">\(u_n=\dfrac{\ln n}{n^k}\)</span>。对任意 <span class="arithmatex">\(k&gt;0\)</span>，幂函数比对数增长快，故 <span class="arithmatex">\(u_n\to0\)</span>。又 <span class="arithmatex">\(u'(x)=x^{-k-1}(1-k\ln x)\)</span> 在 <span class="arithmatex">\(x&gt;e^{\frac1k}\)</span> 后为负，所以 <span class="arithmatex">\(u_n\)</span> 最终单调递减。由莱布尼茨判别法，原级数收敛。</p>
 <p><strong>再去掉符号判断是否绝对收敛。</strong> 当 <span class="arithmatex">\(0&lt;k\le1\)</span> 时，充分大的 <span class="arithmatex">\(n\)</span> 有 <span class="arithmatex">\(\ln n\ge1,\ n^k\le n\)</span>，故 <span class="arithmatex">\(u_n\ge\dfrac1n\)</span>，绝对值级数发散。</p>
-<p>当 <span class="arithmatex">\(k&gt;1\)</span> 时，取 <span class="arithmatex">\(1&lt;p&lt;k\)</span>，有 <span class="arithmatex">\(\dfrac{u_n}{n^{-p}}=\dfrac{\ln n}{n^{k-p}}\to0\)</span>。与收敛的 <span class="arithmatex">\(p\)</span> 级数比较，绝对值级数收敛。因此 <strong><span class="arithmatex">\(0&lt;k\le1\)</span> 时条件收敛，<span class="arithmatex">\(k&gt;1\)</span> 时绝对收敛（ D ）</strong>。莱布尼兹判别法只完成第一步，不能据此直接断言条件收敛。</p>
+<p>当 <span class="arithmatex">\(k&gt;1\)</span> 时，取 <span class="arithmatex">\(1&lt;p&lt;k\)</span>，有 <span class="arithmatex">\(\dfrac{u_n}{n^{-p}}=\dfrac{\ln n}{n^{k-p}}\to0\)</span>。与收敛的 <span class="arithmatex">\(p\)</span> 级数比较，绝对值级数收敛。因此 <strong><span class="arithmatex">\(0&lt;k\le1\)</span> 时条件收敛，<span class="arithmatex">\(k&gt;1\)</span> 时绝对收敛（ D ）</strong>。莱布尼茨判别法只完成第一步，不能据此直接断言条件收敛。</p>
 </details>
 </div>
 <h4 id="33-绝对收敛级数的性质-">§3.3 绝对收敛级数的性质 *<a class="headerlink" href="#33-绝对收敛级数的性质-" title="Permanent link">&para;</a></h4>
@@ -14724,9 +14724,6 @@ R=\lim_{n\to\infty}\frac1{\sqrt[n]{|a_n|}}.
 <p>所以收敛半径 <span class="arithmatex">\(R=2\)</span>，收敛区间是 <span class="arithmatex">\((-1,3)\)</span>。</p>
 <p>当 <span class="arithmatex">\(x=-1\)</span> 时，幂级数为 <span class="arithmatex">\(\displaystyle\sum_{n=1}^\infty\frac{(-2)^{2n}}{n4^n}=\sum_{n=1}^\infty\frac1n\)</span>，发散；当 <span class="arithmatex">\(x=3\)</span> 时，幂级数为 <span class="arithmatex">\(\displaystyle\sum_{n=1}^\infty\frac{2^{2n}}{n4^n}=\sum_{n=1}^\infty\frac1n\)</span>，也发散。故收敛域是 <span class="arithmatex">\((-1,3)\)</span>。</p>
 </details>
-</li>
-<li>
-<p>幂级数 $$</p>
 </li>
 </ol>
 </div>
@@ -15115,7 +15112,7 @@ f(x,y)e^{-i(n\pi x/l+m\pi y/h)}\,\mathrm dx,
 <p>正项级数看部分和是否有上界；比较判别法的方向不能反，比值、根值判别法在 <span class="arithmatex">\(q=1\)</span> 时失效。</p>
 </li>
 <li>
-<p>交错级数用莱布尼兹判别法需“单调不增”与“通项趋于 <span class="arithmatex">\(0\)</span>”两条同时成立，此时才有 <span class="arithmatex">\(|R_n|\le u_{n+1}\)</span>。</p>
+<p>交错级数用莱布尼茨判别法需“单调不增”与“通项趋于 <span class="arithmatex">\(0\)</span>”两条同时成立，此时才有 <span class="arithmatex">\(|R_n|\le u_{n+1}\)</span>。</p>
 </li>
 <li>
 <p>绝对收敛强于条件收敛；条件收敛级数不能重排，重排会改变和。</p>

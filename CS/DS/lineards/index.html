@@ -2941,7 +2941,7 @@ i \leftarrow i-j+2,\qquad j \leftarrow 1
 </span></code></pre></div>
 </div>
 <h4 id="nextval-数组"><code>nextval</code> 数组<a class="headerlink" href="#nextval-数组" title="Permanent link">&para;</a></h4>
-<p>普通 <code>next</code> 还可能安排一些可以提前排除的比较。若在 <span class="arithmatex">\(T[j]\)</span> 处失配，令 <span class="arithmatex">\(k=\operatorname{next}[j]\)</span>，且 <span class="arithmatex">\(T[k]=T[j]\)</span>，那么已经知道 <span class="arithmatex">\(S[i]\ne T[j]\)</span>，也就知道 <span class="arithmatex">\(S[i]\ne T[k]\)</span>。这次比较可以直接跳过。</p>
+<p>不过人们发现，普通 <code>next</code> 还可能安排一些可以提前排除的比较。比如，若在 <span class="arithmatex">\(T[j]\)</span> 处失配，根据 <code>next</code> 数组需要令 <span class="arithmatex">\(k=\operatorname{next}[j]\)</span>；而 <span class="arithmatex">\(T[k]=T[j]\)</span>，那么已经知道 <span class="arithmatex">\(S[i]\ne T[j]\)</span>，也就知道 <span class="arithmatex">\(S[i]\ne T[k]\)</span>。这次比较是可以直接跳过的。</p>
 <p>因此，可以将失配表进一步优化为 <code>nextval</code>：</p>
 <div class="arithmatex">\[
 \operatorname{nextval}[1]=0

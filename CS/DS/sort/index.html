@@ -3026,6 +3026,11 @@
 <p class="admonition-title">对于 k 路的情况...</p>
 <p>一般而言，对于 n 个元素进行 k 路归并排序时，排序的趟数 m 满足 <span class="arithmatex">\(k^m = n\)</span>，所以 <span class="arithmatex">\(m = \log_k n\)</span>。而 m 是整数，所以 <span class="arithmatex">\(m = \lceil \log_k n \rceil\)</span>。这和二路归并是一致的。</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">最优归并</p>
+<p>最优归并指的是一种归并方案，让“读取-回存”的次数最少。当归并排序涉及到内外存交换时，这种优化就显得十分必要。</p>
+<p>本质上， k 路归并的最优归并对应的归并过程就是 <strong>一棵 k 叉的<a href=".././trees/#哈夫曼树与哈夫曼编码">哈夫曼树</a></strong>。</p>
+</div>
 <h3 id="基数排序">基数排序<a class="headerlink" href="#基数排序" title="Permanent link">&para;</a></h3>
 <p>这是一种 <strong>不依赖比较</strong> 的排序算法，而是借助多关键字排序的思想对单逻辑关键字进行排序。以下约定，一个长度为 n 的线性表中，每个结点 <span class="arithmatex">\(a_j\)</span> 的关键字由 d 个分量（从最高位到最低位分别记为 <span class="arithmatex">\(k^{d-1}_j, k^{d-2}_j, \dots, k^1_j, k^0_j\)</span>）组成。</p>
 <p>通常有两种方法实现这里的“多关键字排序”：其一是最高位优先 (MSD)，按位权重递减依次逐层划分成若干更小的子序列；其二是最低位优先 (LSD)，按位权重递增依次进行排序。</p>

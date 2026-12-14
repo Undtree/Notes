@@ -3332,7 +3332,7 @@ H_i(x) = (H(x) + d_i) \% m
 <h3 id="哈希查找的性能">哈希查找的性能<a class="headerlink" href="#哈希查找的性能" title="Permanent link">&para;</a></h3>
 <p>哈希表的 ASL 主要取决于哈希函数、冲突处理方法装载密度（装填因子）。下面是一个具体的例子：</p>
 <div class="admonition example">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">🌰</p>
 <p>已知关键字序列 {19, 14 ,23, 01, 68, 20, 84, 27, 55, 11, 10, 79} 存储在散列表中，散列函数 <span class="arithmatex">\(H(\text{key}) = \text{key} \% 13\)</span>，采用线性探测法处理冲突，所得的散列表 L 如下图所示：</p>
 <p><table class="fl_table" style="margin-top: 0.6em">
 <thead>
@@ -3378,6 +3378,7 @@ H_i(x) = (H(x) + d_i) \% m
 </table></p>
 <p>我们现在要查找 84 ：初始散列地址 <span class="arithmatex">\(H(84) = 6\)</span>，发现 L[6] = 19 不是 84 ，冲突。<span class="arithmatex">\(H_1 = (6+1) \% 16 = 7\)</span>，发现 L[7] = 20 不是 84。<span class="arithmatex">\(H_2 = (6+2) \% 16 = 8\)</span>， L[8] = 84 ，查找成功，返回地址。</p>
 <p>对所有关键字计算查找次数，取平均可以得到 ASL ：<span class="arithmatex">\(\text{ASL} = \displaystyle \frac{1 \times 6 + 2 + 3 \times 3 + 4 + 9}{12} = 2.5\)</span>。</p>
+<p>如果待查关键字不在表中，按照冲突处理规则进行探测，直到遇到第一个空位置即可判定失败。</p>
 </div>
 
 
