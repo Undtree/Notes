@@ -316,7 +316,7 @@ int IndexKMP(const char S[], int n, const char T[], int m,
 
 #### `nextval` 数组
 
-普通 `next` 还可能安排一些可以提前排除的比较。若在 $T[j]$ 处失配，令 $k=\operatorname{next}[j]$，且 $T[k]=T[j]$，那么已经知道 $S[i]\ne T[j]$，也就知道 $S[i]\ne T[k]$。这次比较可以直接跳过。
+不过人们发现，普通 `next` 还可能安排一些可以提前排除的比较。比如，若在 $T[j]$ 处失配，根据 `next` 数组需要令 $k=\operatorname{next}[j]$；而 $T[k]=T[j]$，那么已经知道 $S[i]\ne T[j]$，也就知道 $S[i]\ne T[k]$。这次比较是可以直接跳过的。
 
 因此，可以将失配表进一步优化为 `nextval`：
 
